@@ -178,6 +178,9 @@ export function buildDistrictKeywords(
     `${dLower} schedule of rates`,
     `${dLower} cost estimation`,
     `${dLower} BOQ rate`,
+    `${dLower} cement rate`,
+    `${dLower} steel rebar rate`,
+    `${dLower} labor wages rate`,
     `district rate ${p} nepal`,
     `district rate nepal pdf download`,
     `official district rate nepal`,
@@ -194,6 +197,9 @@ export function buildDistrictKeywords(
           `जिल्ला दररेट ${nameNp} २०८३-८४`,
           `जिल्ला दररेट ${nameNp} २०८३/८४`,
           `${nameNp} निर्माण सामग्री दररेट`,
+          `${nameNp} कामदार ज्याला दर`,
+          `${nameNp} सिमेन्ट डन्डी दररेट`,
+          `${nameNp} बालुवा गिट्टी दररेट`,
           `जिल्ला दररेट PDF ${nameNp}`,
         ]
       : [];

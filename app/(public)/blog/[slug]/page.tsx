@@ -91,37 +91,86 @@ function ArticleJsonLd({
 }) {
   const canonicalUrl = `${SITE_URL}/blog/${slug}`;
   const ogImage = image.startsWith("/") ? `${SITE_URL}${image}` : image;
+  const authorName = author && author.toLowerCase().includes("ganesh") ? "Er. Ganesh Chapagain" : author;
 
-  const schema = {
+  const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": ["TechArticle", "BlogPosting"],
     headline: title,
     description: excerpt,
-    image: ogImage,
+    image: [ogImage],
     datePublished: date,
     dateModified: date,
+    inLanguage: ["en", "ne"],
     author: {
       "@type": "Person",
-      name: author,
+      name: authorName,
+      jobTitle: "Licensed Civil Engineer",
       url: SITE_URL,
+      sameAs: [
+        "https://theganeshpost.blogspot.com",
+        "https://www.facebook.com/ErGaneshChapagain",
+        "https://www.linkedin.com/in/erganeshchapagain",
+      ],
     },
     publisher: {
       "@type": "Organization",
-      name: "Er G Platform",
+      name: "ER G – Engineering Hub Nepal",
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.png` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+        width: 512,
+        height: 512,
+      },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    isPartOf: {
+      "@type": "Blog",
+      name: "The Ganesh Post",
+      url: `${SITE_URL}/blog`,
+    },
     keywords: tags.join(", "),
     url: canonicalUrl,
     sameAs: [url],
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "The Ganesh Post",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+    </>
   );
 }
 

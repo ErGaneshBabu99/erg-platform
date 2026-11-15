@@ -12,6 +12,7 @@ import { ContactBox } from "@/components/district/contact-box";
 import { RelatedRates } from "@/components/district/related-rates";
 import { NeighboringDistricts } from "@/components/district/neighboring-districts";
 import { DistrictStatsLive } from "@/components/district/district-stats-live";
+import { DistrictRateBreakdown } from "@/components/district/district-rate-breakdown";
 import { formatNumber, formatDate, formatFileSize } from "@/lib/utils";
 import { Download, Calendar, FileText, MapPin, ArrowLeft, Users, Landmark, ShieldCheck } from "lucide-react";
 import { getDistrictFact } from "@/lib/district-facts";
@@ -218,47 +219,100 @@ export default async function DistrictRatePage({ params }: PageProps) {
     },
   };
 
+  const displayNameNp = nameNp || districtName;
+
+  const faqItems = [
+    {
+      q: `What is the district rate of ${districtName} (${displayNameNp}) for ${fiscalYear}?`,
+      qNp: `${displayNameNp} जिल्लाको आर्थिक वर्ष ${fiscalYear} को जिल्ला दररेट के हो?`,
+      a: `The official district rate of ${districtName} (${displayNameNp} जिल्ला दररेट) for fiscal year ${fiscalYear} is published by the District Administration / Rate Fixation Committee and available for free download above. It contains approved rates for cement, rebar steel, sand, aggregate, bricks, labor wages, and machinery hire.`,
+    },
+    {
+      q: `What major construction materials are covered in ${districtName} district rate?`,
+      qNp: `${displayNameNp} जिल्ला दररेटमा कुन कुन निर्माण सामग्रीको मूल्य समावेश छ?`,
+      a: `यसमा ओपीसी (OPC) तथा पीपीसी (PPC) सिमेन्ट प्रति ५० केजी बोरा, Fe 500/500D टिएमटी डन्डी (Rebar), नदीजन्य बालुवा, १०/२० मिमी गिट्टी, पहिलो श्रेणीको इँटा, ढुङ्गा, काठ (साल, सिसौ), रङरोगन, जीआई तथा सीपीभीसी पाइप लगायतका सबै आवश्यक सामग्रीहरूको स्वीकृत सरकारी दररेट समावेश छ।`,
+    },
+    {
+      q: `What are the labor wage rates in ${districtName} (${fiscalYear})?`,
+      qNp: `${displayNameNp} मा कामदार तथा श्रमिकको दैनिक ज्याला दररेट कति छ?`,
+      a: `यस दररेट पुस्तिकामा दक्ष कामदार (मुख्य डकर्मी, सिकर्मी, वेल्डर, प्लम्बर, इलेक्ट्रिसियन), अर्धदक्ष कामदार, तथा अदक्ष कामदार/साधारण ज्यामीको ८ घण्टा कार्य अवधिको लागि नेपाल सरकारको श्रम नियमावली अनुसार तोकिएको आधिकारिक दैनिक ज्याला समावेश गरिएको छ।`,
+    },
+    {
+      q: `Can I use this rate for BOQ preparation and e-GP tender bidding?`,
+      qNp: `के यो दररेट सरकारी टेन्डर (e-GP) र BOQ तयार गर्न आधिकारिक मानिन्छ?`,
+      a: `हो, यो दररेट जिल्ला प्रशासन कार्यालय तथा दररेट निर्धारण समितिबाट स्वीकृत आधिकारिक दस्तावेज भएकाले सार्वजनिक खरिद अनुगमन कार्यालय (PPMO / e-GP) मार्फत पेश हुने सम्पूर्ण सरकारी बोलपत्र, नगरपालिका/गाउँपालिकाका योजना, तथा निजी निर्माणको विस्तृत लागत अनुमान (BOQ) तयार गर्न पूर्ण मान्य छ।`,
+    },
+    {
+      q: `How do I download the ${districtName} district rate PDF?`,
+      qNp: `${displayNameNp} जिल्ला दररेट PDF कसरी डाउनलोड गर्ने?`,
+      a: `यसै पेजमा रहेको "Download PDF" बटनमा क्लिक गरी तुरुन्तै आधिकारिक र प्रमाणीकरण गरिएको दररेट पुस्तिका PDF डाउनलोड गर्न सक्नुहुन्छ। कुनै रजिस्ट्रेसन वा शुल्क आवश्यक पर्दैन।`,
+    },
+    {
+      q: `Can I get the district rate of ${districtName} in editable Word or Excel format?`,
+      qNp: `के ${displayNameNp} को दररेट एक्सेल (Excel) वा वर्ड (Word) फर्म्याटमा पाउन सकिन्छ?`,
+      a: `हो, BOQ र दर विश्लेषण छिटो तयार गर्नको लागि तपाईंले Er G Platform नेपाललाई WhatsApp (+977 9847805353) वा इमेल (contact@erganesh.com.np) मार्फत सम्पर्क गरेर एक्सेल तथा वर्ड फाइल अनुरोध गर्न सक्नुहुन्छ।`,
+    },
+    ...(fact
+      ? [
+          {
+            q: `Where is ${districtName} district and what is its headquarters?`,
+            qNp: `${displayNameNp} जिल्लाको सदरमुकाम कहाँ छ र यो कुन प्रदेशमा पर्दछ?`,
+            a: `${districtName} (${displayNameNp}) is located in ${provinceName}, with its administrative headquarters at ${fact.headquarters}. It covers an area of ${fact.areaKm2.toLocaleString()} km² with a population of ${fact.population.toLocaleString()}.`,
+          },
+        ]
+      : []),
+  ];
+
   // FAQ Schema
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `What is the district rate of ${districtName} (${nameNp}) for ${fiscalYear}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `The official district rate of ${districtName} (${nameNp} जिल्ला दररेट) for fiscal year ${fiscalYear} is available for free download on Er G Nepal. It contains standard construction materials rates, labor wages, and equipment transport rates.`,
-        },
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
       },
+    })),
+  };
+
+  // Dataset JSON-LD Schema (for Google Dataset Search & rich data panels)
+  const datasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `${districtName} District Rate ${fiscalYear} (${nameNp} जिल्ला दररेट)`,
+    description: `Official Government approved construction materials rates, labor wages, and equipment transport rates for ${districtName} (${nameNp}) District, ${provinceName}, Nepal for FY ${fiscalYear}. Verified PDF download for BOQ preparation, tender bidding, and cost estimation.`,
+    url: `${SITE_URL}/district-rate/${canonicalSlug}`,
+    keywords: [
+      `${districtName} district rate`,
+      `${districtName} district rate ${fiscalYear}`,
+      `${nameNp} जिल्ला दररेट`,
+      "Nepal construction rates",
+      "BOQ rates Nepal",
+      "Labor wages Nepal",
+      "Civil engineering schedule of rates Nepal",
+    ],
+    creator: {
+      "@type": "Organization",
+      name: "District Administration Office / Rate Fixation Committee Nepal",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ER G – Engineering Hub Nepal",
+      url: SITE_URL,
+    },
+    spatialCoverage: {
+      "@type": "Place",
+      name: `${districtName}, Nepal`,
+    },
+    temporalCoverage: fiscalYear,
+    distribution: [
       {
-        "@type": "Question",
-        name: `How do I download the ${districtName} district rate PDF?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Click the "Download PDF" button on this page to instantly download the official district rate of ${districtName} (${nameNp}) for ${fiscalYear}. No registration required.`,
-        },
+        "@type": "DataDownload",
+        encodingFormat: "application/pdf",
+        contentUrl: rate.pdfUrl,
       },
-      {
-        "@type": "Question",
-        name: `Can I get the district rate of ${districtName} in Word or Excel format?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Yes. Contact Er G Nepal via WhatsApp, phone, or email to request editable format rates for ${districtName}.`,
-        },
-      },
-      ...(fact
-        ? [
-            {
-              "@type": "Question",
-              name: `Where is ${districtName} district and what is its headquarters?`,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: `${districtName} (${nameNp}) is in ${provinceName}, with its administrative headquarters at ${fact.headquarters}. It covers ${fact.areaKm2.toLocaleString()} km² with a population of ${fact.population.toLocaleString()}.`,
-              },
-            },
-          ]
-        : []),
     ],
   };
 
@@ -276,6 +330,10 @@ export default async function DistrictRatePage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
       />
 
       {/* Header */}
@@ -416,6 +474,14 @@ export default async function DistrictRatePage({ params }: PageProps) {
               </div>
             )}
 
+            {/* Detailed Rate Breakdown & Engineering Use Cases (Devanagari Content Depth) */}
+            <DistrictRateBreakdown
+              districtName={districtName}
+              nameNp={nameNp}
+              fiscalYear={fiscalYear}
+              provinceName={provinceName}
+            />
+
             {/* Live Interactive Total Downloads Activity */}
             <DistrictStatsLive
               slug={canonicalSlug}
@@ -438,26 +504,16 @@ export default async function DistrictRatePage({ params }: PageProps) {
                 Frequently Asked Questions ({nameNp ? `${nameNp} दररेट प्रश्नहरू` : "FAQs"})
               </h2>
               <div className="space-y-4">
-                {[
-                  {
-                    q: `What is the district rate of ${districtName} (${nameNp}) for ${fiscalYear}?`,
-                    a: `The official district rate of ${districtName} (${nameNp}) for fiscal year ${fiscalYear} is published by the District Administration / Rate Fixation Committee and available for free download above. It contains standard rates for cement, steel, sand, aggregate, bricks, and labor wages.`,
-                  },
-                  {
-                    q: `How do I download the ${districtName} district rate PDF?`,
-                    a: `Click the "Download PDF" button above to immediately save the verified rate document to your device.`,
-                  },
-                  {
-                    q: `Can I get this rate in Word or Excel format?`,
-                    a: `Yes. Contact Er G Nepal via WhatsApp or email to request editable format copies for BOQ preparation.`,
-                  },
-                ].map((faq, i) => (
-                  <details key={i} className="group border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden">
+                {faqItems.map((faq, i) => (
+                  <details
+                    key={i}
+                    className="group border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden bg-white dark:bg-gray-900/60"
+                  >
                     <summary className="flex justify-between items-center p-4 cursor-pointer font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors list-none">
-                      {faq.q}
+                      <span className="text-sm font-semibold">{faq.qNp || faq.q}</span>
                       <span className="text-gray-400 group-open:rotate-180 transition-transform ml-4 flex-shrink-0">▾</span>
                     </summary>
-                    <div className="px-4 pb-4 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    <div className="px-4 pb-4 text-gray-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed border-t border-gray-50 dark:border-gray-800/60 pt-3">
                       {faq.a}
                     </div>
                   </details>

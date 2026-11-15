@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { buildMetadata } from "@/lib/seo";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -9,6 +10,18 @@ import {
   DEFAULT_ROBOTS,
   DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -96,6 +109,12 @@ function buildOrganisationSchema() {
     name: SITE_NAME_FULL,
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
+    sameAs: [
+      "https://www.facebook.com/Ganesh9817",
+      "https://np.linkedin.com/in/ganesh-chapagain-a16906244",
+      "https://www.youtube.com/@ganesh.com1",
+      "https://theganeshpost.blogspot.com",
+    ],
     address: {
       "@type": "PostalAddress",
       addressCountry: "NP",
@@ -113,23 +132,76 @@ function buildOrganisationSchema() {
   };
 }
 
+// ---------------------------------------------------------------------------
+// WebSite JSON-LD with Sitelinks SearchBox
+// Enables search box directly in Google SERP results for ER G Platform
+// ---------------------------------------------------------------------------
+function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ER G – Engineering Hub Nepal",
+    alternateName: ["ER G Platform", "erganesh", "Er G"],
+    url: SITE_URL,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/district-rate?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Founder / Person JSON-LD (E-E-A-T Google Knowledge Graph)
+// ---------------------------------------------------------------------------
+function buildFounderSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Ganesh Chapagain",
+    jobTitle: "Registered Civil Engineer",
+    url: `${SITE_URL}/about`,
+    image: `${SITE_URL}/images/founder/ganesh-1.jpg`,
+    sameAs: [
+      "https://www.facebook.com/Ganesh9817",
+      "https://np.linkedin.com/in/ganesh-chapagain-a16906244",
+      "https://www.youtube.com/@ganesh.com1",
+      "https://theganeshpost.blogspot.com",
+    ],
+    worksFor: {
+      "@type": "Organization",
+      name: SITE_NAME_FULL,
+    },
+    knowsAbout: [
+      "Civil Engineering",
+      "District Rates Nepal",
+      "Cost Estimation & BOQ Preparation",
+      "Rate Analysis DUDBC & DoR Norms",
+      "Infrastructure Engineering",
+    ],
+  };
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
+          rel="alternate"
+          type="application/rss+xml"
+          title="The Ganesh Post | Civil Engineering Blog Nepal"
+          href="https://theganeshpost.blogspot.com/feeds/posts/default?alt=rss"
         />
         <script
           type="application/ld+json"
@@ -137,8 +209,20 @@ export default function RootLayout({
             __html: JSON.stringify(buildOrganisationSchema()),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildWebSiteSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildFounderSchema()),
+          }}
+        />
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <SiteVisitTracker />
         <Providers>{children}</Providers>
       </body>

@@ -6,6 +6,9 @@
  *
  * To promote the next batch, add its district slugs to `MIGRATED_DISTRICT_SLUGS` and redeploy.
  */
+import { ALL_77_DISTRICTS } from "./district-nepali-names";
+
+const ALL_DISTRICT_SLUGS = new Set(ALL_77_DISTRICTS.map((d) => d.slug.toLowerCase()));
 
 export const BATCH_1: string[] = [
   "kathmandu",
@@ -117,12 +120,20 @@ export function getCanonicalRateSlug(districtSlug: string, fiscalYear: string = 
 }
 
 /**
- * Redirect target for retired -2083-2084 alias slugs -> canonical -2083-84
+ * Redirect target for:
+ * 1. Retired -2083-2084 alias slugs -> canonical -2083-84
+ * 2. Bare district slugs (e.g. /district-rate/kathmandu) -> canonical latest FY (/district-rate/kathmandu-2083-84)
  */
 export function getMigratedRedirectTarget(slug: string): string | null {
   if (slug.endsWith("-2083-2084")) {
     return slug.replace(/-2083-2084$/, "-2083-84");
   }
+
+  const clean = slug.toLowerCase().trim();
+  if (ALL_DISTRICT_SLUGS.has(clean)) {
+    return `${clean}-2083-84`;
+  }
+
   return null;
 }
 

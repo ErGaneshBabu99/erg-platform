@@ -145,6 +145,33 @@ export default async function BlogPage() {
           </aside>
         </div>
       </div>
+
+      {/* Blog & CollectionPage Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: "The Ganesh Post",
+            description:
+              "Engineering insights, infrastructure analysis, and professional knowledge from Nepal's civil engineering community.",
+            url: `${SITE_URL}/blog`,
+            author: {
+              "@type": "Person",
+              name: "Er. Ganesh Chapagain",
+              jobTitle: "Licensed Civil Engineer",
+              url: SITE_URL,
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "ER G – Engineering Hub Nepal",
+              url: SITE_URL,
+            },
+            inLanguage: ["en", "ne"],
+          }),
+        }}
+      />
     </main>
   );
 }

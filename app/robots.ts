@@ -14,12 +14,26 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: [
-          "/admin/", // admin dashboard
-          "/api/",   // API routes
-          "/auth/",  // auth pages
+          "/admin/",       // admin dashboard
+          "/api/",         // API routes
+          "/auth/",        // auth pages
+          "/*?*search=*",  // crawl budget: prevent indexing duplicate search query variations
+          "/*?*sort=*",    // crawl budget: prevent indexing duplicate sorting variations
+        ],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: "/",
+        disallow: [
+          "/admin/",
+          "/api/",
+          "/auth/",
+          "/*?*search=*",
+          "/*?*sort=*",
         ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

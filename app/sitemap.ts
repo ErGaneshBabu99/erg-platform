@@ -22,7 +22,7 @@ interface StaticRoute {
 const STATIC_ROUTES: StaticRoute[] = [
   { path: "/",             changeFrequency: "daily",   priority: 1.0 },
   { path: "/district-rate", changeFrequency: "daily",   priority: 0.9 },
-  { path: "/blog",          changeFrequency: "daily",   priority: 0.6 },
+  { path: "/blog",          changeFrequency: "daily",   priority: 0.8 },
   { path: "/about",         changeFrequency: "yearly",  priority: 0.4 },
   { path: "/contact",       changeFrequency: "yearly",  priority: 0.4 },
   { path: "/report-check",  changeFrequency: "monthly", priority: 0.5 },
@@ -105,8 +105,8 @@ async function getBlogPages(): Promise<MetadataRoute.Sitemap> {
     return posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.date),
-      changeFrequency: "monthly" as const,
-      priority: post.featured ? 0.7 : 0.6,
+      changeFrequency: "weekly" as const,
+      priority: post.featured ? 0.8 : 0.7,
     }));
   } catch {
     console.warn("[sitemap] Could not fetch Blogger posts");
