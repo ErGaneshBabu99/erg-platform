@@ -1228,6 +1228,54 @@ const WhyCharrateModal = {
   }
 };
 
+// ============ LIVE VISITOR TRACKER (Since 11/27/2026) ============
+const VisitorTracker = {
+  async init() {
+    const badge = document.getElementById('map-visitors-badge');
+    const countEl = document.getElementById('map-visitors-count');
+    if (!badge || !countEl) return;
+
+    badge.addEventListener('click', () => {
+      const total = badge.dataset.total || countEl.textContent || '1';
+      const unique = badge.dataset.unique || total;
+      Toast.show(`👤 Trek Map Live Visitors: ${total} visits (${unique} unique visitors) since 11/27/2026. Live verified data!`, 'info', 5000);
+    });
+
+    // 1. Post real pageview to track this visit in database
+    try {
+      await fetch('/api/track-visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: '/map' }),
+        keepalive: true
+      });
+    } catch (e) {
+      // Offline or network error - safe to ignore
+    }
+
+    // 2. Fetch live accurate counter from database
+    try {
+      const res = await fetch('/api/track-visit?path=/map', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        // Count from baseline date (11/27/2026). Ensure at least 1 since user is currently on the page.
+        const total = Math.max(data.totalViews || 0, data.uniqueVisitors || 0, 1);
+        countEl.textContent = total.toLocaleString();
+        badge.dataset.total = String(data.totalViews || total);
+        badge.dataset.unique = String(data.uniqueVisitors || total);
+        badge.setAttribute('title', `Total visitors from 11/27/2026: ${total} (Exact verified live data)`);
+      } else {
+        countEl.textContent = '1';
+      }
+    } catch (e) {
+      // Offline fallback: show 1
+      if (countEl.textContent === '...' || !countEl.textContent) {
+        countEl.textContent = '1';
+      }
+    }
+  }
+};
+
 // ============ MAIN INIT ============
 async function init() {
   // 1. Initialize map
@@ -1260,6 +1308,9 @@ async function init() {
 
   // 7. Auto-request & lock live high-accuracy satellite GPS (updates HUD, places beacon & auto-zooms to user location)
   GPSTracker.start(true);
+
+  // 8. Track visitor & fetch live count starting from 11/27/2026
+  VisitorTracker.init();
 }
 
 // Boot

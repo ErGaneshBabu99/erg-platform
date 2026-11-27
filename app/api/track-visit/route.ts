@@ -54,3 +54,62 @@ export async function POST(req: NextRequest) {
 
   return res;
 }
+
+/**
+ * Real-time path analytics counter endpoint.
+ * Returns truthful total views and unique visitors for a given path (e.g. /map)
+ * since a given baseline date (default: 2026-11-27).
+ */
+export async function GET(req: NextRequest) {
+  const searchParams = req.nextUrl.searchParams;
+  const rawPath = searchParams.get("path") || "/map";
+
+  // Normalize paths so /map, /map/, /map/index.html, /maps match
+  const paths =
+    rawPath === "/map"
+      ? ["/map", "/map/", "/map/index.html", "/maps"]
+      : [rawPath];
+
+  // Baseline start: 2026-11-27T00:00:00.000Z
+  const sinceDate = new Date("2026-11-27T00:00:00.000Z");
+
+  try {
+    const [totalViews, uniqueVisitorsList] = await Promise.all([
+      prisma.pageView.count({
+        where: {
+          path: { in: paths },
+          createdAt: { gte: sinceDate },
+        },
+      }),
+      prisma.pageView.findMany({
+        where: {
+          path: { in: paths },
+          createdAt: { gte: sinceDate },
+        },
+        select: { visitorId: true },
+        distinct: ["visitorId"],
+      }),
+    ]);
+
+    return NextResponse.json(
+      {
+        ok: true,
+        path: rawPath,
+        sinceDate: "11/27/2026",
+        totalViews,
+        uniqueVisitors: uniqueVisitorsList.length,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+        },
+      }
+    );
+  } catch (err) {
+    console.error("[analytics] failed to fetch path stats", err);
+    return NextResponse.json(
+      { ok: false, totalViews: 0, uniqueVisitors: 0, sinceDate: "11/27/2026" },
+      { status: 500 }
+    );
+  }
+}
