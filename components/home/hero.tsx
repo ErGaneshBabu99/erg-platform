@@ -201,13 +201,13 @@ export function Hero() {
                 <select
                   value={province}
                   onChange={(e) => setProvince(e.target.value)}
-                  className="px-3 py-2.5 bg-white/8 text-white/70 text-sm rounded-lg focus:outline-none cursor-pointer border-0 appearance-none hidden sm:block transition-colors hover:bg-white/12"
+                  className="px-3 py-2.5 text-white/90 text-sm rounded-lg focus:outline-none cursor-pointer border border-white/15 hidden sm:block transition-colors"
                   aria-label="Filter by province"
-                  style={{ minWidth: 120 }}
+                  style={{ minWidth: 130, backgroundColor: "#0b192c", color: "#f1f5f9" }}
                 >
-                  <option value="" className="text-gray-900 bg-white">All Provinces</option>
+                  <option value="" style={{ backgroundColor: "#0b192c", color: "#f1f5f9" }}>All Provinces</option>
                   {PROVINCES.map((p) => (
-                    <option key={p} value={p} className="text-gray-900 bg-white">{p}</option>
+                    <option key={p} value={p} style={{ backgroundColor: "#0b192c", color: "#f1f5f9" }}>{p}</option>
                   ))}
                 </select>
                 <button
@@ -257,13 +257,13 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Founder's Dynamic Rectangular Showcase (Seamless Background Blend) */}
+          {/* Right Column: Founder's Dynamic Rectangular Showcase (Crisp, Bright, Seamless Blend) */}
           <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-center py-4 lg:py-0 animate-erg-scale-in" style={{ animationDelay: "0.2s" }}>
-            <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/5] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-navy-950/50 shadow-2xl backdrop-blur-sm group">
+            <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/5] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-[#060d16] shadow-2xl backdrop-blur-sm group">
               {/* Soft ambient back-glow blending into navy hero */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-accent/15 via-navy-500/10 to-transparent rounded-2xl blur-xl pointer-events-none" />
+              <div className="absolute -inset-2 bg-gradient-to-tr from-accent/20 via-navy-500/15 to-transparent rounded-2xl blur-xl pointer-events-none" />
 
-              {/* Dynamic Cycling Founder Photos */}
+              {/* Dynamic Cycling Founder Photos with Vibrant Direct Brightness Filter */}
               {FOUNDER_SLIDES.map((slide, idx) => (
                 <div
                   key={slide.src}
@@ -276,21 +276,19 @@ export function Hero() {
                     alt={slide.label}
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
-                    className={`object-cover object-top transition-all duration-700 ${
-                      idx === 0
-                        ? "brightness-[1.18] contrast-[1.06] saturate-[1.08]"
-                        : "brightness-[1.08] contrast-[1.04]"
-                    }`}
+                    className="object-cover object-top"
+                    style={{
+                      filter: idx === 0
+                        ? "brightness(1.40) contrast(1.10) saturate(1.12)"
+                        : "brightness(1.25) contrast(1.08) saturate(1.08)",
+                    }}
                     priority={idx === 0}
                   />
                 </div>
               ))}
 
-              {/* Multi-angle ambient gradient overlays — blends photo seamlessly into the dark background */}
-              {/* Crisp bottom fade: only anchors the lower 32% so the face, head, and torso stay 100% clean, clear and bright */}
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/85 via-30% to-transparent pointer-events-none z-10" />
-              {/* Very subtle side edge softening */}
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/20 via-transparent to-navy-950/20 pointer-events-none z-10" />
+              {/* Strict bottom fade only for text readability: upper 72% remains 100% unobstructed, crystal clear and bright */}
+              <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#060d16] via-[#060d16]/90 via-55% to-transparent pointer-events-none z-10" />
 
               {/* Thin architectural blueprint corner marks */}
               <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-accent/40 z-20 pointer-events-none" />
