@@ -277,11 +277,6 @@ export function Hero() {
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
                     className="object-cover object-top"
-                    style={{
-                      filter: idx === 0
-                        ? "brightness(1.40) contrast(1.10) saturate(1.12)"
-                        : "brightness(1.25) contrast(1.08) saturate(1.08)",
-                    }}
                     priority={idx === 0}
                   />
                 </div>
