@@ -1590,6 +1590,86 @@ html, body {
 }
 
 /* ================================================================
+   VISITOR COUNTER BADGE (Top Bar next to Buy Me a Coffee)
+   ================================================================ */
+.visitors-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 4px 11px;
+  border-radius: 20px;
+  color: #f1f5f9;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.visitors-badge:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  transform: translateY(-1px);
+}
+.visitors-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38bdf8;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.visitors-content {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+.visitors-main {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.visitors-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: #38bdf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: -0.01em;
+}
+.visitors-word {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.visitors-since {
+  font-size: 8.5px;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .visitors-since {
+    display: none;
+  }
+  .visitors-badge {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .visitors-word {
+    display: none;
+  }
+}
+
+/* ================================================================
    BUY A COFFEE BUTTON & MODAL (eSewa Ganesh Chapagain)
    ================================================================ */
 .btn-coffee {
