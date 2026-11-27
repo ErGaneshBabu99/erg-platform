@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ArrowRight, FileText, BadgeCheck, Compass } from "lucide-react";
 import { ScrollIndicator } from "@/components/home/scroll-indicator";
@@ -23,10 +23,51 @@ const STATS = [
   { value: "Free", label: "Always Open" },
 ];
 
+const FOUNDER_SLIDES = [
+  {
+    src: "/images/founder/ganesh-1.jpg",
+    label: "Er. Ganesh Chapagain",
+    role: "Founder & Lead Civil Engineer",
+    activity: "Leadership & Platform Architect",
+  },
+  {
+    src: "/images/founder/ganesh-2.jpg",
+    label: "Site Supervision & Inspection",
+    role: "Structural Quality Assurance",
+    activity: "On-site Field Practice",
+  },
+  {
+    src: "/images/founder/ganesh-3.jpg",
+    label: "Technical Project Analysis",
+    role: "Government Norms & Estimation",
+    activity: "Civil Engineering Research",
+  },
+  {
+    src: "/images/founder/ganesh-4.jpg",
+    label: "Field Survey & Topography",
+    role: "High-Altitude GIS Trail Mapping",
+    activity: "Phidim to Charrate (3,450m)",
+  },
+  {
+    src: "/images/founder/ganesh-5.jpg",
+    label: "Engineering Advisory & Review",
+    role: "Consultation & Youth Mentorship",
+    activity: "Infrastructure Consultation",
+  },
+];
+
 export function Hero() {
   const [query, setQuery] = useState("");
   const [province, setProvince] = useState("");
+  const [activeSlide, setActiveSlide] = useState(0);
   const router = useRouter();
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % FOUNDER_SLIDES.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -216,45 +257,84 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Founder's Circular Mask Portrait */}
-          <div className="lg:col-span-5 xl:col-span-5 flex justify-center items-center py-6 lg:py-0 animate-erg-scale-in" style={{ animationDelay: "0.2s" }}>
-            <div className="relative group">
-              {/* Radiant outer ambient glow */}
-              <div className="absolute -inset-4 bg-gradient-to-tr from-accent/30 via-navy-400/25 to-accent/20 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 pointer-events-none" />
+          {/* Right Column: Founder's Dynamic Rectangular Showcase (Seamless Background Blend) */}
+          <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-center py-4 lg:py-0 animate-erg-scale-in" style={{ animationDelay: "0.2s" }}>
+            <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/5] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-navy-950/50 shadow-2xl backdrop-blur-sm group">
+              {/* Soft ambient back-glow blending into navy hero */}
+              <div className="absolute -inset-2 bg-gradient-to-tr from-accent/15 via-navy-500/10 to-transparent rounded-2xl blur-xl pointer-events-none" />
 
-              {/* Gradient border ring */}
-              <div className="relative p-1.5 sm:p-2 rounded-full bg-gradient-to-tr from-accent via-amber-300 to-navy-400 shadow-2xl">
-                {/* Dark inner spacer */}
-                <div className="p-1 rounded-full bg-navy-950">
-                  {/* Circular mask for founder photo */}
-                  <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-accent/40 shadow-inner bg-navy-900">
-                    <Image
-                      src="/images/founder/ganesh-1.jpg"
-                      alt="Er. Ganesh Chapagain - Founder & Civil Engineer"
-                      fill
-                      className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
-                      priority
-                    />
-                  </div>
+              {/* Dynamic Cycling Founder Photos */}
+              {FOUNDER_SLIDES.map((slide, idx) => (
+                <div
+                  key={slide.src}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    activeSlide === idx ? "opacity-100 z-0" : "opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.label}
+                    fill
+                    className="object-cover object-top filter brightness-[0.92] contrast-[1.04]"
+                    priority={idx === 0}
+                  />
+                </div>
+              ))}
+
+              {/* Multi-angle ambient gradient overlays — blends photo seamlessly into the dark background */}
+              {/* Deep bottom fade */}
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 via-42% to-transparent pointer-events-none z-10" />
+              {/* Left and right edge softening */}
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/40 via-transparent to-navy-950/40 pointer-events-none z-10" />
+              {/* Top edge softening */}
+              <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-navy-950/50 to-transparent pointer-events-none z-10" />
+
+              {/* Thin architectural blueprint corner marks */}
+              <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-accent/40 z-20 pointer-events-none" />
+              <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-accent/40 z-20 pointer-events-none" />
+              <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-accent/40 z-20 pointer-events-none" />
+              <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-accent/40 z-20 pointer-events-none" />
+
+              {/* Top Tag Pill */}
+              <div className="absolute top-3.5 left-3.5 z-20">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-950/80 border border-white/10 text-[11px] font-medium text-white/90 backdrop-blur-md shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{FOUNDER_SLIDES[activeSlide].activity}</span>
                 </div>
               </div>
 
-              {/* Floating Top Badge */}
-              <div className="absolute -top-3 -right-2 px-3 py-1.5 rounded-full bg-navy-900/90 border border-accent/40 text-white text-[11px] font-medium shadow-xl backdrop-blur-md flex items-center gap-1.5">
-                <span>🇳🇵</span> Nec Regd. Civil Engineer
-              </div>
+              {/* Bottom Embedded Content — Naturally integrated into the dark fade */}
+              <div className="absolute inset-x-0 bottom-0 p-5 z-20 text-left">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
+                    <BadgeCheck className="w-4 h-4 text-accent shrink-0" />
+                    <span>Er. Ganesh Chapagain</span>
+                    <span className="text-white/40 text-[10px] font-normal">| Nec Regd.</span>
+                  </div>
+                  <span className="text-[10px] text-white/40 font-mono">
+                    0{activeSlide + 1} / 0{FOUNDER_SLIDES.length}
+                  </span>
+                </div>
 
-              {/* Floating Bottom Badge */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full glass border border-white/20 shadow-2xl flex items-center gap-2.5 whitespace-nowrap backdrop-blur-md bg-navy-900/95 z-10">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-                <div className="text-left">
-                  <div className="text-white text-xs font-bold leading-tight flex items-center gap-1">
-                    Er. Ganesh Chapagain
-                    <BadgeCheck className="w-3.5 h-3.5 text-accent shrink-0 inline" />
-                  </div>
-                  <div className="text-accent text-[10px] font-medium leading-tight mt-0.5">
-                    Founder &amp; Lead Civil Engineer
-                  </div>
+                <h3 className="text-white font-display font-bold text-base sm:text-lg leading-snug">
+                  {FOUNDER_SLIDES[activeSlide].label}
+                </h3>
+                <p className="text-navy-300 text-xs mt-0.5 line-clamp-1">
+                  {FOUNDER_SLIDES[activeSlide].role}
+                </p>
+
+                {/* Progress indicator dashes */}
+                <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-white/10">
+                  {FOUNDER_SLIDES.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveSlide(i)}
+                      aria-label={`Slide ${i + 1}`}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        activeSlide === i ? "w-6 bg-accent" : "w-2 bg-white/20 hover:bg-white/40"
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
