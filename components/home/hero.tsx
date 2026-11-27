@@ -1,8 +1,9 @@
 "use client";
+
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, FileText, Download } from "lucide-react";
+import { Search, ArrowRight, FileText, BadgeCheck, Compass } from "lucide-react";
 import { ScrollIndicator } from "@/components/home/scroll-indicator";
 
 const PROVINCES = [
@@ -16,24 +17,16 @@ const PROVINCES = [
 ];
 
 const STATS = [
-  { value: "77", label: "Districts" },
+  { value: "77", label: "Districts Rates" },
   { value: "7", label: "Provinces" },
-  { value: "Free", label: "Always" },
-  { value: "PDF", label: "Direct Download" },
+  { value: "3,450m", label: "GIS Trail Range" },
+  { value: "Free", label: "Always Open" },
 ];
 
 export function Hero() {
   const [query, setQuery] = useState("");
   const [province, setProvince] = useState("");
   const router = useRouter();
-  const [currentBanner, setCurrentBanner] = useState(0);
-
-  useEffect(() => {
-  const timer = setInterval(() => {
-    setCurrentBanner((prev) => (prev + 1) % 4);
-  }, 3000);
-  return () => clearInterval(timer);
-}, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,145 +74,198 @@ export function Hero() {
         <div className="absolute top-[12%] right-[42%] w-12 h-12 border border-navy-300/15 rotate-45 animate-drift" />
       </div>
 
-      {/* Banner Slideshow - Right Side */}
-<div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:block w-[420px] h-[280px] rounded-2xl overflow-hidden shadow-2xl">
-  {[1, 2, 3, 4].map((num) => (
-    <div
-      key={num}
-      className={`absolute inset-0 transition-opacity duration-1000 ${
-        currentBanner === num - 1 ? "opacity-100" : "opacity-0"
-      }`}
-    >
-      <Image
-        src={`/Banner${num}.png`}
-        alt={`Er G Banner ${num}`}
-        fill
-        className="object-cover"
-        priority={num === 1}
-      />
-    </div>
-  ))}
-  {/* Dots indicator */}
-  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
-    {[0, 1, 2, 3].map((i) => (
-      <button
-        key={i}
-        onClick={() => setCurrentBanner(i)}
-        className={`w-2 h-2 rounded-full transition-all duration-300 ${
-          currentBanner === i ? "bg-white w-5" : "bg-white/50"
-        }`}
-      />
-    ))}
-  </div>
-</div>
-
-
-      <div className="container-erg relative">
-        {/* Tag line */}
-        <div className="flex items-center gap-2.5 mb-7 animate-erg-fade-up" style={{ animationDelay: "0.05s" }}>
-          <span className="inline-block w-6 h-px bg-accent" />
-          <span className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-            Nepal&apos;s Engineering Resource Platform
-          </span>
-        </div>
-
-        {/* Headline */}
-        <h1
-          className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-white leading-[1.08] tracking-tight mb-5 max-w-2xl animate-erg-fade-up"
-          style={{ animationDelay: "0.15s" }}
-        >
-          District Rate{" "}
-          <span className="text-gradient-gold">Database Nepal</span>
-        </h1>
-
-        <p
-          className="text-navy-300 text-base md:text-lg max-w-lg mb-10 leading-relaxed animate-erg-fade-up"
-          style={{ animationDelay: "0.25s" }}
-        >
-          Official district rates for all 77 districts of Nepal.
-          Free PDF downloads, updated every fiscal year.
-        </p>
-
-        {/* Search form — glass card */}
-        <form
-          onSubmit={handleSearch}
-          className="max-w-xl mb-6 animate-erg-scale-in"
-          style={{ animationDelay: "0.35s" }}
-        >
-          <div className="focus-glow flex gap-2 p-1.5 glass rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.25)] transition-shadow duration-300">
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search district... e.g. Kathmandu"
-                className="w-full pl-10 pr-3 py-2.5 bg-transparent text-white placeholder-white/35 text-sm focus:outline-none"
-                aria-label="Search district"
-              />
+      <div className="container-erg relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          {/* Left Column: Greeting, Platform Feature Summary, Search & Actions */}
+          <div className="lg:col-span-7 xl:col-span-7">
+            {/* Welcoming Tag Badge */}
+            <div
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold tracking-wide uppercase mb-5 animate-erg-fade-up"
+              style={{ animationDelay: "0.05s" }}
+            >
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              <span>We Are Happy to Welcome You</span>
             </div>
-            <select
-              value={province}
-              onChange={(e) => setProvince(e.target.value)}
-              className="px-3 py-2.5 bg-white/8 text-white/70 text-sm rounded-lg focus:outline-none cursor-pointer border-0 appearance-none hidden sm:block transition-colors hover:bg-white/12"
-              aria-label="Filter by province"
-              style={{ minWidth: 120 }}
-            >
-              <option value="" className="text-gray-900 bg-white">All Provinces</option>
-              {PROVINCES.map((p) => (
-                <option key={p} value={p} className="text-gray-900 bg-white">{p}</option>
-              ))}
-            </select>
-            <button
-              type="submit"
-              className="shine flex items-center gap-1.5 px-5 py-2.5 bg-accent hover:bg-accent-dark text-white text-sm font-semibold rounded-lg transition-all duration-200 hover:shadow-[0_4px_20px_rgba(200,168,75,0.4)] hover:-translate-y-0.5 whitespace-nowrap"
-            >
-              Search
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
 
-          {/* Popular */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-3 px-1">
-            <span className="text-white/30 text-xs">Popular:</span>
-            {["Kathmandu", "Lalitpur", "Bhaktapur", "Pokhara", "Chitwan"].map((d) => (
+            {/* Headline */}
+            <h1
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-[1.12] tracking-tight mb-4 max-w-2xl animate-erg-fade-up"
+              style={{ animationDelay: "0.12s" }}
+            >
+              Welcome to <span className="text-gradient-gold">Er. Ganesh Platform</span>
+            </h1>
+
+            {/* Comprehensive Platform Features Summary */}
+            <p
+              className="text-navy-200 text-sm sm:text-base md:text-lg max-w-xl mb-6 leading-relaxed animate-erg-fade-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Nepal&apos;s unified digital engineering hub offering official Government District Rates, construction rate analysis, interactive offline GIS trekking navigation, and professional civil engineering expertise.
+            </p>
+
+            {/* Feature Highlights Grid */}
+            <div
+              className="grid grid-cols-2 gap-2.5 max-w-xl mb-7 animate-erg-fade-up"
+              style={{ animationDelay: "0.25s" }}
+            >
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/40 transition-colors">
+                <span className="text-xl shrink-0">🏛️</span>
+                <div className="min-w-0">
+                  <div className="text-white text-xs font-semibold">77 District Rates</div>
+                  <div className="text-navy-300 text-[11px] truncate">Free PDFs &amp; search</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/40 transition-colors">
+                <span className="text-xl shrink-0">📊</span>
+                <div className="min-w-0">
+                  <div className="text-white text-xs font-semibold">Rate Analysis</div>
+                  <div className="text-navy-300 text-[11px] truncate">Norms &amp; cost estimation</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/40 transition-colors">
+                <span className="text-xl shrink-0">🗺️</span>
+                <div className="min-w-0">
+                  <div className="text-white text-xs font-semibold">Offline GIS Map</div>
+                  <div className="text-navy-300 text-[11px] truncate">Phidim to Charrate (3,450m)</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/40 transition-colors">
+                <span className="text-xl shrink-0">📐</span>
+                <div className="min-w-0">
+                  <div className="text-white text-xs font-semibold">Engineering Solutions</div>
+                  <div className="text-navy-300 text-[11px] truncate">Supervision &amp; consultation</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Search form — glass card */}
+            <form
+              onSubmit={handleSearch}
+              className="max-w-xl mb-6 animate-erg-scale-in"
+              style={{ animationDelay: "0.32s" }}
+            >
+              <div className="focus-glow flex gap-2 p-1.5 glass rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.25)] transition-shadow duration-300">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search district rates... e.g. Kathmandu, Panchthar"
+                    className="w-full pl-10 pr-3 py-2.5 bg-transparent text-white placeholder-white/35 text-sm focus:outline-none"
+                    aria-label="Search district"
+                  />
+                </div>
+                <select
+                  value={province}
+                  onChange={(e) => setProvince(e.target.value)}
+                  className="px-3 py-2.5 bg-white/8 text-white/70 text-sm rounded-lg focus:outline-none cursor-pointer border-0 appearance-none hidden sm:block transition-colors hover:bg-white/12"
+                  aria-label="Filter by province"
+                  style={{ minWidth: 120 }}
+                >
+                  <option value="" className="text-gray-900 bg-white">All Provinces</option>
+                  {PROVINCES.map((p) => (
+                    <option key={p} value={p} className="text-gray-900 bg-white">{p}</option>
+                  ))}
+                </select>
+                <button
+                  type="submit"
+                  className="shine flex items-center gap-1.5 px-5 py-2.5 bg-accent hover:bg-accent-dark text-white text-sm font-semibold rounded-lg transition-all duration-200 hover:shadow-[0_4px_20px_rgba(200,168,75,0.4)] hover:-translate-y-0.5 whitespace-nowrap"
+                >
+                  Search
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Popular quick links */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-3 px-1">
+                <span className="text-white/30 text-xs">Popular:</span>
+                {["Panchthar", "Kathmandu", "Lalitpur", "Jhapa", "Ilam"].map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => router.push(`/district-rate?q=${d}`)}
+                    className="link-underline text-xs text-white/45 hover:text-white/85 transition-colors"
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </form>
+
+            {/* CTA action buttons */}
+            <div
+              className="flex flex-wrap items-center gap-3 mb-8 animate-erg-fade-up"
+              style={{ animationDelay: "0.38s" }}
+            >
               <button
-                key={d}
-                type="button"
-                onClick={() => router.push(`/district-rate?q=${d}`)}
-                className="link-underline text-xs text-white/45 hover:text-white/85 transition-colors"
+                onClick={() => router.push("/district-rate")}
+                className="shine group flex items-center gap-2 px-6 py-3 bg-white hover:bg-gray-50 text-navy-900 text-sm font-bold rounded-xl transition-all duration-300 hover:shadow-[0_8px_24px_rgba(255,255,255,0.15)] hover:-translate-y-0.5"
               >
-                {d}
+                <FileText className="w-4 h-4" />
+                Browse 77 Districts
               </button>
-            ))}
+              <button
+                onClick={() => router.push("/map")}
+                className="group flex items-center gap-2 px-6 py-3 glass text-accent hover:text-white text-sm font-semibold rounded-xl transition-all duration-300 hover:bg-accent/20 hover:-translate-y-0.5 border border-accent/30"
+              >
+                <Compass className="w-4 h-4 text-accent" />
+                Interactive GIS Map
+              </button>
+            </div>
           </div>
-        </form>
 
-        {/* Stronger CTA row */}
-        <div
-          className="flex flex-wrap items-center gap-3 mb-12 animate-erg-fade-up"
-          style={{ animationDelay: "0.4s" }}
-        >
-          <button
-            onClick={() => router.push("/district-rate")}
-            className="shine group flex items-center gap-2 px-6 py-3 bg-white hover:bg-gray-50 text-navy-900 text-sm font-bold rounded-xl transition-all duration-300 hover:shadow-[0_8px_24px_rgba(255,255,255,0.15)] hover:-translate-y-0.5"
-          >
-            <FileText className="w-4 h-4" />
-            Browse All Districts
-          </button>
-          <button
-            onClick={() => router.push("/district-rate?q=Kathmandu")}
-            className="group flex items-center gap-2 px-6 py-3 glass text-white text-sm font-semibold rounded-xl transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5"
-          >
-            <Download className="w-4 h-4" />
-            Quick Download
-          </button>
+          {/* Right Column: Founder's Circular Mask Portrait */}
+          <div className="lg:col-span-5 xl:col-span-5 flex justify-center items-center py-6 lg:py-0 animate-erg-scale-in" style={{ animationDelay: "0.2s" }}>
+            <div className="relative group">
+              {/* Radiant outer ambient glow */}
+              <div className="absolute -inset-4 bg-gradient-to-tr from-accent/30 via-navy-400/25 to-accent/20 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500 pointer-events-none" />
+
+              {/* Gradient border ring */}
+              <div className="relative p-1.5 sm:p-2 rounded-full bg-gradient-to-tr from-accent via-amber-300 to-navy-400 shadow-2xl">
+                {/* Dark inner spacer */}
+                <div className="p-1 rounded-full bg-navy-950">
+                  {/* Circular mask for founder photo */}
+                  <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-accent/40 shadow-inner bg-navy-900">
+                    <Image
+                      src="/images/founder/ganesh-1.jpg"
+                      alt="Er. Ganesh Chapagain - Founder & Civil Engineer"
+                      fill
+                      className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Top Badge */}
+              <div className="absolute -top-3 -right-2 px-3 py-1.5 rounded-full bg-navy-900/90 border border-accent/40 text-white text-[11px] font-medium shadow-xl backdrop-blur-md flex items-center gap-1.5">
+                <span>🇳🇵</span> Nec Regd. Civil Engineer
+              </div>
+
+              {/* Floating Bottom Badge */}
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full glass border border-white/20 shadow-2xl flex items-center gap-2.5 whitespace-nowrap backdrop-blur-md bg-navy-900/95 z-10">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
+                <div className="text-left">
+                  <div className="text-white text-xs font-bold leading-tight flex items-center gap-1">
+                    Er. Ganesh Chapagain
+                    <BadgeCheck className="w-3.5 h-3.5 text-accent shrink-0 inline" />
+                  </div>
+                  <div className="text-accent text-[10px] font-medium leading-tight mt-0.5">
+                    Founder &amp; Lead Civil Engineer
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         {/* Stats row */}
         <div
-          className="flex flex-wrap gap-8 pt-10 border-t border-white/10 animate-erg-fade-up"
-          style={{ animationDelay: "0.5s" }}
+          className="flex flex-wrap gap-8 pt-8 border-t border-white/10 mt-8 animate-erg-fade-up"
+          style={{ animationDelay: "0.45s" }}
         >
           {STATS.map((stat) => (
             <div key={stat.label} className="hover-lift cursor-default">
