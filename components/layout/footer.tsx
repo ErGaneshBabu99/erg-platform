@@ -26,7 +26,8 @@ const footerLinks = {
   resources: [
     { label: "BOQ Preparation Guide", href: "/blog" },
     { label: "District Rate FAQs", href: "/district-rate" },
-    { label: "Engineering Career Tips", href: "/blog" },
+    { label: "Interactive GIS Trek Map", href: "/map" },
+    { label: "Engineering Career Tips", href: "/blog?category=career" },
   ],
   coming: [
     { label: "Building Design" },
@@ -159,7 +160,7 @@ export function Footer() {
             <h3 className="font-semibold text-white mb-4 text-xs uppercase tracking-widest">Platform</h3>
             <ul className="space-y-2.5">
               {footerLinks.platform.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link href={link.href} className="link-underline text-sm text-navy-400 hover:text-white transition-colors duration-200">
                     {link.label}
                   </Link>
@@ -173,7 +174,7 @@ export function Footer() {
             <h3 className="font-semibold text-white mb-4 text-xs uppercase tracking-widest">Resources</h3>
             <ul className="space-y-2.5">
               {footerLinks.resources.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link href={link.href} className="link-underline text-sm text-navy-400 hover:text-white transition-colors duration-200">
                     {link.label}
                   </Link>
@@ -187,7 +188,7 @@ export function Footer() {
             <h3 className="font-semibold text-white mb-4 text-xs uppercase tracking-widest">Company</h3>
             <ul className="space-y-2.5">
               {footerLinks.company.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link href={link.href} className="link-underline text-sm text-navy-400 hover:text-white transition-colors duration-200">
                     {link.label}
                   </Link>
