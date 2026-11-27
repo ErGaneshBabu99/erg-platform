@@ -276,7 +276,7 @@ export function Hero() {
                     alt={slide.label}
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
-                    className="object-cover object-top"
+                    className="object-cover object-top scale-110 origin-top transition-transform duration-700"
                     priority={idx === 0}
                   />
                 </div>
