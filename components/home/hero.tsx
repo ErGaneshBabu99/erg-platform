@@ -275,19 +275,22 @@ export function Hero() {
                     src={slide.src}
                     alt={slide.label}
                     fill
-                    className="object-cover object-top filter brightness-[0.92] contrast-[1.04]"
+                    sizes="(max-width: 768px) 100vw, 420px"
+                    className={`object-cover object-top transition-all duration-700 ${
+                      idx === 0
+                        ? "brightness-[1.18] contrast-[1.06] saturate-[1.08]"
+                        : "brightness-[1.08] contrast-[1.04]"
+                    }`}
                     priority={idx === 0}
                   />
                 </div>
               ))}
 
               {/* Multi-angle ambient gradient overlays — blends photo seamlessly into the dark background */}
-              {/* Deep bottom fade */}
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 via-42% to-transparent pointer-events-none z-10" />
-              {/* Left and right edge softening */}
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/40 via-transparent to-navy-950/40 pointer-events-none z-10" />
-              {/* Top edge softening */}
-              <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-navy-950/50 to-transparent pointer-events-none z-10" />
+              {/* Crisp bottom fade: only anchors the lower 32% so the face, head, and torso stay 100% clean, clear and bright */}
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/85 via-30% to-transparent pointer-events-none z-10" />
+              {/* Very subtle side edge softening */}
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/20 via-transparent to-navy-950/20 pointer-events-none z-10" />
 
               {/* Thin architectural blueprint corner marks */}
               <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-accent/40 z-20 pointer-events-none" />

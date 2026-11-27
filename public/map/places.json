@@ -115,6 +115,45 @@
       "is_featured_partner": true
     },
     {
+      "id": "AK-005",
+      "name_en": "Aakase",
+      "name_np": "आकासे",
+      "location_name": "Aakase, Falelung / Yangwarak Route, Panchthar",
+      "coordinates": {
+        "lat": 27.159672,
+        "lng": 87.852604,
+        "elevation_m": 1960
+      },
+      "categories": [
+        "tea_food",
+        "essentials"
+      ],
+      "owner_name": "Local Community",
+      "phones": [
+        {
+          "label": "Local Assistance",
+          "number": "+9779814065193"
+        }
+      ],
+      "website": "https://erganesh.com.np",
+      "opening_hours": "6:00 AM - 8:00 PM",
+      "facilities": {
+        "wifi_available": false,
+        "online_payment_qr": true,
+        "home_delivery": false,
+        "emergency_fuel": true
+      },
+      "items_available": [
+        "Scenic Mountain Ridge Stop",
+        "Local Tea, Snacks & Cold Drinks",
+        "Trekker Rest Stop & Orientation",
+        "Emergency Assistance"
+      ],
+      "image": "/images/places/ganesh-varieties_1.webp",
+      "description": "Aakase (आकासे) is an important scenic transit and resting point situated at 27.159672°N, 87.852604°E along the ridge between Pulbhanjyang and Prangbung. Excellent spot for a warm tea break and panoramic hill views before continuing to Charrate.",
+      "is_featured_partner": false
+    },
+    {
       "id": "PR-003",
       "name_en": "Prangbung Bazar",
       "name_np": "प्राङबुङ बजार",
