@@ -34,19 +34,30 @@ export const revalidate = 3600;
 
 async function getLatestRates() {
   try {
-    return await prisma.districtRate.findMany({
+    const rates = await prisma.districtRate.findMany({
       where: { status: "PUBLISHED" },
-      orderBy: [
-        { downloadCountAfter: "desc" },
-        { downloadCount: "desc" },
-        { publishedAt: "desc" },
-      ],
-      take: 8,
+      take: 24,
       include: {
         district: { include: { province: { select: { name: true } } } },
         fiscalYear: { select: { year: true } },
       },
     });
+
+    return rates
+      .sort((a, b) => {
+        const totalA =
+          (a.downloadCount ?? 0) +
+          (a.downloadCountAfter ?? 0) +
+          (a.viewCount ?? 0) +
+          (a.viewCountAfter ?? 0);
+        const totalB =
+          (b.downloadCount ?? 0) +
+          (b.downloadCountAfter ?? 0) +
+          (b.viewCount ?? 0) +
+          (b.viewCountAfter ?? 0);
+        return totalB - totalA;
+      })
+      .slice(0, 8);
   } catch {
     return [];
   }

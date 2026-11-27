@@ -14,6 +14,8 @@ interface DistrictRateCardProps {
   fiscalYear: { year: string };
   downloadCount: number;
   downloadCountAfter?: number;
+  viewCount?: number;
+  viewCountAfter?: number;
   publishedAt: Date | null;
   featured?: boolean;
 }
@@ -24,8 +26,16 @@ export function DistrictRateCard({
   fiscalYear,
   downloadCount,
   downloadCountAfter = 0,
+  viewCount = 0,
+  viewCountAfter = 0,
   featured = false,
 }: DistrictRateCardProps) {
+  const totalDownloads =
+    (downloadCount ?? 0) +
+    (downloadCountAfter ?? 0) +
+    (viewCount ?? 0) +
+    (viewCountAfter ?? 0);
+
   return (
     <Link
       href={"/district-rate/" + slug}
@@ -53,7 +63,7 @@ export function DistrictRateCard({
       </div>
       <div className="flex items-center gap-1 text-xs text-gray-400 flex-shrink-0">
         <Download className="w-3.5 h-3.5" />
-        {formatNumber(downloadCount + downloadCountAfter)}
+        {formatNumber(totalDownloads)}
       </div>
       <button
         type="button"
