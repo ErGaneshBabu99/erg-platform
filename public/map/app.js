@@ -499,15 +499,7 @@ const MarkerManager = {
       ? `<div class="featured-badge">⭐ Featured Partner</div>`
       : '';
 
-    // Calculate distance
-    let distBadge = '';
-    if (GPSTracker._lastLatLng) {
-      const d = MapManager.haversine(GPSTracker._lastLatLng[0], GPSTracker._lastLatLng[1], coords.lat, coords.lng);
-      distBadge = `<div class="sheet-dist-pill">📍 तपाईंको स्थानबाट <strong>${d.toFixed(1)} km</strong> टाढा</div>`;
-    } else {
-      const dPhidim = MapManager.haversine(27.142431, 87.766814, coords.lat, coords.lng);
-      distBadge = `<div class="sheet-dist-pill">📍 फिदिम बजारबाट <strong>${dPhidim.toFixed(1)} km</strong> टाढा</div>`;
-    }
+
 
     // Why Charrate Spotlight for Yak Lodge (YL-004)
     let whyCharrateBlock = '';
@@ -597,8 +589,6 @@ const MarkerManager = {
         </div>
         <div class="shop-name-np">${p.name_np || ''}</div>
       </div>
-
-      ${distBadge}
 
       <!-- Dedicated Highlighted Order & Service Call Box -->
       <div class="shop-order-call-box">
@@ -1268,8 +1258,8 @@ async function init() {
   // 6. Init offline manager (registers SW)
   await OfflineManager.init();
 
-  // 7. Auto-request & lock live high-accuracy satellite GPS (updates HUD & places live beacon)
-  GPSTracker.start(false);
+  // 7. Auto-request & lock live high-accuracy satellite GPS (updates HUD, places beacon & auto-zooms to user location)
+  GPSTracker.start(true);
 }
 
 // Boot
