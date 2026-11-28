@@ -37,35 +37,35 @@ const CONFIG = {
   offlineZoomMin: 11,
   offlineZoomMax: 15,
   
-  // Tile URLs (Google Hybrid Satellite is DEFAULT; maxNativeZoom: 16 ensures Leaflet upscales seamlessly without 404s)
+  // Tile URLs (Google Hybrid Satellite is DEFAULT; maxNativeZoom: 19 ensures Leaflet upscales seamlessly without 404s)
   tiles: {
     googleHybrid: {
       url: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
       attribution: '&copy; Google Satellite &amp; Maxar',
       subdomains: ['0', '1', '2', '3'],
-      maxNativeZoom: 16,
-      maxZoom: 21,
+      maxNativeZoom: 19,
+      maxZoom: 22,
       name: '🛰️ Google Hybrid Satellite'
     },
     satellite: {
       url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       attribution: '&copy; Esri, Maxar, Earthstar Geographics',
-      maxNativeZoom: 16,
-      maxZoom: 21,
+      maxNativeZoom: 18,
+      maxZoom: 22,
       name: '🌍 Esri World Imagery'
     },
     osm: {
       url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '&copy; OpenStreetMap contributors',
-      maxNativeZoom: 18,
-      maxZoom: 21,
+      maxNativeZoom: 19,
+      maxZoom: 22,
       name: '🗺️ OpenStreetMap'
     },
     topo: {
       url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
       attribution: '&copy; OpenTopoMap',
-      maxNativeZoom: 16,
-      maxZoom: 21,
+      maxNativeZoom: 17,
+      maxZoom: 22,
       name: '🏔️ Mountain Topo'
     }
   }
@@ -340,6 +340,10 @@ const MarkerManager = {
     essentials: { emoji: '🎒', color: '#8b5cf6' },
     fuel:       { emoji: '⛽', color: '#f97316' },
     garage:     { emoji: '🔧', color: '#3b82f6' },
+    attraction: { emoji: '🏔️', color: '#06b6d4' },
+    scenic:     { emoji: '📸', color: '#3b82f6' },
+    lake:       { emoji: '🌊', color: '#0284c7' },
+    lodging:    { emoji: '🏡', color: '#10b981' },
     default:    { emoji: '📍', color: '#6b7280' }
   },
 
@@ -543,6 +547,41 @@ const MarkerManager = {
         </div>
       `;
     }
+    // Spotlight for Jhanda Pokhari (JP-006)
+    let jhandaPokhariBlock = '';
+    if (p.id === 'JP-006') {
+      jhandaPokhariBlock = `
+        <div class="sheet-why-section">
+          <div class="sheet-why-head">
+            <span class="sheet-why-badge">🌊 झण्डा पोखरी | JHANDA POKHARI</span>
+            <h3 class="sheet-why-title">फालेलुङ–४, पाँचथर (३,३८० मिटर)</h3>
+          </div>
+
+          <!-- Photo Gallery -->
+          <div class="sheet-why-gallery">
+            <img src="images/places/jhanda-pokhari.jpg" alt="Jhanda Pokhari Himalayan Reflection" class="sheet-why-img" />
+            <img src="images/places/jhanda-pokhari_1.jpg" alt="Pristine Waters of Jhanda Pokhari" class="sheet-why-img" />
+            <img src="images/places/jhanda-pokhari_2.png" alt="Alpine Landscape of Jhanda Pokhari" class="sheet-why-img" />
+          </div>
+
+          <p class="sheet-why-p">
+            <strong>झण्डा पोखरी (३,३८० मिटर)</strong> फालेलुङ गाउँपालिका वडा नं. ४ मा अवस्थित एक अति रमणीय तथा पवित्र उच्च हिमाली ताल हो। यहाँको कञ्चन पानीमा आकाश र कञ्चनजङ्घा हिमशृङ्खलाको मनमोहक प्रतिविम्ब (Reflection) देखिन्छ।
+          </p>
+
+          <p class="sheet-why-p">
+            नेपाली कथानक चलचित्र <strong>'उनको स्विटर' (Unko Sweater - विपिन कार्की, मिरुना मगर)</strong> को प्रमुख दृश्यहरू यही झण्डा पोखरी तथा चारराते क्षेत्रमा छायाङ्कन (Film Shooting) गरिएको थियो।
+          </p>
+
+          <div class="sheet-why-highlights">
+            <div class="sheet-hl-card"><span class="hl-ico">🎬</span><strong>Movie Shooting Spot</strong><p>'Unko Sweater' Film Location</p></div>
+            <div class="sheet-hl-card"><span class="hl-ico">📸</span><strong>Crystal Reflection</strong><p>Himalayan reflection lake</p></div>
+            <div class="sheet-hl-card"><span class="hl-ico">🥾</span><strong>Trek Distance</strong><p>~1.8 km from Charrate Ridge</p></div>
+            <div class="sheet-hl-card"><span class="hl-ico">✨</span><strong>Sacred Waters</strong><p>Pristine alpine eco-haven</p></div>
+          </div>
+        </div>
+      `;
+    }
+
 
     // Facilities
     const fac = p.facilities || {};
@@ -607,6 +646,7 @@ const MarkerManager = {
         ${p.owner_name ? `<div class="meta-row"><span class="meta-icon">👤</span> ${p.owner_name}</div>` : ''}
       </div>
       ${whyCharrateBlock}
+      ${jhandaPokhariBlock}
       ${facBadges ? `<div class="facility-badges">${facBadges}</div>` : ''}
       ${p.description ? `<p class="shop-description">${p.description}</p>` : ''}
       ${itemsHTML ? `<div class="section-label">Available Items / सुविधाहरू</div><ul class="items-list">${itemsHTML}</ul>` : ''}
@@ -729,29 +769,20 @@ const MapManager = {
     // Position zoom control top-left
     this._map.zoomControl.setPosition('topleft');
 
-    // Lightweight inline SVG fallback tile so missing/offline tiles never show blank grey
-    const FALLBACK_TILE = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <rect width="256" height="256" fill="#0f172a"/>
-  <path d="M0 190 Q64 165 128 178 T256 168 L256 256 L0 256 Z" fill="#1e293b" opacity="0.8"/>
-  <path d="M0 220 Q64 200 128 212 T256 204 L256 256 L0 256 Z" fill="#334155" opacity="0.8"/>
-  <text x="128" y="128" fill="#475569" font-family="sans-serif" font-size="11" text-anchor="middle" font-weight="bold">🏔️ Phidim - Charrate Trail</text>
-</svg>
-    `);
-
     // High performance tile configuration:
-    // keepBuffer: 16 keeps a large ring of tiles cached in memory
+    // keepBuffer: 24 keeps a large ring of tiles cached in memory
     // updateWhenIdle: false loads tiles instantly during panning
-    // updateWhenZooming: true prevents tiles disappearing during zoom
+    // updateWhenZooming: true ensures smooth zoom scaling without disappearing tiles
+    // Leaflet retains parent/child zoom tiles smoothly without replacing them with error tiles
     const layerOpts = (cfg) => ({
       attribution: cfg.attribution,
       subdomains: cfg.subdomains || 'abc',
       maxNativeZoom: cfg.maxNativeZoom,
       maxZoom: cfg.maxZoom,
-      keepBuffer: 16,
+      keepBuffer: 24,
       updateWhenIdle: false,
       updateWhenZooming: true,
-      errorTileUrl: FALLBACK_TILE
+      crossOrigin: true
     });
 
     // Build base layers — Google Hybrid is DEFAULT for crystal clear zoom without grey screens
@@ -1108,12 +1139,16 @@ const BuyCoffeeModal = {
     this.modal = document.getElementById('coffee-modal');
     this.backdrop = document.getElementById('coffee-modal-backdrop');
     const btnOpen = document.getElementById('btn-buy-coffee');
+    const btnSupport = document.getElementById('btn-support-features');
     const btnClose = document.getElementById('btn-close-coffee');
     const btnDone = document.getElementById('btn-done-coffee');
     const btnCopy = document.getElementById('btn-copy-esewa-id');
 
     if (btnOpen) {
       btnOpen.addEventListener('click', () => this.open());
+    }
+    if (btnSupport) {
+      btnSupport.addEventListener('click', () => this.open());
     }
     if (btnClose) {
       btnClose.addEventListener('click', () => this.close());
@@ -1228,7 +1263,57 @@ const WhyCharrateModal = {
   }
 };
 
+// ============ TRAIL GUIDE & SURVEYOR MODAL ============
+const TrailGuideModal = {
+  modal: null,
+  backdrop: null,
+  init() {
+    this.modal = document.getElementById('trail-guide-modal');
+    this.backdrop = document.getElementById('trail-guide-backdrop');
+    const btnOpen = document.getElementById('btn-open-trail-guide');
+    const btnClose = document.getElementById('btn-close-trail-guide');
+    const btnGps = document.getElementById('btn-guide-start-gps');
+
+    if (btnOpen) btnOpen.addEventListener('click', () => this.open());
+    if (btnClose) btnClose.addEventListener('click', () => this.close());
+    if (this.backdrop) this.backdrop.addEventListener('click', () => this.close());
+    if (btnGps) {
+      btnGps.addEventListener('click', () => {
+        this.close();
+        GPSTracker.start(true);
+        Toast.show('🚀 GPS Active! Navigating along Phidim - Charrate Trail', 'success', 3000);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.modal && !this.modal.classList.contains('hidden')) {
+        this.close();
+      }
+    });
+  },
+  open() {
+    if (this.modal) this.modal.classList.remove('hidden');
+  },
+  close() {
+    if (this.modal) this.modal.classList.add('hidden');
+  }
+};
+
 // ============ LIVE VISITOR TRACKER (Since 11/27/2026) ============
+function formatVisitorCount(num) {
+  if (num < 100) return String(num);
+  if (num < 1000) {
+    // 3 digits: 100 -> 0.1k, 250 -> 0.3k, etc.
+    const k = (num / 1000).toFixed(1);
+    return k + 'k';
+  }
+  if (num < 1000000) {
+    const k = (num / 1000).toFixed(1);
+    return k.endsWith('.0') ? k.slice(0, -2) + 'k' : k + 'k';
+  }
+  return (num / 1000000).toFixed(1) + 'M';
+}
+
 const VisitorTracker = {
   async init() {
     const badge = document.getElementById('map-visitors-badge');
@@ -1236,9 +1321,10 @@ const VisitorTracker = {
     if (!badge || !countEl) return;
 
     badge.addEventListener('click', () => {
-      const total = badge.dataset.total || countEl.textContent || '1';
-      const unique = badge.dataset.unique || total;
-      Toast.show(`👤 Trek Map Live Visitors: ${total} visits (${unique} unique visitors) since 11/27/2026. Live verified data!`, 'info', 5000);
+      const raw = badge.dataset.rawTotal || badge.dataset.total || '1';
+      const num = Number(raw) || 1;
+      const unique = badge.dataset.unique || String(num);
+      Toast.show(`👤 Trek Map Live Visitors: ${num.toLocaleString()} total visits (${unique} unique visitors) since 11/27/2026. Live verified data!`, 'info', 5000);
     });
 
     // 1. Post real pageview to track this visit in database
@@ -1260,17 +1346,20 @@ const VisitorTracker = {
         const data = await res.json();
         // Count from baseline date (11/27/2026). Ensure at least 1 since user is currently on the page.
         const total = Math.max(data.totalViews || 0, data.uniqueVisitors || 0, 1);
-        countEl.textContent = total.toLocaleString();
-        badge.dataset.total = String(data.totalViews || total);
+        countEl.textContent = formatVisitorCount(total);
+        badge.dataset.rawTotal = String(total);
+        badge.dataset.total = String(total);
         badge.dataset.unique = String(data.uniqueVisitors || total);
-        badge.setAttribute('title', `Total visitors from 11/27/2026: ${total} (Exact verified live data)`);
+        badge.setAttribute('title', `Total visitors from 11/27/2026: ${total} (Click to see exact count)`);
       } else {
         countEl.textContent = '1';
+        badge.dataset.rawTotal = '1';
       }
     } catch (e) {
       // Offline fallback: show 1
       if (countEl.textContent === '...' || !countEl.textContent) {
         countEl.textContent = '1';
+        badge.dataset.rawTotal = '1';
       }
     }
   }
@@ -1288,6 +1377,7 @@ async function init() {
   initFilterBar();
   BuyCoffeeModal.init();
   WhyCharrateModal.init();
+  TrailGuideModal.init();
 
   // 3. Fit route button
   document.getElementById('btn-fit-route').addEventListener('click', () => MapManager.fitRoute());

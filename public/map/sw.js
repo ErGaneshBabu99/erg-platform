@@ -4,7 +4,7 @@
    Offline-first caching for Leaflet tiles, GeoJSON, and UI
    ============================================================ */
 
-const CACHE_VERSION = 'v2.0.0';
+const CACHE_VERSION = 'v2.1.0';
 const STATIC_CACHE = `trek-map-static-${CACHE_VERSION}`;
 const TILE_CACHE = `trek-map-tiles-${CACHE_VERSION}`;
 
@@ -33,6 +33,12 @@ const STATIC_ASSETS = [
   './images/places/charrate-yak-lodge_2.webp',
   './images/places/charrate-yak-lodge_3.webp',
   '/map/images/places/charrate-yak-lodge.webp',
+  './images/places/jhanda-pokhari.jpg',
+  './images/places/jhanda-pokhari_1.jpg',
+  './images/places/jhanda-pokhari_2.png',
+  '/map/images/places/jhanda-pokhari.jpg',
+  '/map/images/places/jhanda-pokhari_1.jpg',
+  '/map/images/places/jhanda-pokhari_2.png',
   './images/esewa-qr.webp',
   './images/esewa-qr.png',
   '/map/images/esewa-qr.webp',
@@ -98,7 +104,10 @@ self.addEventListener('fetch', event => {
           }
           return networkRes;
         } catch (err) {
-          // If offline and tile not yet in cache, return 404 (Leaflet will display errorTileUrl fallback)
+          // If aborted by user zooming/panning rapidly, do not treat as permanent missing tile
+          if (err && (err.name === 'AbortError' || request.signal?.aborted)) {
+            return new Response('', { status: 499, statusText: 'Aborted Zoom Request' });
+          }
           return new Response('', { status: 404, statusText: 'Tile not cached offline' });
         }
       })

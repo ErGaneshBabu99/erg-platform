@@ -233,6 +233,56 @@
       "image": "/images/places/charrate-yak-lodge.webp",
       "description": "Iconic high-altitude mountain lodge situated at Charrate (3,450m), Falelung-4, Panchthar on the India (Sikkim–West Bengal) border ridge. The ultimate endpoint of the Phidim-Charrate trek, offering breathtaking 360-degree panoramic views of Mt. Kanchenjunga, Kumbhakarna (Jannu), Makalu, and the Singalila ridge. Cozy shelter, roaring hearth fire, and authentic mountain hospitality.",
       "is_featured_partner": true
+    },
+    {
+      "id": "JP-006",
+      "name_en": "Jhanda Pokhari",
+      "name_np": "झण्डा पोखरी",
+      "location_name": "Jhanda Pokhari, Falelung-4, Panchthar & Border Ridge",
+      "coordinates": {
+        "lat": 27.1349381,
+        "lng": 87.9867353,
+        "elevation_m": 3380
+      },
+      "categories": [
+        "attraction",
+        "scenic",
+        "tea_food"
+      ],
+      "owner_name": "Community & Nature Conservation",
+      "phones": [
+        {
+          "label": "Er. Ganesh Chapagain (Surveyor / Info)",
+          "number": "+9779847805353"
+        },
+        {
+          "label": "Local Guide & Emergency",
+          "number": "+9779814065193"
+        }
+      ],
+      "website": "https://erganesh.com.np/map",
+      "opening_hours": "Open 24 Hours (Best at Sunrise)",
+      "facilities": {
+        "wifi_available": false,
+        "online_payment_qr": false,
+        "home_delivery": false,
+        "emergency_fuel": false
+      },
+      "items_available": [
+        "Crystal Alpine Lake Reflection",
+        "Panoramic Mt. Kanchenjunga (8,586m) & Kumbhakarna View",
+        "4WD Safari & Photography Hotspot",
+        "Camping Grounds & Sunrise Vantage Point",
+        "Famous Film Shooting Site (Unko Sweater)",
+        "Spiritual Flag Point (Jhanda) & Peace Spot"
+      ],
+      "image": "/map/images/places/jhanda-pokhari.jpg",
+      "images": [
+        "/map/images/places/jhanda-pokhari_1.jpg",
+        "/map/images/places/jhanda-pokhari_2.png"
+      ],
+      "description": "झण्डा पोखरी (Jhanda Pokhari) is a mesmerizing crystal alpine lake situated at ~3,380m along the Falelung-4 ridge in Panchthar near the Nepal-India border. World-renowned for its mirror-like reflection of Mount Kanchenjunga (8,586m) and Kumbhakarna (Jannu). It is an iconic highlight of the Charrate trail and a famous scenic location featured in the movie 'Unko Sweater' (उनको स्विटर).",
+      "is_featured_partner": true
     }
   ]
-}
+}
