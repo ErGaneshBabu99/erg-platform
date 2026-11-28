@@ -21,6 +21,7 @@ interface StaticRoute {
 
 const STATIC_ROUTES: StaticRoute[] = [
   { path: "/",             changeFrequency: "daily",   priority: 1.0 },
+  { path: "/map",          changeFrequency: "daily",   priority: 1.0 },
   { path: "/district-rate", changeFrequency: "daily",   priority: 0.9 },
   { path: "/blog",          changeFrequency: "daily",   priority: 0.8 },
   { path: "/about",         changeFrequency: "yearly",  priority: 0.4 },

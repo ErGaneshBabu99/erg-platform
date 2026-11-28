@@ -152,28 +152,92 @@ html, body {
 /* ================================================================
    FILTER PILLS BAR
    ================================================================ */
-.filter-bar {
+/* ================================================================
+   WE NEED HELP TO ADD FEATURES BAR (Top Bar below Header)
+   ================================================================ */
+.support-feature-bar {
   position: fixed;
   top: var(--header-h);
   left: 0; right: 0;
   height: var(--filter-h);
-  background: var(--map-dark);
-  border-bottom: 1px solid var(--map-border);
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.4);
   z-index: 999;
-  overflow: hidden;
-}
-
-.filter-scroll {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   padding: 0 12px;
-  height: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
-.filter-scroll::-webkit-scrollbar { display: none; }
+
+.btn-support-features {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.35), rgba(245, 158, 11, 0.45));
+  border: 1px solid rgba(251, 191, 36, 0.8);
+  color: #fef08a;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+  width: 100%;
+  max-width: 480px;
+}
+.btn-support-features:hover, .btn-support-features:active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  transform: translateY(-1px);
+}
+.support-sparkle-icon {
+  font-size: 14px;
+}
+.support-main-text {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.support-click-text {
+  color: #ffffff;
+  font-size: 11.5px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.support-qr-icon {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.btn-guide-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #38bdf8 !important;
+  padding: 0 10px !important;
+  width: auto !important;
+  border-radius: 20px !important;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
+}
+.btn-guide-toggle:hover {
+  background: rgba(56, 189, 248, 0.3) !important;
+  color: #fff !important;
+}
+@media (max-width: 440px) {
+  .btn-guide-text { display: none; }
+  .btn-guide-toggle { padding: 0 8px !important; border-radius: 50% !important; }
+}
+
+.filter-bar {
 
 .filter-pill {
   display: inline-flex;
@@ -981,18 +1045,23 @@ html, body {
   bottom: calc(var(--ad-h) + 14px);
   left: 50%;
   transform: translateX(-50%);
-  background: var(--map-navy);
-  border: 1px solid var(--map-border);
-  color: var(--map-text);
-  font-size: 13px;
-  padding: 10px 20px;
-  border-radius: 24px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 10px 18px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
   z-index: 3000;
-  white-space: nowrap;
-  max-width: 90vw;
+  white-space: normal;
+  word-break: break-word;
+  max-width: min(92vw, 420px);
+  width: auto;
   text-align: center;
-  pointer-events: none;
+  pointer-events: auto;
   animation: toast-in 0.3s ease;
 }
 .toast.hidden { display: none; }
@@ -2020,6 +2089,91 @@ html, body {
   color: #94a3b8;
   margin: 0;
   font-size: 10px;
+}
+
+/* ================================================================
+   TRAIL GUIDE MODAL & SURVEYOR STYLES (SEO & TRAVEL GUIDE)
+   ================================================================ */
+.surveyor-badge-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(16, 185, 129, 0.12);
+  border-left: 4px solid #10b981;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d1fae5;
+}
+.sbc-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sbc-text strong {
+  color: #34d399;
+  display: block;
+  margin-bottom: 3px;
+}
+.guide-subhead {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fbbf24;
+  margin: 18px 0 6px 0;
+}
+.guide-route-list {
+  padding-left: 18px;
+  margin: 10px 0 16px 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.guide-route-list li {
+  margin-bottom: 6px;
+}
+.creator-contact-card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 18px;
+}
+.ccc-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin: 0 0 6px 0;
+}
+.ccc-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+.ccc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+.ccc-link {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #e0f2fe;
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.ccc-link:hover {
+  background: #0284c7;
+  color: #fff;
+  border-color: #38bdf8;
 }
 
 /* ================================================================

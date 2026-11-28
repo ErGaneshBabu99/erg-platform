@@ -13,7 +13,7 @@ export function applySecurityHeaders(response: NextResponse): NextResponse {
     "base-uri 'self'",
     "form-action 'self'",
     "upgrade-insecure-requests",
-    "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://www.clarity.ms https://*.public.blob.vercel-storage.com https://static.cloudflareinsights.com https://cloudflareinsights.com",
+    "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://www.clarity.ms https://*.public.blob.vercel-storage.com https://static.cloudflareinsights.com https://cloudflareinsights.com https://unpkg.com https://*.tile.openstreetmap.org https://*.tile.opentopomap.org https://server.arcgisonline.com https://services.arcgisonline.com https://*.google.com https://*.googleapis.com https://*.gstatic.com https://mt0.google.com https://mt1.google.com https://mt2.google.com https://mt3.google.com",
   ].join("; ");
 
   response.headers.set("Content-Security-Policy", csp);
