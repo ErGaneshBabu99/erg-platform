@@ -7,9 +7,17 @@ interface DownloadButtonProps {
   districtRateId: string;
   pdfUrl: string;
   fileName: string;
+  districtName?: string;
+  fiscalYear?: string;
 }
 
-export function DownloadButton({ districtRateId, pdfUrl, fileName }: DownloadButtonProps) {
+export function DownloadButton({
+  districtRateId,
+  pdfUrl,
+  fileName,
+  districtName,
+  fiscalYear,
+}: DownloadButtonProps) {
   const handleDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // Preserve the real download! Do NOT call e.preventDefault().
     const rect = e.currentTarget.getBoundingClientRect();
@@ -20,7 +28,7 @@ export function DownloadButton({ districtRateId, pdfUrl, fileName }: DownloadBut
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("start-pdf-celebration", {
-          detail: { originX, originY },
+          detail: { originX, originY, districtName, fiscalYear },
         })
       );
 
@@ -62,7 +70,7 @@ export function DownloadButton({ districtRateId, pdfUrl, fileName }: DownloadBut
         <Download className="w-4 h-4" />
         Download PDF
       </a>
-      <DownloadCelebration />
+      <DownloadCelebration districtName={districtName} fiscalYear={fiscalYear} />
     </>
   );
 }

@@ -6,6 +6,7 @@ import { Eye } from "lucide-react";
 interface Props {
   pdfUrl: string;
   districtName?: string;
+  fiscalYear?: string;
   districtRateId?: string;
   fileName?: string;
 }
@@ -13,6 +14,7 @@ interface Props {
 export function PdfViewerButton({
   pdfUrl,
   districtName = "District Rate",
+  fiscalYear = "2083-84",
   districtRateId,
   fileName,
 }: Props) {
@@ -29,7 +31,7 @@ export function PdfViewerButton({
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("start-pdf-celebration", {
-          detail: { originX, originY },
+          detail: { originX, originY, districtName, fiscalYear },
         })
       );
 

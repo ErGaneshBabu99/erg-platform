@@ -17,13 +17,50 @@ const EMAIL = "contact@erganesh.com.np";
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [waLink, setWaLink] = useState(
+    WHATSAPP_LINK + "?text=Hello%20Er%20G%2C%20I%20need%20help%20with..."
+  );
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<ContactInput>({ resolver: zodResolver(contactSchema) });
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const paramType = params.get("type");
+    const paramDistrict = params.get("district");
+    const paramFiscalYear = params.get("fiscalYear") || "2083-84";
+
+    if (paramType) {
+      setValue("type", paramType as any);
+    }
+    if (paramDistrict) {
+      const isExcel = paramType === "EXCEL_FORMAT";
+      const isWord = paramType === "WORD_FORMAT";
+      const fmtLabel = isExcel ? "Excel" : isWord ? "Word" : "Editable";
+
+      setValue(
+        "subject",
+        `${paramDistrict} District Rate (${paramFiscalYear}) in ${fmtLabel} Format`
+      );
+      setValue(
+        "message",
+        `Namaste Er G, please share the ${paramDistrict} District Rate (${paramFiscalYear}) in ${
+          isExcel ? "Excel (.xlsx)" : isWord ? "Word (.docx)" : "editable"
+        } format.`
+      );
+      setWaLink(
+        `${WHATSAPP_LINK}?text=${encodeURIComponent(
+          `Namaste Er G! I need the ${paramDistrict} District Rate (${paramFiscalYear}) in ${fmtLabel} format.`
+        )}`
+      );
+    }
+  }, [setValue]);
 
   const onSubmit = async (data: ContactInput) => {
     const { honeypot, ...payload } = data;
@@ -61,7 +98,7 @@ export function ContactSection() {
 
             <div className="space-y-3">
               <a
-                href={WHATSAPP_LINK + "?text=Hello%20Er%20G%2C%20I%20need%20help%20with..."}
+                href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover-lift flex items-center gap-3.5 p-4 border border-gray-100 dark:border-gray-800 rounded-xl hover:border-green-200 dark:hover:border-green-800 hover:bg-green-50/50 dark:hover:bg-green-900/10 hover:shadow-card transition-all duration-300 group"

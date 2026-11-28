@@ -18,8 +18,11 @@ interface ContactBoxProps {
 }
 
 export function ContactBox({ districtName, districtRateId }: ContactBoxProps) {
-  const waMessage = encodeURIComponent(
-    `Hello Er G, I need the district rate of ${districtName} in a different format.`
+  const waExcelMessage = encodeURIComponent(
+    `Namaste Er G! I need the ${districtName} district rate in Excel (.xlsx) format.`
+  );
+  const waGeneralMessage = encodeURIComponent(
+    `Namaste Er G! I need the ${districtName} district rate in Excel or Word format.`
   );
 
   return (
@@ -28,30 +31,44 @@ export function ContactBox({ districtName, districtRateId }: ContactBoxProps) {
         Need a Different Format?
       </h3>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        Get this district rate in Word, Excel, or editable format.
+        Get this {districtName} district rate in Excel (.xlsx), Word (.docx), or editable format.
       </p>
 
       <div className="space-y-2">
         <div className="flex flex-wrap gap-2 mb-3">
-          {["Word", "Excel", "Editable"].map((fmt) => (
-            <span
-              key={fmt}
-              className="flex items-center gap-1.5 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1.5 rounded-full font-medium"
+          {[
+            { label: "Excel", ext: ".xlsx", icon: "excel" },
+            { label: "Word", ext: ".docx", icon: "word" },
+            { label: "Editable", ext: "Format", icon: "word" },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={`https://wa.me/${WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(
+                `Namaste Er G! I need the ${districtName} district rate in ${item.label} (${item.ext}) format.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-xs bg-gray-100 hover:bg-emerald-50 hover:text-emerald-700 dark:bg-gray-800 dark:hover:bg-emerald-950/40 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full font-medium transition-colors border border-gray-200/60 dark:border-gray-700 hover:border-emerald-400"
+              title={`Request ${districtName} in ${item.label} on WhatsApp`}
             >
-              {fmt === "Excel" ? <FileSpreadsheet className="w-3.5 h-3.5 text-green-500" /> : <FileText className="w-3.5 h-3.5 text-blue-500" />}
-              {fmt} Format
-            </span>
+              {item.icon === "excel" ? (
+                <FileSpreadsheet className="w-3.5 h-3.5 text-green-500" />
+              ) : (
+                <FileText className="w-3.5 h-3.5 text-blue-500" />
+              )}
+              {item.label} Format
+            </a>
           ))}
         </div>
 
         <a
-          href={`https://wa.me/${WHATSAPP.replace(/\D/g, "")}?text=${waMessage}`}
+          href={`https://wa.me/${WHATSAPP.replace(/\D/g, "")}?text=${waExcelMessage}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold rounded-xl transition-colors"
+          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold rounded-xl transition-colors shadow-sm"
         >
           <MessageCircle className="w-4 h-4" />
-          WhatsApp Us
+          WhatsApp for {districtName} Excel
         </a>
 
         <div className="grid grid-cols-2 gap-2">
@@ -63,11 +80,11 @@ export function ContactBox({ districtName, districtRateId }: ContactBoxProps) {
             Call
           </a>
           <Link
-            href={`/contact?type=WORD_FORMAT&ref=${districtRateId}`}
+            href={`/contact?type=EXCEL_FORMAT&district=${encodeURIComponent(districtName)}&ref=${districtRateId}`}
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-medium rounded-xl transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />
-            Email
+            Email Request
           </Link>
         </div>
       </div>

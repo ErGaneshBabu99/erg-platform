@@ -35,6 +35,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.hidden { display: none !important; }
+
 html, body {
   height: 100%;
   overflow: hidden;        /* Map fills viewport — no body scroll */
@@ -236,8 +238,6 @@ html, body {
   .btn-guide-text { display: none; }
   .btn-guide-toggle { padding: 0 8px !important; border-radius: 50% !important; }
 }
-
-.filter-bar {
 
 .filter-pill {
   display: inline-flex;

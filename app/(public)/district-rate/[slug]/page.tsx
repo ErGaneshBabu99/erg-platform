@@ -413,11 +413,14 @@ export default async function DistrictRatePage({ params }: PageProps) {
                 <DownloadButton
                   districtRateId={rate.id}
                   pdfUrl={rate.pdfUrl}
+                  districtName={districtName}
+                  fiscalYear={fiscalYear}
                   fileName={`district-rate-${districtName.toLowerCase()}-${fiscalYear}.pdf`}
                 />
                 <PdfViewerButton
                   pdfUrl={rate.pdfUrl}
-                  districtName={`${districtName} (${fiscalYear})`}
+                  districtName={districtName}
+                  fiscalYear={fiscalYear}
                   districtRateId={rate.id}
                   fileName={`district-rate-${districtName.toLowerCase()}-${fiscalYear}.pdf`}
                 />

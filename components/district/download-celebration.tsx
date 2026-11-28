@@ -48,7 +48,17 @@ interface Wave {
   color: string;
 }
 
-export function DownloadCelebration() {
+interface DownloadCelebrationProps {
+  districtName?: string;
+  fiscalYear?: string;
+}
+
+export function DownloadCelebration({
+  districtName: initialDistrictName = "",
+  fiscalYear: initialFiscalYear = "2083-84",
+}: DownloadCelebrationProps = {}) {
+  const [districtName, setDistrictName] = useState<string>(initialDistrictName);
+  const [fiscalYear, setFiscalYear] = useState<string>(initialFiscalYear);
   const [mounted, setMounted] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const [headingCharCount, setHeadingCharCount] = useState(0);
@@ -108,7 +118,22 @@ export function DownloadCelebration() {
       // Prevent duplicate timers / animations if already running
       if (isRunningRef.current) return;
 
-      const customEvent = e as CustomEvent<{ originX?: number; originY?: number; x?: number; y?: number }>;
+      const customEvent = e as CustomEvent<{
+        originX?: number;
+        originY?: number;
+        x?: number;
+        y?: number;
+        districtName?: string;
+        fiscalYear?: string;
+      }>;
+
+      if (customEvent.detail?.districtName) {
+        setDistrictName(customEvent.detail.districtName);
+      }
+      if (customEvent.detail?.fiscalYear) {
+        setFiscalYear(customEvent.detail.fiscalYear);
+      }
+
       const originX =
         typeof customEvent.detail?.originX === "number"
           ? customEvent.detail.originX
@@ -590,7 +615,9 @@ export function DownloadCelebration() {
               id="excel-offer-title"
               className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2"
             >
-              An Excel file can make your work easier.
+              {districtName
+                ? `${districtName} District Rate in Excel (${fiscalYear})`
+                : "An Excel file can make your work easier."}
             </h3>
 
             {/* Body */}
@@ -598,18 +625,24 @@ export function DownloadCelebration() {
               id="excel-offer-body"
               className="text-sm sm:text-base text-gray-200/90 leading-relaxed max-w-md mx-auto"
             >
-              Want this district rate in Excel? Message Er G directly on WhatsApp.
+              {districtName
+                ? `Want ${districtName} (${fiscalYear}) district rate in editable Excel format? Message Er G directly on WhatsApp.`
+                : "Want this district rate in Excel? Message Er G directly on WhatsApp."}
             </p>
 
             {/* Action CTA */}
             <a
               ref={offerCtaRef}
-              href={WHATSAPP_URL}
+              href={`https://wa.me/${VERIFIED_WHATSAPP_DIGITS}?text=${encodeURIComponent(
+                districtName
+                  ? `Namaste Er G! I downloaded the ${districtName} (${fiscalYear}) district rate PDF. Could you please share the ${districtName} Excel (.xlsx) file?`
+                  : WHATSAPP_PREFILLED_MESSAGE
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="excel-offer__cta cursor-pointer focus:outline-hidden focus:ring-4 focus:ring-emerald-400/50"
             >
-              Click here for Excel
+              {districtName ? `Click here for ${districtName} Excel` : "Click here for Excel"}
             </a>
           </div>
         </div>
