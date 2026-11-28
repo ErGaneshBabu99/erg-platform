@@ -8,10 +8,54 @@ const HEADING_TEXT = "Your PDF just landed ✨";
 const MESSAGE_TEXT = "Thank you for visiting. Come back soon—we’ll miss you!";
 const VERIFIED_WHATSAPP_DIGITS = "9779847805353";
 const WHATSAPP_PREFILLED_MESSAGE =
-  "Namaste! I downloaded the district rate PDF. Could you please share the Excel file?";
-const WHATSAPP_URL = `https://wa.me/${VERIFIED_WHATSAPP_DIGITS}?text=${encodeURIComponent(
-  WHATSAPP_PREFILLED_MESSAGE
-)}`;
+  "Namaste Er G! I downloaded the district rate PDF. Could you please share the editable Excel file?";
+
+function getResolvedDistrictInfo(
+  explicitDistrict?: string,
+  explicitFiscalYear?: string
+): { district: string; fiscalYear: string } {
+  let district = (explicitDistrict || "").trim();
+  let fiscalYear = (explicitFiscalYear || "").trim() || "2083-84";
+
+  if (typeof window !== "undefined") {
+    // 1. Try URL pathname e.g. /district-rate/kathmandu-2083-84 or /district-rate/jhapa
+    if (!district) {
+      const match = window.location.pathname.match(
+        /\/district-rate\/([a-zA-Z-]+?)(?:-(\d{4}-\d{2}))?(?:\/|$)/i
+      );
+      if (match && match[1]) {
+        district = match[1]
+          .split("-")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+          .join(" ");
+        if (match[2]) fiscalYear = match[2];
+      }
+    }
+
+    // 2. Try H1 text e.g. "District Rate of Kathmandu"
+    if (!district && typeof document !== "undefined") {
+      const h1Text = document.querySelector("h1")?.textContent || "";
+      const h1Match =
+        h1Text.match(/District Rate of\s+([A-Za-z\s]+)/i) ||
+        h1Text.match(/([A-Za-z\s]+)\s+District Rate/i);
+      if (h1Match && h1Match[1]) {
+        district = h1Match[1].trim();
+      }
+    }
+
+    // 3. Try document title
+    if (!district && typeof document !== "undefined") {
+      const titleMatch =
+        document.title.match(/District Rate of\s+([A-Za-z\s]+)/i) ||
+        document.title.match(/([A-Za-z\s]+)\s+District Rate/i);
+      if (titleMatch && titleMatch[1]) {
+        district = titleMatch[1].trim();
+      }
+    }
+  }
+
+  return { district, fiscalYear: fiscalYear || "2083-84" };
+}
 
 interface Particle {
   x: number;
@@ -64,6 +108,14 @@ export function DownloadCelebration({
   const [headingCharCount, setHeadingCharCount] = useState(0);
   const [messageCharCount, setMessageCharCount] = useState(0);
   const [showOffer, setShowOffer] = useState(false);
+
+  useEffect(() => {
+    if (initialDistrictName) setDistrictName(initialDistrictName);
+  }, [initialDistrictName]);
+
+  useEffect(() => {
+    if (initialFiscalYear) setFiscalYear(initialFiscalYear);
+  }, [initialFiscalYear]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -502,6 +554,11 @@ export function DownloadCelebration({
 
   if (!mounted || !isActive) return null;
 
+  const { district: activeDistrict, fiscalYear: activeFiscalYear } = getResolvedDistrictInfo(
+    districtName || initialDistrictName,
+    fiscalYear || initialFiscalYear
+  );
+
   return createPortal(
     <div
       className="download-celebration-container fixed inset-0 z-[1000] pointer-events-none"
@@ -615,8 +672,8 @@ export function DownloadCelebration({
               id="excel-offer-title"
               className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2"
             >
-              {districtName
-                ? `${districtName} District Rate in Excel (${fiscalYear})`
+              {activeDistrict
+                ? `${activeDistrict} District Rate in Excel (${activeFiscalYear})`
                 : "An Excel file can make your work easier."}
             </h3>
 
@@ -625,8 +682,8 @@ export function DownloadCelebration({
               id="excel-offer-body"
               className="text-sm sm:text-base text-gray-200/90 leading-relaxed max-w-md mx-auto"
             >
-              {districtName
-                ? `Want ${districtName} (${fiscalYear}) district rate in editable Excel format? Message Er G directly on WhatsApp.`
+              {activeDistrict
+                ? `Want ${activeDistrict} (${activeFiscalYear}) district rate in editable Excel format? Message Er G directly on WhatsApp.`
                 : "Want this district rate in Excel? Message Er G directly on WhatsApp."}
             </p>
 
@@ -634,15 +691,15 @@ export function DownloadCelebration({
             <a
               ref={offerCtaRef}
               href={`https://wa.me/${VERIFIED_WHATSAPP_DIGITS}?text=${encodeURIComponent(
-                districtName
-                  ? `Namaste Er G! I downloaded the ${districtName} (${fiscalYear}) district rate PDF. Could you please share the ${districtName} Excel (.xlsx) file?`
+                activeDistrict
+                  ? `Namaste Er G! I downloaded the ${activeDistrict} (${activeFiscalYear}) district rate PDF. Could you please share the ${activeDistrict} Excel (.xlsx) file?`
                   : WHATSAPP_PREFILLED_MESSAGE
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="excel-offer__cta cursor-pointer focus:outline-hidden focus:ring-4 focus:ring-emerald-400/50"
             >
-              {districtName ? `Click here for ${districtName} Excel` : "Click here for Excel"}
+              {activeDistrict ? `Click here for ${activeDistrict} Excel` : "Click here for Excel"}
             </a>
           </div>
         </div>
