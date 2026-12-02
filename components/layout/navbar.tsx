@@ -9,10 +9,11 @@ import { useTheme } from "next-themes";
 
 const navLinks = [
   { label: "District Rates", href: "/district-rate" },
+  { label: "Location Map", href: "/location-map" },
+  { label: "Report Check", href: "/report-check" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Report Check", href: "/report-check" },
 ];
 
 export function Navbar() {

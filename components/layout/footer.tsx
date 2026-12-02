@@ -15,6 +15,8 @@ const EMAIL = "contact@erganesh.com.np";
 const footerLinks = {
   platform: [
     { label: "District Rate Database", href: "/district-rate" },
+    { label: "Study Area Map Generator", href: "/location-map" },
+    { label: "AI Report Reviewer", href: "/report-check" },
     { label: "Engineering Blog", href: "/blog" },
     { label: "Contact Us", href: "/contact" },
   ],
