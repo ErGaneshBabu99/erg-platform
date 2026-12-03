@@ -815,16 +815,76 @@ const MapManager = {
         this._initTrailMath(coords);
       }
 
-      // Draw high-contrast single route
+      // Draw high-contrast main route (exclude shortcut features)
+      const isMainFeature = (f) => f.properties?.route_type !== 'shortcut';
+      const isShortcutFeature = (f) => f.properties?.route_type === 'shortcut';
+
       // Outer crisp white halo for visibility on dark satellite terrain
       L.geoJSON(geojson, {
+        filter: isMainFeature,
         style: { color: '#ffffff', weight: 6, opacity: 0.95, lineJoin: 'round', lineCap: 'round' }
       }).addTo(this._map);
 
       // Core crimson trail
       this._routeLayer = L.geoJSON(geojson, {
+        filter: isMainFeature,
         style: { color: '#e11d48', weight: 3.5, opacity: 1, lineJoin: 'round', lineCap: 'round' }
       }).addTo(this._map);
+
+      // Draw Yellow Biker Shortcut route(s) if present
+      const shortcutFeatures = (geojson.features || []).filter(isShortcutFeature);
+      if (shortcutFeatures.length > 0) {
+        // Dark contrast halo for yellow line
+        L.geoJSON(geojson, {
+          filter: isShortcutFeature,
+          style: { color: '#0f172a', weight: 7, opacity: 0.85, lineJoin: 'round', lineCap: 'round' }
+        }).addTo(this._map);
+
+        // Bright yellow shortcut line with popup
+        L.geoJSON(geojson, {
+          filter: isShortcutFeature,
+          style: { color: '#facc15', weight: 4.5, opacity: 1, lineJoin: 'round', lineCap: 'round' },
+          onEachFeature: (feature, layer) => {
+            const name = feature.properties?.name || 'Shortcut for bikers if NO RAINING';
+            const dist = feature.properties?.distance_km ? ` (${feature.properties.distance_km} km)` : '';
+            const desc = feature.properties?.description || 'Use only in dry weather (NO RAINING).';
+            layer.bindPopup(
+              `<div style="font-size:13px;line-height:1.45;">
+                <strong style="color:#b45309;">🏍️ ${name}${dist}</strong><br>
+                <span style="color:#475569;font-size:12px;">⚠️ ${desc}</span>
+              </div>`
+            );
+          }
+        }).addTo(this._map);
+
+        // Midpoint pill label directly on the yellow shortcut
+        shortcutFeatures.forEach(feat => {
+          const sCoords = feat.geometry?.coordinates;
+          if (sCoords && sCoords.length >= 2) {
+            const mid = sCoords[Math.floor(sCoords.length / 2)];
+            const label = feat.properties?.name || 'Shortcut for bikers if NO RAINING';
+            const dist = feat.properties?.distance_km ? ` · ${feat.properties.distance_km}km` : '';
+            const shortcutIcon = L.divIcon({
+              className: 'endpoint-marker-wrapper',
+              html: `
+                <div class="shortcut-pin">
+                  <span class="sp-icon">🏍️</span>
+                  <span class="sp-text">${label}${dist}</span>
+                </div>
+              `,
+              iconAnchor: [95, 14]
+            });
+            L.marker([mid[1], mid[0]], { icon: shortcutIcon })
+              .addTo(this._map)
+              .bindPopup(
+                `<div style="font-size:13px;line-height:1.45;">
+                  <strong style="color:#b45309;">🏍️ ${label}</strong><br>
+                  <span style="color:#475569;font-size:12px;">⚠️ Dry weather only — do NOT take this shortcut when raining.</span>
+                </div>`
+              );
+          }
+        });
+      }
 
       // Start/End markers on single route
       if (coords && coords.length >= 2) {

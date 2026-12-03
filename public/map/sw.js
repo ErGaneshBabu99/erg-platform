@@ -4,7 +4,7 @@
    Offline-first caching for Leaflet tiles, GeoJSON, and UI
    ============================================================ */
 
-const CACHE_VERSION = 'v2.1.0';
+const CACHE_VERSION = 'v2.2.0';
 const STATIC_CACHE = `trek-map-static-${CACHE_VERSION}`;
 const TILE_CACHE = `trek-map-tiles-${CACHE_VERSION}`;
 
