@@ -4,7 +4,7 @@
    Offline-first caching for Leaflet tiles, GeoJSON, and UI
    ============================================================ */
 
-const CACHE_VERSION = 'v2.2.1';
+const CACHE_VERSION = 'v2.3.0';
 const STATIC_CACHE = `trek-map-static-${CACHE_VERSION}`;
 const TILE_CACHE = `trek-map-tiles-${CACHE_VERSION}`;
 
@@ -115,7 +115,27 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Data & Media (route.geojson, places.json, shop photos): Cache-first with network fallback
+  // 2. JSON & GeoJSON Data: Network-First so route/places updates appear immediately, with offline cache fallback
+  if (url.pathname.toLowerCase().endsWith('.json') || url.pathname.toLowerCase().endsWith('.geojson')) {
+    event.respondWith(
+      fetch(request).then(networkRes => {
+        if (networkRes && networkRes.ok) {
+          const clone = networkRes.clone();
+          caches.open(STATIC_CACHE).then(c => c.put(request, clone));
+        }
+        return networkRes;
+      }).catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        return new Response('{"error":"offline","cached":false}', {
+          headers: { 'Content-Type': 'application/json' }
+        });
+      })
+    );
+    return;
+  }
+
+  // 3. Media (shop photos, QR): Cache-first with network fallback
   if (isDataOrMedia(url)) {
     event.respondWith(
       caches.match(request).then(async cached => {
@@ -128,11 +148,6 @@ self.addEventListener('fetch', event => {
           }
           return networkRes;
         } catch (err) {
-          if (url.pathname.endsWith('.json') || url.pathname.endsWith('.geojson')) {
-            return new Response('{"error":"offline","cached":false}', {
-              headers: { 'Content-Type': 'application/json' }
-            });
-          }
           return new Response('', { status: 404 });
         }
       })
@@ -140,23 +155,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 3. App Shell (HTML, CSS, JS, Fonts, CDN libraries): Cache-first
+  // 4. App Shell (HTML, CSS, JS): Network-First so deployments take effect immediately, with offline cache fallback
   if (isAppShell(url)) {
     event.respondWith(
-      caches.match(request).then(cached => {
+      fetch(request).then(networkRes => {
+        if (networkRes && networkRes.ok) {
+          const clone = networkRes.clone();
+          caches.open(STATIC_CACHE).then(c => c.put(request, clone));
+        }
+        return networkRes;
+      }).catch(async () => {
+        const cached = await caches.match(request);
         if (cached) return cached;
-        return fetch(request).then(networkRes => {
-          if (networkRes && networkRes.ok) {
-            caches.open(STATIC_CACHE).then(c => c.put(request, networkRes.clone()));
-          }
-          return networkRes;
-        }).catch(() => {
-          // If HTML navigation fails, return cached index.html
-          if (request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-          return new Response('', { status: 503 });
-        });
+        if (request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+        return new Response('', { status: 503 });
       })
     );
     return;

@@ -1045,9 +1045,9 @@ const OfflineManager = {
 
   async _cacheStaticFiles() {
     if (!('caches' in window)) return;
-    const cache = await caches.open('trek-map-static-v2.0.0');
+    const cache = await caches.open('trek-map-static-v2.3.0');
     const files = [
-      './', './index.html', './style.css', './app.js', './sw.js',
+      './', './index.html', './style.css?v=2.3.0', './app.js?v=2.3.0', './sw.js',
       './manifest.json', CONFIG.routeGeoJSON, CONFIG.placesJSON,
       './images/places/ganesh-varieties_1.webp',
       './images/places/ganesh-varieties_2.webp',
