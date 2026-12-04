@@ -7,11 +7,15 @@ import { FounderTimeline } from "@/components/home/founder-timeline";
 import { Target, Users, Award } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Er. Ganesh Chapagain — Civil Engineer | Er G Platform",
+  title: "Who is Er G? | Er. Ganesh Chapagain — Civil Engineer | Er G Platform",
   description:
-    "Ganesh Chapagain is a Registered Civil Engineer and founder of Er G Platform. Providing district rates, engineering consultancy, and construction resources across Nepal.",
+    "Who is Er G? Er G is Er. Ganesh Chapagain, a Registered Civil Engineer in Nepal and founder of ER G – Engineering Hub Nepal, providing all 77 district rates, land & material calculators, and engineering consultancy.",
   path: "/about",
   keywords: [
+    "who is er g",
+    "Er G",
+    "Er G Nepal",
+    "who is ganesh",
     "Ganesh Chapagain",
     "Er Ganesh Chapagain",
     "Er Ganesh",
@@ -21,7 +25,6 @@ export const metadata: Metadata = buildMetadata({
     "Ganesh Chapagain Panchthar",
     "Ganesh Chapagain Khwopa Engineering College",
     "Nepali Engineer Ganesh Chapagain",
-    "best engineer Nepal",
     "civil engineer Nepal Ganesh",
     "Er G Platform founder",
   ],
@@ -63,10 +66,32 @@ const roadmap = [
 export default function AboutPage() { 
   const personSchema = buildPersonSchema();
   const pageSchema = buildWebPageSchema({
-    title: "About Er. Ganesh Chapagain",
-    description: "Registered Civil Engineer and founder of Er G Platform Nepal.",
+    title: "Who is Er G? | About Er. Ganesh Chapagain",
+    description: "Er G (Er. Ganesh Chapagain) is a Registered Civil Engineer and founder of ER G – Engineering Hub Nepal.",
     path: "/about",
   });
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Who is Er G?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Er G is Er. Ganesh Chapagain — a Registered Civil Engineer in Nepal, an alumnus of Khwopa Engineering College, and the founder of ER G – Engineering Hub Nepal (erganesh.com.np). He builds digital civil engineering tools, maintains Nepal's official 77-district rate database, and provides estimation, BOQ, and field survey expertise.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What does ER G Platform provide?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "ER G Platform provides free official district rate PDFs for all 77 districts of Nepal, a Nepal Land Area & Valuation Converter (Ropani/Aana/Bigha/Kattha), a Construction Material & Steel (BBS) Calculator, GPS-verified trail maps, and civil engineering consultancy.",
+        },
+      },
+    ],
+  };
   return ( 
     <>
     <script
@@ -77,6 +102,10 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="bg-navy-950 py-12 px-4 border-b border-white/5">
         <div className="container-erg">
           <Breadcrumb items={breadcrumbs} className="mb-4 text-navy-400" />
@@ -84,12 +113,27 @@ export default function AboutPage() {
             About Er G
           </h1>
           <p className="text-navy-300 text-base max-w-xl">
-            Nepal's engineering resource and consultancy platform.
+            Nepal&apos;s trusted civil engineering resource, calculators, and consultancy platform.
           </p>
         </div>
       </div>
 
       <div className="container-erg py-14">
+        <div className="max-w-3xl mb-12 p-6 rounded-2xl bg-navy-50/70 dark:bg-navy-900/30 border border-navy-100 dark:border-navy-800/80">
+          <p className="text-xs font-bold uppercase tracking-widest text-navy-600 dark:text-accent mb-2">
+            Founder Profile
+          </p>
+          <h2 className="text-xl md:text-2xl font-display font-bold text-gray-900 dark:text-white mb-3">
+            Who is Er G (Er. Ganesh Chapagain)?
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-[15px] mb-3">
+            <strong>Er G</strong> is <strong>Er. Ganesh Chapagain</strong> — a Registered Civil Engineer in Nepal, a proud alumnus of <strong>Khwopa Engineering College</strong>, and the founder of <strong>ER G – Engineering Hub Nepal</strong>. Originally from Panchthar and practicing in Kathmandu, he combines real-world civil engineering experience in estimation, BOQ preparation, structural practice, and field GPS surveying with modern software engineering.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-[15px]">
+            Built from hands-on site necessity, ER G Platform serves thousands of engineers, contractors, and students across Nepal with verified district rates for all 77 districts, accurate Ropani/Bigha land converters, concrete &amp; BBS material calculators, and field-verified trekking &amp; route maps.
+          </p>
+        </div>
+
         <div className="max-w-2xl mb-16">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Our Mission</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4 text-[15px]">

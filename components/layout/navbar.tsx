@@ -10,6 +10,8 @@ import { useTheme } from "next-themes";
 const navLinks = [
   { label: "District Rates", href: "/district-rate" },
   { label: "Location Map", href: "/location-map" },
+  { label: "Land Converter", href: "/land-converter" },
+  { label: "Material Calc", href: "/material-calculator" },
   { label: "Report Check", href: "/report-check" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
@@ -87,7 +89,7 @@ export function Navbar() {
             </Link>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-0.5">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
@@ -96,7 +98,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                      "relative whitespace-nowrap px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-[13px] font-medium transition-all duration-200",
                       solid
                         ? isActive
                           ? "text-navy-700 dark:text-white"
@@ -110,7 +112,7 @@ export function Navbar() {
                     {/* Active link indicator */}
                     <span
                       className={cn(
-                        "absolute left-3.5 right-3.5 -bottom-[1px] h-[2px] rounded-full transition-all duration-300 origin-left",
+                        "absolute left-2 right-2 xl:left-2.5 xl:right-2.5 -bottom-[1px] h-[2px] rounded-full transition-all duration-300 origin-left",
                         isActive
                           ? cn("scale-x-100", solid ? "bg-navy-600 dark:bg-accent" : "bg-accent")
                           : "scale-x-0 bg-accent"
@@ -160,7 +162,7 @@ export function Navbar() {
               {/* Premium CTA */}
               <Link
                 href="/district-rate"
-                className="shine hidden md:flex ml-1.5 items-center gap-1.5 px-4 py-2 bg-navy-600 hover:bg-navy-700 text-white text-sm font-semibold rounded-lg transition-all duration-200 hover:shadow-[0_4px_18px_rgba(26,58,107,0.4)] hover:-translate-y-0.5"
+                className="shine hidden md:flex ml-1 items-center gap-1.5 whitespace-nowrap px-3 xl:px-3.5 py-1.5 bg-navy-600 hover:bg-navy-700 text-white text-xs xl:text-[13px] font-semibold rounded-lg transition-all duration-200 hover:shadow-[0_4px_18px_rgba(26,58,107,0.4)] hover:-translate-y-0.5"
               >
                 Explore
                 <ArrowRight className="w-3.5 h-3.5" />

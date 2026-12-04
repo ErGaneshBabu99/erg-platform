@@ -16,6 +16,8 @@ const footerLinks = {
   platform: [
     { label: "District Rate Database", href: "/district-rate" },
     { label: "Study Area Map Generator", href: "/location-map" },
+    { label: "Land Area Converter", href: "/land-converter" },
+    { label: "Material & Steel Calculator", href: "/material-calculator" },
     { label: "AI Report Reviewer", href: "/report-check" },
     { label: "Engineering Blog", href: "/blog" },
     { label: "Contact Us", href: "/contact" },

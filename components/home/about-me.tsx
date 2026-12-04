@@ -8,9 +8,9 @@ import { Reveal } from "@/components/ui/reveal";
 const aboutBlocks = [
   {
     icon: Compass,
-    title: "Who I Am",
+    title: "Who is Er G?",
     description:
-      "A civil engineer based in Nepal, focused on bridging the gap between government engineering data and the professionals who need it most.",
+      "Er G is Er. Ganesh Chapagain — a Registered Civil Engineer in Nepal (Khwopa Engineering College alumnus) and founder of ER G Engineering Hub, bridging official engineering data and practical site tools.",
   },
   {
     icon: Target,
