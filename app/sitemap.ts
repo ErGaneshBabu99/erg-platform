@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getCanonicalRateSlug } from "@/lib/slug-migration";
 import { ALL_77_DISTRICTS } from "@/lib/district-nepali-names";
 import { SITE_URL } from "@/lib/seo";
+import { NORMS_CATEGORIES } from "@/lib/norms-data";
 
 // Revalidate sitemap cache every hour
 export const revalidate = 3600;
@@ -20,12 +21,15 @@ interface StaticRoute {
 }
 
 const STATIC_ROUTES: StaticRoute[] = [
-  { path: "/",                   changeFrequency: "daily",   priority: 1.0 },
-  { path: "/map",                changeFrequency: "daily",   priority: 1.0 },
-  { path: "/location-map",       changeFrequency: "weekly",  priority: 0.95 },
+  { path: "/",                               changeFrequency: "daily",   priority: 1.0 },
+  { path: "/map",                            changeFrequency: "daily",   priority: 1.0 },
+  { path: "/map/phidim-to-charrate-trek-route", changeFrequency: "daily", priority: 1.0 },
+  { path: "/charrate-offline-gis-map",       changeFrequency: "daily",   priority: 1.0 },
+  { path: "/location-map",                   changeFrequency: "weekly",  priority: 0.95 },
   { path: "/land-converter",     changeFrequency: "weekly",  priority: 0.95 },
   { path: "/material-calculator", changeFrequency: "weekly", priority: 0.95 },
   { path: "/district-rate",      changeFrequency: "daily",   priority: 0.9 },
+  { path: "/norms",              changeFrequency: "weekly",  priority: 0.9 },
   { path: "/blog",               changeFrequency: "daily",   priority: 0.8 },
   { path: "/about",              changeFrequency: "yearly",  priority: 0.4 },
   { path: "/contact",            changeFrequency: "yearly",  priority: 0.4 },
@@ -136,8 +140,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getFiscalYearPages(),
     ]);
 
+  const normsPages: MetadataRoute.Sitemap = NORMS_CATEGORIES.map((n) => ({
+    url: `${SITE_URL}/norms/${n.slug}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
   return [
     ...staticPages,
+    ...normsPages,
     ...districtPages,
     ...blogPages,
     ...provincePages,

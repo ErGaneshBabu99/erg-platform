@@ -15,6 +15,7 @@ const EMAIL = "contact@erganesh.com.np";
 const footerLinks = {
   platform: [
     { label: "District Rate Database", href: "/district-rate" },
+    { label: "Norms 2083 (Rate Analysis)", href: "/norms" },
     { label: "Study Area Map Generator", href: "/location-map" },
     { label: "Land Area Converter", href: "/land-converter" },
     { label: "Material & Steel Calculator", href: "/material-calculator" },
@@ -29,6 +30,7 @@ const footerLinks = {
   ],
   resources: [
     { label: "BOQ Preparation Guide", href: "/blog" },
+    { label: "Road, Building & Irrigation Norms", href: "/norms" },
     { label: "District Rate FAQs", href: "/district-rate" },
     { label: "Interactive GIS Trek Map", href: "/map" },
     { label: "Engineering Career Tips", href: "/blog?category=career" },

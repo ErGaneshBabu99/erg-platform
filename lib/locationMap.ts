@@ -17,6 +17,7 @@ export type MapRequest = {
   nepal: NepalData
   districtData: DistrictData
   projectName?: string // optional: footer is skipped when empty
+  projectCoords?: { lat: number; lng: number } | null // optional: plots yellow star on map & legend
 }
 
 export const MAP_W = 1100
@@ -118,14 +119,39 @@ function northArrow(b: Box) {
 <path d="M${x} ${y + 12} L${x - 5} ${y + 34} L${x} ${y + 29} L${x + 5} ${y + 34} Z" fill="#000"/></g>`
 }
 
-function legend(b: Box, items: { label: string; fill: string }[], fs = 8.5) {
+function starPoints(cx: number, cy: number, outerR: number, innerR: number): string {
+  const pts: string[] = []
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR
+    const a = (Math.PI / 5) * i - Math.PI / 2
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`)
+  }
+  return pts.join(' ')
+}
+
+function starMarker(proj: GeoProjection, coords: { lat: number; lng: number } | null | undefined, outerR = 7, innerR = 3): string {
+  if (!coords) return ''
+  const pt = proj([coords.lng, coords.lat])
+  if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return ''
+  return `<polygon points="${starPoints(pt[0], pt[1], outerR, innerR)}" fill="#facc15" stroke="#000" stroke-width="0.9" stroke-linejoin="round"/>`
+}
+
+function legend(b: Box, items: { label: string; fill: string; shape?: 'rect' | 'star' }[], fs = 8.5) {
   const lh = fs + 6, h = items.length * lh + 14
   const y0 = b.y + b.h - h - 8, x0 = b.x + 12
   let s = `<text x="${x0}" y="${y0 + 9}" font-family="${SERIF}" font-weight="bold" font-size="${fs + 1}">Legend</text>`
   items.forEach((it, i) => {
     const y = y0 + 14 + i * lh
-    s += `<rect x="${x0}" y="${y}" width="18" height="${fs + 1}" fill="${it.fill}" stroke="#000" stroke-width=".6"/>
-<text x="${x0 + 24}" y="${y + fs}" font-family="${SANS}" font-size="${fs}">${esc(it.label)}</text>`
+    if (it.shape === 'star') {
+      const cx = x0 + 9
+      const cy = y + (fs + 1) / 2
+      const rOut = (fs + 1) * 0.56
+      const rIn = rOut * 0.44
+      s += `<polygon points="${starPoints(cx, cy, rOut, rIn)}" fill="${it.fill}" stroke="#000" stroke-width=".6" stroke-linejoin="round"/>`
+    } else {
+      s += `<rect x="${x0}" y="${y}" width="18" height="${fs + 1}" fill="${it.fill}" stroke="#000" stroke-width=".6"/>`
+    }
+    s += `<text x="${x0 + 24}" y="${y + fs}" font-family="${SANS}" font-size="${fs}">${esc(it.label)}</text>`
   })
   return s
 }
@@ -237,9 +263,14 @@ ${svgMetadata(esc(`Study Area Map: ${muniName}-${r.ward}, ${r.district.name}, ${
       const [x, y] = labelPoint(muniFeat.geometry, proj)
       svg += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="${SERIF}" font-weight="bold" font-size="${fs}">${esc(r.muni.name)}</text>`
     }
+    svg += starMarker(proj, r.projectCoords, 5.2, 2.3)
     const hasPark = munis.features.some((m) => m.properties.park)
-    const distLegend = [{ label: muniName, fill: GREEN }, { label: `${r.district.name} District`, fill: PINK }]
+    const distLegend: { label: string; fill: string; shape?: 'rect' | 'star' }[] = [
+      { label: muniName, fill: GREEN },
+      { label: `${r.district.name} District`, fill: PINK },
+    ]
     if (hasPark) distLegend.push({ label: 'National Park / Reserve', fill: GREY })
+    if (r.projectCoords) distLegend.push({ label: 'Project Site', fill: '#facc15', shape: 'star' })
     svg += scaleBar(P.dist, proj, P.dist.x + 215)
     svg += f.close + northArrow(P.dist)
     svg += legend(P.dist, distLegend)
@@ -264,8 +295,13 @@ ${svgMetadata(esc(`Study Area Map: ${muniName}-${r.ward}, ${r.district.name}, ${
       const [x, y] = labelPoint(w.geometry, proj)
       svg += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="${SERIF}" font-size="8">${wn}</text>`
     }
-    const muniLegend = [{ label: `Ward No.${r.ward}`, fill: BLUE }, { label: muniName, fill: GREEN }]
+    svg += starMarker(proj, r.projectCoords, 6.2, 2.7)
+    const muniLegend: { label: string; fill: string; shape?: 'rect' | 'star' }[] = [
+      { label: `Ward No.${r.ward}`, fill: BLUE },
+      { label: muniName, fill: GREEN },
+    ]
     if (hasNonWard) muniLegend.push({ label: 'Protected / Park Area', fill: GREY })
+    if (r.projectCoords) muniLegend.push({ label: 'Project Site', fill: '#facc15', shape: 'star' })
     svg += scaleBar(P.muni, proj, P.muni.x + 215)
     svg += f.close + northArrow(P.muni)
     svg += legend(P.muni, muniLegend)
@@ -278,9 +314,14 @@ ${svgMetadata(esc(`Study Area Map: ${muniName}-${r.ward}, ${r.district.name}, ${
     svg += f.open + `<path d="${path(wardFeat)}" fill="${BLUE}" stroke="#000" stroke-width="1"/>`
     const [x, y] = labelPoint(wardFeat.geometry, proj)
     svg += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="${SERIF}" font-size="9">${r.ward}</text>`
+    svg += starMarker(proj, r.projectCoords, 7.5, 3.3)
+    const wardLegend: { label: string; fill: string; shape?: 'rect' | 'star' }[] = [
+      { label: `Ward No.${r.ward}`, fill: BLUE },
+    ]
+    if (r.projectCoords) wardLegend.push({ label: 'Project Site', fill: '#facc15', shape: 'star' })
     svg += scaleBar(P.ward, proj, P.ward.x + 215)
     svg += f.close + northArrow(P.ward)
-    svg += legend(P.ward, [{ label: `Ward No.${r.ward}`, fill: BLUE }])
+    svg += legend(P.ward, wardLegend)
   }
 
   const name = (r.projectName ?? '').trim()

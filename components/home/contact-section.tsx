@@ -34,12 +34,24 @@ export function ContactSection() {
     const params = new URLSearchParams(window.location.search);
     const paramType = params.get("type");
     const paramDistrict = params.get("district");
+    const paramNorms = params.get("norms");
     const paramFiscalYear = params.get("fiscalYear") || "2083-84";
 
     if (paramType) {
       setValue("type", paramType as any);
     }
-    if (paramDistrict) {
+    if (paramNorms) {
+      setValue("subject", `${paramNorms} in Excel (.xlsx) Format`);
+      setValue(
+        "message",
+        `Namaste Er G, please share "${paramNorms}" in Excel (.xlsx) / editable format.`
+      );
+      setWaLink(
+        `${WHATSAPP_LINK}?text=${encodeURIComponent(
+          `Namaste Er G! I need "${paramNorms}" in Excel (.xlsx) / Editable format.`
+        )}`
+      );
+    } else if (paramDistrict) {
       const isExcel = paramType === "EXCEL_FORMAT";
       const isWord = paramType === "WORD_FORMAT";
       const fmtLabel = isExcel ? "Excel" : isWord ? "Word" : "Editable";

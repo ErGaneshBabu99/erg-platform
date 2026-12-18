@@ -52,6 +52,7 @@ export default function LocationMapGenerator() {
   const [mId, setMId] = useState('')
   const [ward, setWard] = useState<number | ''>('')
   const [projectName, setProjectName] = useState('')
+  const [coordsInput, setCoordsInput] = useState('')
   const [dData, setDData] = useState<DistrictData | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
@@ -89,6 +90,7 @@ export default function LocationMapGenerator() {
     const w = Number(q.get('w'))
     if (m && m.wards.includes(w)) setWard(w)
     if (q.get('n')) setProjectName(q.get('n')!)
+    if (q.get('c')) setCoordsInput(q.get('c')!)
   }, [index])
 
   const province = index.find((p) => p.code === pCode)
@@ -103,9 +105,10 @@ export default function LocationMapGenerator() {
     if (mId) q.set('m', mId)
     if (ward !== '') q.set('w', String(ward))
     if (projectName.trim()) q.set('n', projectName.trim())
+    if (coordsInput.trim()) q.set('c', coordsInput.trim())
     const s = q.toString()
     window.history.replaceState(null, '', s ? `?${s}` : window.location.pathname)
-  }, [pCode, dId, mId, ward, projectName])
+  }, [pCode, dId, mId, ward, projectName, coordsInput])
 
   /* ---------- district boundaries (cached) ---------- */
   useEffect(() => {
@@ -169,6 +172,21 @@ export default function LocationMapGenerator() {
     if (match) pick(match, ex.ward)
   }
 
+  const parsedCoords = useMemo(() => {
+    const raw = coordsInput.trim()
+    if (!raw) return { coords: null, error: '' }
+    const parts = raw.split(/[\s,;]+/).filter(Boolean)
+    if (parts.length !== 2) {
+      return { coords: null, error: 'Enter as: Latitude, Longitude (e.g. 27.714724, 85.318106)' }
+    }
+    const lat = Number(parts[0])
+    const lng = Number(parts[1])
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      return { coords: null, error: 'Invalid coordinate values.' }
+    }
+    return { coords: { lat, lng }, error: '' }
+  }, [coordsInput])
+
   /* ---------- the map ---------- */
   const svg = useMemo(() => {
     if (!nepal || !province || !district || !muni || !dData || ward === '') return ''
@@ -181,11 +199,12 @@ export default function LocationMapGenerator() {
         nepal,
         districtData: dData,
         projectName,
+        projectCoords: parsedCoords.coords,
       })
     } catch {
       return ''
     }
-  }, [nepal, province, district, muni, dData, ward, projectName])
+  }, [nepal, province, district, muni, dData, ward, projectName, parsedCoords.coords])
 
   const title =
     muni && ward !== ''
@@ -252,6 +271,7 @@ export default function LocationMapGenerator() {
     setMId('')
     setWard('')
     setProjectName('')
+    setCoordsInput('')
     setQuery('')
   }
 
@@ -453,6 +473,28 @@ export default function LocationMapGenerator() {
               onChange={(e) => setProjectName(e.target.value)}
               placeholder="e.g. Proposed Water Supply Project"
             />
+          </div>
+
+          <div>
+            <label htmlFor="map-project-coords" className={label}>
+              Project Coordinates (Lat, Lng){' '}
+              <span className="font-normal normal-case text-slate-400">(optional)</span>
+            </label>
+            <input
+              id="map-project-coords"
+              className={field}
+              value={coordsInput}
+              onChange={(e) => setCoordsInput(e.target.value)}
+              placeholder="e.g. 27.71472397379781, 85.31810623961033"
+            />
+            {parsedCoords.error && (
+              <p className="mt-1 text-xs text-red-600">{parsedCoords.error}</p>
+            )}
+            {parsedCoords.coords && (
+              <p className="mt-1 text-xs text-emerald-700 font-medium">
+                ★ Yellow star plotted at {parsedCoords.coords.lat.toFixed(6)}, {parsedCoords.coords.lng.toFixed(6)}
+              </p>
+            )}
           </div>
 
           {/* Export buttons */}

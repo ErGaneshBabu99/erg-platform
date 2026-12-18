@@ -10,7 +10,7 @@ import { MessageCircle, Phone, Mail, FileSpreadsheet, FileText } from "lucide-re
 // if the env vars are missing. Still best to set the env vars in Vercel too.
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+9779847805353";
 const PHONE = process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "+9779847805353";
-const EMAIL = process.env.NEXT_PUBLIC_EMAIL ?? "info@erg.com.np";
+const EMAIL = process.env.NEXT_PUBLIC_EMAIL ?? "contact@erganesh.com.np";
 
 interface ContactBoxProps {
   districtName: string;

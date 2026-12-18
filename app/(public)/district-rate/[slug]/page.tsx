@@ -13,6 +13,7 @@ import { RelatedRates } from "@/components/district/related-rates";
 import { NeighboringDistricts } from "@/components/district/neighboring-districts";
 import { DistrictStatsLive } from "@/components/district/district-stats-live";
 import { DistrictRateBreakdown } from "@/components/district/district-rate-breakdown";
+import { DownloadNormsSidebar } from "@/components/norms/download-norms-sidebar";
 import { formatNumber, formatDate, formatFileSize } from "@/lib/utils";
 import { Download, Calendar, FileText, MapPin, ArrowLeft, Users, Landmark, ShieldCheck } from "lucide-react";
 import { getDistrictFact } from "@/lib/district-facts";
@@ -557,6 +558,9 @@ export default async function DistrictRatePage({ params }: PageProps) {
 
             {/* Contact Box */}
             <ContactBox districtName={districtName} districtRateId={rate.id} />
+
+            {/* Download Norms 2083 Too */}
+            <DownloadNormsSidebar source={`district-rate:${canonicalSlug}`} />
 
             {/* Back Link */}
             <Link

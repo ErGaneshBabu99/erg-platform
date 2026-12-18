@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">1. Introduction</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Welcome to Er G – Engineering Hub Nepal (<strong>erg.com.np</strong>). This Privacy Policy explains
+            Welcome to Er G – Engineering Hub Nepal (<strong>erganesh.com.np</strong>). This Privacy Policy explains
             how we collect, use, and protect information when you visit our website. By using Er G, you agree
             to the practices described in this policy.
           </p>

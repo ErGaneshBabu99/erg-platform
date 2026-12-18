@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
     "jspdf",
   ],
 
+  // Exclude large local Norms PDFs from Vercel serverless traces
+  outputFileTracingExcludes: {
+    "/*": ["./Norms/**"],
+  },
+
   // Strict mode for better development
   reactStrictMode: true,
 
@@ -33,7 +38,7 @@ const nextConfig: NextConfig = {
   // URLs and internal links are written without trailing slashes
   trailingSlash: false,
 
-  // Rewrites for standalone static PWA map
+  // Rewrites for standalone static PWA map & SEO-friendly Charrate route slugs
   async rewrites() {
     return [
       {
@@ -42,6 +47,14 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/map/",
+        destination: "/map/index.html",
+      },
+      {
+        source: "/map/phidim-to-charrate-trek-route",
+        destination: "/map/index.html",
+      },
+      {
+        source: "/charrate-offline-gis-map",
         destination: "/map/index.html",
       },
     ];

@@ -9,7 +9,8 @@ import { useTheme } from "next-themes";
 
 const navLinks = [
   { label: "District Rates", href: "/district-rate" },
-  { label: "Location Map", href: "/location-map" },
+  { label: "Norms 2083", href: "/norms" },
+  { label: "Charrate GIS Map", href: "/map/phidim-to-charrate-trek-route" },
   { label: "Land Converter", href: "/land-converter" },
   { label: "Material Calc", href: "/material-calculator" },
   { label: "Report Check", href: "/report-check" },

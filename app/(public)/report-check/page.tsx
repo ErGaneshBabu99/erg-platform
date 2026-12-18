@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ReportCheckClient } from "@/components/report-check/ReportCheckClient";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Report Reviewer – Er G Engineering Hub Nepal",
+  title: "AI Report Reviewer Nepal – DPR, Thesis & BOQ Checker | Er G",
   description:
-    "Upload your PDF or DOCX report, thesis, DPR, BOQ, or estimate. Our AI reviews it issue by issue — grammar, citations, formatting, and more.",
+    "Upload your PDF or DOCX engineering report, thesis, DPR, or BOQ. Our AI reviews grammar, technical formatting, citations, and structure issue by issue.",
+  keywords: [
+    "ai report reviewer nepal",
+    "dpr report checker nepal",
+    "engineering thesis grammar checker",
+    "pdf docx report proofreader nepal",
+    "civil engineering report review online",
+  ],
   path: "/report-check",
 });
 
@@ -16,8 +23,24 @@ const breadcrumbs = [
 ];
 
 export default function ReportCheckPage() {
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "AI Report Reviewer – Er G Engineering Hub Nepal",
+    description:
+      "AI-powered PDF and DOCX reviewer for engineering reports, DPRs, academic theses, and BOQ documents.",
+    url: `${SITE_URL}/report-check`,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "NPR" },
+  };
+
   return (
     <section className="relative overflow-hidden bg-navy-950 min-h-[calc(100vh-4rem)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
+      />
       {/* Premium animated gradient mesh, consistent with the homepage hero */}
       <div className="absolute inset-0 mesh-gradient animate-gradient-shift pointer-events-none" />
 

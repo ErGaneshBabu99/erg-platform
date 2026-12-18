@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">1. Acceptance of Terms</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            By accessing and using Er G – Engineering Hub Nepal (<strong>erg.com.np</strong>), you accept
+            By accessing and using Er G – Engineering Hub Nepal (<strong>erganesh.com.np</strong>), you accept
             and agree to be bound by these Terms of Service. If you do not agree to these terms, please
             do not use our website.
           </p>
