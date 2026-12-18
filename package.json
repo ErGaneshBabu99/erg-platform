@@ -18,11 +18,15 @@
     "upload-rates": "tsx scripts/uploadDistrictRates.ts",
     "sync-rates": "tsx scripts/syncDistrictRates.ts",
     "sync-local-rates": "tsx scripts/upload-local-pdfs-to-github.ts",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "postinstall": "prisma generate"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
     "@hookform/resolvers": "^3.10.0",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^6.2.1",
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-dropdown-menu": "^2.1.4",
@@ -49,6 +53,7 @@
     "next-themes": "^0.4.4",
     "pdf-parse": "^1.1.1",
     "pdfjs-dist": "^4.9.155",
+    "pg": "^8.23.1",
     "prisma": "^6.2.1",
     "rate-limiter-flexible": "^5.0.4",
     "react": "^19.0.0",
@@ -61,11 +66,13 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^20",
     "@types/pdf-parse": "^1.1.4",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.20",
@@ -74,7 +81,8 @@
     "postcss": "^8.4.49",
     "tailwindcss": "3.4.19",
     "tsx": "^4.22.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
