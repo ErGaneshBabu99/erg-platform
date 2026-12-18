@@ -57,6 +57,18 @@ const nextConfig: NextConfig = {
         source: "/charrate-offline-gis-map",
         destination: "/map/index.html",
       },
+      {
+        source: "/chharrate-route",
+        destination: "/map/index.html",
+      },
+      {
+        source: "/falelung-route",
+        destination: "/map/index.html",
+      },
+      {
+        source: "/phidim-to-charrate",
+        destination: "/map/index.html",
+      },
     ];
   },
 

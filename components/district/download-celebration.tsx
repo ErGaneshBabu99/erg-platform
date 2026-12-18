@@ -95,11 +95,13 @@ interface Wave {
 interface DownloadCelebrationProps {
   districtName?: string;
   fiscalYear?: string;
+  isNorms?: boolean;
 }
 
 export function DownloadCelebration({
   districtName: initialDistrictName = "",
   fiscalYear: initialFiscalYear = "2083-84",
+  isNorms = false,
 }: DownloadCelebrationProps = {}) {
   const [districtName, setDistrictName] = useState<string>(initialDistrictName);
   const [fiscalYear, setFiscalYear] = useState<string>(initialFiscalYear);
@@ -672,9 +674,11 @@ export function DownloadCelebration({
               id="excel-offer-title"
               className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2"
             >
-              {activeDistrict
-                ? `${activeDistrict} District Rate in Excel (${activeFiscalYear})`
-                : "An Excel file can make your work easier."}
+              {isNorms && activeDistrict
+                ? `${activeDistrict} in Excel (.xlsx)`
+                : activeDistrict
+                  ? `${activeDistrict} District Rate in Excel (${activeFiscalYear})`
+                  : "An Excel file can make your work easier."}
             </h3>
 
             {/* Body */}
@@ -682,24 +686,32 @@ export function DownloadCelebration({
               id="excel-offer-body"
               className="text-sm sm:text-base text-gray-200/90 leading-relaxed max-w-md mx-auto"
             >
-              {activeDistrict
-                ? `Want ${activeDistrict} (${activeFiscalYear}) district rate in editable Excel format? Message Er G directly on WhatsApp.`
-                : "Want this district rate in Excel? Message Er G directly on WhatsApp."}
+              {isNorms && activeDistrict
+                ? `Want ${activeDistrict} in editable Excel format? Message Er G directly on WhatsApp.`
+                : activeDistrict
+                  ? `Want ${activeDistrict} (${activeFiscalYear}) district rate in editable Excel format? Message Er G directly on WhatsApp.`
+                  : "Want this district rate in Excel? Message Er G directly on WhatsApp."}
             </p>
 
             {/* Action CTA */}
             <a
               ref={offerCtaRef}
               href={`https://wa.me/${VERIFIED_WHATSAPP_DIGITS}?text=${encodeURIComponent(
-                activeDistrict
-                  ? `Namaste Er G! I downloaded the ${activeDistrict} (${activeFiscalYear}) district rate PDF. Could you please share the ${activeDistrict} Excel (.xlsx) file?`
-                  : WHATSAPP_PREFILLED_MESSAGE
+                isNorms && activeDistrict
+                  ? `Namaste Er G! I downloaded the "${activeDistrict}" PDF. Could you please share the editable Excel (.xlsx) file?`
+                  : activeDistrict
+                    ? `Namaste Er G! I downloaded the ${activeDistrict} (${activeFiscalYear}) district rate PDF. Could you please share the ${activeDistrict} Excel (.xlsx) file?`
+                    : WHATSAPP_PREFILLED_MESSAGE
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="excel-offer__cta cursor-pointer focus:outline-hidden focus:ring-4 focus:ring-emerald-400/50"
             >
-              {activeDistrict ? `Click here for ${activeDistrict} Excel` : "Click here for Excel"}
+              {isNorms
+                ? "Click here for Norms Excel"
+                : activeDistrict
+                  ? `Click here for ${activeDistrict} Excel`
+                  : "Click here for Excel"}
             </a>
           </div>
         </div>

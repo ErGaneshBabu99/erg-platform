@@ -192,7 +192,7 @@ export default async function NormCategoryPage({
                     {norm.title}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Original Official PDF · {norm.fileSizeLabel} · Free Download &amp; Online Preview
+                    Original Official PDF · {norm.fileSizeLabel} · Free Download
                   </div>
                 </div>
               </div>

@@ -32,7 +32,7 @@ const footerLinks = {
     { label: "BOQ Preparation Guide", href: "/blog" },
     { label: "Road, Building & Irrigation Norms", href: "/norms" },
     { label: "District Rate FAQs", href: "/district-rate" },
-    { label: "Interactive GIS Trek Map", href: "/map" },
+    { label: "Phidim to Charrate & Falelung Route", href: "/map/phidim-to-charrate-trek-route" },
     { label: "Engineering Career Tips", href: "/blog?category=career" },
   ],
   coming: [
