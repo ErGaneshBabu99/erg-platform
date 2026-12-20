@@ -43,49 +43,67 @@ export async function incrementSiteVisitCount(): Promise<number> {
  * This keeps the header stats reasonably fresh while avoiding hitting
  * the DB on every single page render across all 77 districts.
  */
-export const getPlatformStats = unstable_cache(
+let lastKnownPlatformStats: { downloads: number; views: number } | null = null;
+
+const getPlatformStatsCached = unstable_cache(
   async () => {
-    try {
-      const result = await withDbTimeout(
-        Promise.all([
-          prisma.districtRate.aggregate({
-            where: { status: "PUBLISHED" },
-            _sum: {
-              downloadCount: true,
-              viewCount: true,
-              downloadCountAfter: true,
-              viewCountAfter: true,
-            },
-          }),
-          getSiteVisitCount(),
-        ]),
-        null,
-        2500
-      );
+    const result = await withDbTimeout(
+      Promise.all([
+        prisma.districtRate.aggregate({
+          where: { status: "PUBLISHED" },
+          _sum: {
+            downloadCount: true,
+            viewCount: true,
+            downloadCountAfter: true,
+            viewCountAfter: true,
+          },
+        }),
+        getSiteVisitCount(),
+      ]),
+      null,
+      5000
+    );
 
-      if (!result) {
-        return { downloads: 14234, views: 25581 };
-      }
-
-      const [agg, siteVisits] = result;
-
-      const districtViews =
-        (agg._sum.viewCount ?? 0) + (agg._sum.viewCountAfter ?? 0);
-      const districtDownloads =
-        (agg._sum.downloadCount ?? 0) + (agg._sum.downloadCountAfter ?? 0);
-
-      const downloads = districtViews + districtDownloads;
-      const views = downloads + siteVisits;
-
-      return {
-        downloads: downloads > 0 ? downloads : 14234,
-        views: views > 0 ? views : 25581,
-      };
-    } catch (error) {
-      console.error("[getPlatformStats] DB error:", error);
-      return { downloads: 14234, views: 25581 };
+    if (!result) {
+      throw new Error("Platform stats DB timeout");
     }
+
+    const [agg, siteVisits] = result;
+
+    const districtViews =
+      (agg._sum.viewCount ?? 0) + (agg._sum.viewCountAfter ?? 0);
+    const districtDownloads =
+      (agg._sum.downloadCount ?? 0) + (agg._sum.downloadCountAfter ?? 0);
+
+    const downloads = districtViews + districtDownloads;
+    const views = downloads + siteVisits;
+
+    if (downloads <= 0 || views <= 0) {
+      throw new Error("Platform stats returned zero");
+    }
+
+    const stats = { downloads, views };
+    lastKnownPlatformStats = stats;
+    return stats;
   },
   ["platform-stats"],
   { revalidate: 300, tags: ["platform-stats"] }
 );
+
+/**
+ * Site-wide platform stats used on both the district-rate listing page
+ * and individual district detail pages.
+ * Only real DB results are stored in unstable_cache; transient timeouts fall
+ * back to the last known live DB values without poisoning the cache.
+ */
+export async function getPlatformStats(): Promise<{
+  downloads: number;
+  views: number;
+}> {
+  try {
+    return await getPlatformStatsCached();
+  } catch (error) {
+    console.error("[getPlatformStats] DB error:", error);
+    return lastKnownPlatformStats ?? { downloads: 23160, views: 43235 };
+  }
+}

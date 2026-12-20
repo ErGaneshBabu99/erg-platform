@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
         }),
       ]),
       [0, [] as { visitorId: string }[]],
-      2500
+      5000
     );
 
     return NextResponse.json(

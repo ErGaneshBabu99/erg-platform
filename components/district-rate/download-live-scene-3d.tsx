@@ -116,7 +116,52 @@ function Ladder({ baseY = 0.55, topY = 3.35, rungs = 8 }: { baseY?: number; topY
   );
 }
 
+function useWallSignTexture(
+  title: string,
+  subtitle?: string[],
+  bg = "#0f172a",
+  border = "#f59e0b",
+  titleColor = "#fde047"
+) {
+  return useMemo(() => {
+    if (typeof document === "undefined") return null;
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = subtitle ? 320 : 128;
+    const ctx = c.getContext("2d");
+    if (!ctx) return null;
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(6, 6, c.width - 12, c.height - 12);
+
+    ctx.fillStyle = titleColor;
+    ctx.font = "900 42px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(title, c.width / 2, subtitle ? 56 : 78);
+
+    if (subtitle) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillRect(24, 74, c.width - 48, 3);
+      ctx.textAlign = "left";
+      ctx.font = "600 28px system-ui, -apple-system, sans-serif";
+      subtitle.forEach((line, idx) => {
+        ctx.fillStyle = line.startsWith("✓") ? "#34d399" : "#f8fafc";
+        ctx.fillText(line, 32, 126 + idx * 54);
+      });
+    }
+
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }, [title, bg, border, titleColor]);
+}
+
 function WorkerRoom({ concreteTex }: { concreteTex: THREE.CanvasTexture | null }) {
+  const cabinSignTex = useWallSignTexture("WORKER CABIN", undefined, "#1e293b", "#f97316", "#fed7aa");
   return (
     <group position={[-2.1, 0, 0]}>
       {/* Reinforced concrete plinth */}
@@ -129,6 +174,13 @@ function WorkerRoom({ concreteTex }: { concreteTex: THREE.CanvasTexture | null }
         <boxGeometry args={[1.68, 1.8, 0.14]} />
         <meshStandardMaterial map={concreteTex} color="#cbd5e1" roughness={0.85} metalness={0.05} />
       </mesh>
+      {/* WORKER CABIN wall sign */}
+      {cabinSignTex && (
+        <mesh position={[0, 1.6, -0.68]}>
+          <planeGeometry args={[1.28, 0.32]} />
+          <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+        </mesh>
+      )}
       {/* Timber & steel workbench */}
       <mesh castShadow receiveShadow position={[0, 0.56, 0.2]}>
         <boxGeometry args={[0.96, 0.08, 0.46]} />
@@ -156,6 +208,15 @@ function WorkerRoom({ concreteTex }: { concreteTex: THREE.CanvasTexture | null }
 }
 
 function EngineerCabin({ concreteTex }: { concreteTex: THREE.CanvasTexture | null }) {
+  const cabinSignTex = useWallSignTexture("ENGINEER CABIN", undefined, "#0f172a", "#38bdf8", "#facc15");
+  const todoTex = useWallSignTexture(
+    "TO-DO LIST",
+    ["✓ 77 District Rates", "✓ Norms 2083 PDF", "☐ BOQ & Site QA", "☐ Live Stats Sync"],
+    "#ffffff",
+    "#1e3a8a",
+    "#1e3a8a"
+  );
+
   return (
     <group position={[2.1, 1.5, 0]}>
       {/* Elevated steel support columns */}
@@ -178,33 +239,112 @@ function EngineerCabin({ concreteTex }: { concreteTex: THREE.CanvasTexture | nul
 
       {/* Concrete deck slab */}
       <mesh castShadow receiveShadow position={[0, 0.15, 0]}>
-        <boxGeometry args={[1.88, 0.28, 1.68]} />
+        <boxGeometry args={[1.98, 0.28, 1.76]} />
         <meshStandardMaterial map={concreteTex} color="#94a3b8" roughness={0.86} metalness={0.08} />
       </mesh>
       {/* Insulated site office back wall */}
-      <mesh castShadow receiveShadow position={[0, 1.0, -0.76]}>
-        <boxGeometry args={[1.88, 1.68, 0.1]} />
+      <mesh castShadow receiveShadow position={[0, 1.0, -0.78]}>
+        <boxGeometry args={[1.98, 1.72, 0.1]} />
         <meshStandardMaterial color="#e2e8f0" roughness={0.7} metalness={0.1} />
       </mesh>
+      {/* ENGINEER CABIN plaque */}
+      {cabinSignTex && (
+        <mesh position={[0, 1.66, -0.72]}>
+          <planeGeometry args={[1.38, 0.3]} />
+          <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+        </mesh>
+      )}
+      {/* TO-DO LIST whiteboard behind engineer */}
+      {todoTex && (
+        <mesh position={[-0.42, 1.1, -0.72]}>
+          <planeGeometry args={[0.88, 0.56]} />
+          <meshBasicMaterial map={todoTex} toneMapped={false} />
+        </mesh>
+      )}
       {/* Glass window panel */}
-      <mesh position={[0, 1.1, -0.69]}>
-        <boxGeometry args={[1.15, 0.68, 0.03]} />
+      <mesh position={[0.48, 1.1, -0.72]}>
+        <boxGeometry args={[0.74, 0.56, 0.03]} />
         <meshStandardMaterial color="#38bdf8" transparent opacity={0.45} roughness={0.12} metalness={0.3} />
       </mesh>
       {/* Corrugated steel roof */}
-      <mesh castShadow receiveShadow position={[0, 1.92, -0.15]} rotation={[0.04, 0, 0]}>
-        <boxGeometry args={[2.06, 0.09, 1.92]} />
+      <mesh castShadow receiveShadow position={[0, 1.94, -0.15]} rotation={[0.04, 0, 0]}>
+        <boxGeometry args={[2.12, 0.09, 1.98]} />
         <meshStandardMaterial color="#1e3a5f" metalness={0.5} roughness={0.4} />
       </mesh>
-      {/* Engineer drafting desk & blueprint */}
-      <mesh castShadow receiveShadow position={[0.45, 0.52, 0.15]}>
-        <boxGeometry args={[0.72, 0.07, 0.48]} />
-        <meshStandardMaterial color="#92400e" roughness={0.65} />
-      </mesh>
-      <mesh position={[0.45, 0.56, 0.15]} rotation={[0, -0.1, 0]}>
-        <boxGeometry args={[0.42, 0.015, 0.3]} />
-        <meshStandardMaterial color="#eff6ff" roughness={0.9} />
-      </mesh>
+
+      {/* Office Chair behind/under Engineer (engineer sits at cabin local x=-0.38, z=0.08) */}
+      <group position={[-0.38, 0.29, 0.04]}>
+        <mesh castShadow position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.26, 8]} />
+          <meshStandardMaterial color="#1e293b" metalness={0.7} />
+        </mesh>
+        <mesh castShadow position={[0, 0.02, 0]}>
+          <cylinderGeometry args={[0.18, 0.18, 0.03, 10]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.6} />
+        </mesh>
+        <mesh castShadow position={[0, 0.28, 0]}>
+          <boxGeometry args={[0.34, 0.05, 0.32]} />
+          <meshStandardMaterial color="#1e3a8a" roughness={0.65} />
+        </mesh>
+        <mesh castShadow position={[0, 0.5, -0.15]}>
+          <boxGeometry args={[0.32, 0.4, 0.05]} />
+          <meshStandardMaterial color="#1e3a8a" roughness={0.65} />
+        </mesh>
+      </group>
+
+      {/* Engineer's Desk / Table in front of the Engineer */}
+      <group position={[-0.34, 0.29, 0.54]}>
+        {/* Table top */}
+        <mesh castShadow receiveShadow position={[0, 0.44, 0]}>
+          <boxGeometry args={[0.96, 0.06, 0.48]} />
+          <meshStandardMaterial color="#92400e" roughness={0.58} />
+        </mesh>
+        {/* Table legs */}
+        <mesh castShadow position={[-0.42, 0.22, -0.18]}>
+          <boxGeometry args={[0.05, 0.44, 0.05]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} />
+        </mesh>
+        <mesh castShadow position={[0.42, 0.22, -0.18]}>
+          <boxGeometry args={[0.05, 0.44, 0.05]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} />
+        </mesh>
+        <mesh castShadow position={[-0.42, 0.22, 0.18]}>
+          <boxGeometry args={[0.05, 0.44, 0.05]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} />
+        </mesh>
+        <mesh castShadow position={[0.42, 0.22, 0.18]}>
+          <boxGeometry args={[0.05, 0.44, 0.05]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} />
+        </mesh>
+        {/* Open Laptop */}
+        <group position={[-0.08, 0.48, 0.02]}>
+          {/* Laptop base/keyboard */}
+          <mesh castShadow position={[0, 0, 0]}>
+            <boxGeometry args={[0.34, 0.022, 0.22]} />
+            <meshStandardMaterial color="#cbd5e1" metalness={0.6} roughness={0.35} />
+          </mesh>
+          {/* Laptop screen angled toward engineer */}
+          <group position={[0, 0.11, 0.11]} rotation={[-0.3, 0, 0]}>
+            <mesh castShadow>
+              <boxGeometry args={[0.34, 0.22, 0.018]} />
+              <meshStandardMaterial color="#94a3b8" metalness={0.6} roughness={0.35} />
+            </mesh>
+            <mesh position={[0, 0, -0.011]}>
+              <planeGeometry args={[0.3, 0.18]} />
+              <meshBasicMaterial color="#38bdf8" />
+            </mesh>
+          </group>
+        </group>
+        {/* Mouse + Mousepad */}
+        <mesh position={[0.24, 0.475, 0.02]}>
+          <boxGeometry args={[0.16, 0.008, 0.18]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.8} />
+        </mesh>
+        <mesh castShadow position={[0.24, 0.49, 0.02]}>
+          <boxGeometry args={[0.055, 0.025, 0.09]} />
+          <meshStandardMaterial color="#f8fafc" roughness={0.4} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -255,7 +395,7 @@ function SiteCrane({ active }: { active: boolean }) {
   );
 }
 
-/** Crisp LED scoreboard texture so the download count is always visible in 3D */
+/** Crisp high-DPI LED scoreboard texture so the download count is always large & sharp in 3D */
 function useScoreboardTexture(value: number) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const texRef = useRef<THREE.CanvasTexture | null>(null);
@@ -263,11 +403,12 @@ function useScoreboardTexture(value: number) {
   const tex = useMemo(() => {
     if (typeof document === "undefined") return null;
     const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = 160;
+    c.width = 1024;
+    c.height = 360;
     canvasRef.current = c;
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
     texRef.current = t;
     return t;
   }, []);
@@ -280,31 +421,31 @@ function useScoreboardTexture(value: number) {
     if (!ctx) return;
 
     // Deep navy LED screen background
-    ctx.fillStyle = "#0b192c";
+    ctx.fillStyle = "#081426";
     ctx.fillRect(0, 0, c.width, c.height);
 
-    // Subtle amber border
+    // Bright amber frame border
     ctx.strokeStyle = "#f59e0b";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(6, 6, c.width - 12, c.height - 12);
+    ctx.lineWidth = 12;
+    ctx.strokeRect(10, 10, c.width - 20, c.height - 20);
 
     // Top label
     ctx.fillStyle = "#93c5fd";
-    ctx.font = "bold 24px system-ui, -apple-system, sans-serif";
+    ctx.font = "900 50px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("LIVE DOWNLOADS", c.width / 2, 46);
+    ctx.fillText("LIVE DOWNLOADS", c.width / 2, 92);
 
     // Green live dot
     ctx.fillStyle = "#34d399";
     ctx.beginPath();
-    ctx.arc(82, 108, 11, 0, Math.PI * 2);
+    ctx.arc(135, 240, 24, 0, Math.PI * 2);
     ctx.fill();
 
-    // Big bright amber number
+    // Big crisp amber number
     ctx.fillStyle = "#fde047";
-    ctx.font = "800 64px system-ui, -apple-system, sans-serif";
+    ctx.font = "900 165px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(value.toLocaleString(), c.width / 2 + 12, 128);
+    ctx.fillText(value.toLocaleString(), c.width / 2 + 28, 290);
 
     t.needsUpdate = true;
   }, [value]);
@@ -312,9 +453,10 @@ function useScoreboardTexture(value: number) {
   return tex;
 }
 
-/** The scoreboard the worker climbs up to and hits — pulses & scales on update */
+/** The large scoreboard + mechanical switch box the worker climbs up to and flips */
 function NumberBoard({ value, shake }: { value: number; shake: boolean }) {
   const ref = useRef<THREE.Group>(null);
+  const leverRef = useRef<THREE.Group>(null);
   const pulseRef = useRef(0);
   const prevValRef = useRef(value);
   const boardTex = useScoreboardTexture(value);
@@ -328,10 +470,14 @@ function NumberBoard({ value, shake }: { value: number; shake: boolean }) {
 
   useFrame(({ clock }, delta) => {
     if (!ref.current) return;
-    ref.current.position.x = 0.95 + (shake ? Math.sin(clock.elapsedTime * 45) * 0.04 : 0);
+    ref.current.position.x = 0.72 + (shake ? Math.sin(clock.elapsedTime * 35) * 0.03 : 0);
+    if (leverRef.current) {
+      const targetRot = shake ? Math.sin(clock.elapsedTime * 18) * 0.75 - 0.35 : 0.45;
+      leverRef.current.rotation.x = THREE.MathUtils.lerp(leverRef.current.rotation.x, targetRot, 0.25);
+    }
     if (pulseRef.current > 0) {
       pulseRef.current = Math.max(0, pulseRef.current - delta * 2.2);
-      const s = 1 + Math.sin(pulseRef.current * Math.PI) * 0.12;
+      const s = 1 + Math.sin(pulseRef.current * Math.PI) * 0.1;
       ref.current.scale.set(s, s, s);
     } else {
       ref.current.scale.set(1, 1, 1);
@@ -339,28 +485,75 @@ function NumberBoard({ value, shake }: { value: number; shake: boolean }) {
   });
 
   return (
-    <group ref={ref} position={[0.95, 3.55, 0.9]}>
+    <group ref={ref} position={[0.72, 3.65, 0.9]}>
       {/* Steel mounting bracket */}
-      <mesh castShadow position={[0, 0, -0.05]}>
-        <boxGeometry args={[1.48, 0.52, 0.04]} />
-        <meshStandardMaterial color="#64748b" metalness={0.6} roughness={0.3} />
+      <mesh castShadow position={[0, 0, -0.06]}>
+        <boxGeometry args={[2.52, 0.98, 0.05]} />
+        <meshStandardMaterial color="#64748b" metalness={0.65} roughness={0.3} />
       </mesh>
       <mesh castShadow>
-        <boxGeometry args={[1.4, 0.44, 0.07]} />
+        <boxGeometry args={[2.42, 0.9, 0.08]} />
         <meshStandardMaterial color="#0f172a" roughness={0.35} metalness={0.2} />
       </mesh>
       {/* Crisp glowing 3D LED display face */}
       {boardTex && (
-        <mesh position={[0, 0, 0.04]}>
-          <planeGeometry args={[1.34, 0.4]} />
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[2.32, 0.82]} />
           <meshBasicMaterial map={boardTex} toneMapped={false} />
         </mesh>
       )}
+      {/* Mechanical Number-Box Switch Panel on the left side for Worker to flip */}
+      <group position={[-1.34, -0.06, 0.04]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.24, 0.38, 0.14]} />
+          <meshStandardMaterial color="#334155" metalness={0.6} roughness={0.35} />
+        </mesh>
+        {/* Indicator light */}
+        <mesh position={[0, 0.11, 0.075]}>
+          <sphereGeometry args={[0.032, 10, 10]} />
+          <meshBasicMaterial color={shake ? "#22c55e" : "#f59e0b"} />
+        </mesh>
+        {/* Lever handle */}
+        <group ref={leverRef} position={[0, -0.02, 0.07]}>
+          <mesh castShadow position={[0, 0.08, 0.05]}>
+            <cylinderGeometry args={[0.018, 0.018, 0.18, 8]} />
+            <meshStandardMaterial color="#cbd5e1" metalness={0.8} />
+          </mesh>
+          <mesh castShadow position={[0, 0.17, 0.05]}>
+            <sphereGeometry args={[0.038, 10, 10]} />
+            <meshStandardMaterial color="#ef4444" roughness={0.3} />
+          </mesh>
+        </group>
+      </group>
     </group>
   );
 }
 
 /* ---------- detailed characters ---------- */
+
+function HandWithFingers({ position, side = 1 }: { position: [number, number, number]; side?: 1 | -1 }) {
+  return (
+    <group position={position}>
+      {/* Palm */}
+      <mesh castShadow>
+        <boxGeometry args={[0.055, 0.05, 0.04]} />
+        <meshStandardMaterial color="#f1c29b" roughness={0.55} />
+      </mesh>
+      {/* 4 distinct fingers */}
+      {[-0.018, -0.006, 0.006, 0.018].map((ox, i) => (
+        <mesh key={i} castShadow position={[ox, -0.038, 0.006]}>
+          <cylinderGeometry args={[0.006, 0.005, 0.038, 6]} />
+          <meshStandardMaterial color="#f1c29b" roughness={0.55} />
+        </mesh>
+      ))}
+      {/* Thumb */}
+      <mesh castShadow position={[-0.032 * side, -0.015, 0.018]} rotation={[0, 0, 0.55 * side]}>
+        <cylinderGeometry args={[0.007, 0.006, 0.032, 6]} />
+        <meshStandardMaterial color="#f1c29b" roughness={0.55} />
+      </mesh>
+    </group>
+  );
+}
 
 function Person({
   hatColor,
@@ -368,6 +561,7 @@ function Person({
   vestColor,
   standing,
   isEngineer = false,
+  reachingRight = false,
   onClick,
 }: {
   hatColor: string;
@@ -375,14 +569,15 @@ function Person({
   vestColor: string;
   standing: boolean;
   isEngineer?: boolean;
+  reachingRight?: boolean;
   onClick?: (e: any) => void;
 }) {
-  const scaleY = standing ? 1 : 0.9;
+  const scaleY = standing ? 1 : 0.92;
   return (
     <group scale={[1, scaleY, 1]} onClick={onClick}>
       {/* Hitbox */}
       <mesh position={[0, 0.55, 0]} onClick={onClick}>
-        <boxGeometry args={[0.6, 1.35, 0.6]} />
+        <boxGeometry args={[0.65, 1.35, 0.65]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
       {/* Left & right boots + trousers */}
@@ -408,16 +603,26 @@ function Person({
         <cylinderGeometry args={[0.16, 0.165, 0.045, 10]} />
         <meshStandardMaterial color="#f8fafc" emissive="#e2e8f0" emissiveIntensity={0.25} roughness={0.3} />
       </mesh>
-      {/* Arms */}
-      <mesh castShadow position={[-0.19, 0.56, 0]} rotation={[0, 0, 0.14]}>
-        <cylinderGeometry args={[0.04, 0.04, 0.34, 8]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.7} />
-      </mesh>
-      <mesh castShadow position={[0.19, 0.56, 0]} rotation={[0, 0, -0.14]}>
-        <cylinderGeometry args={[0.04, 0.04, 0.34, 8]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.7} />
-      </mesh>
-      {/* Civil Engineer rolled blueprint + clipboard */}
+      {/* Left Arm + Hand with fingers */}
+      <group position={[-0.19, 0.68, 0]} rotation={[0, 0, 0.14]}>
+        <mesh castShadow position={[0, -0.14, 0]}>
+          <cylinderGeometry args={[0.04, 0.04, 0.3, 8]} />
+          <meshStandardMaterial color={shirtColor} roughness={0.7} />
+        </mesh>
+        <HandWithFingers position={[0, -0.31, 0]} side={-1} />
+      </group>
+      {/* Right Arm + Hand with fingers (reaches up/right when switching number box) */}
+      <group
+        position={[0.19, 0.68, 0]}
+        rotation={reachingRight ? [-0.65, 0, 1.15] : [0, 0, -0.14]}
+      >
+        <mesh castShadow position={[0, -0.14, 0]}>
+          <cylinderGeometry args={[0.04, 0.04, 0.3, 8]} />
+          <meshStandardMaterial color={shirtColor} roughness={0.7} />
+        </mesh>
+        <HandWithFingers position={[0, -0.31, 0]} side={1} />
+      </group>
+      {/* Civil Engineer rolled blueprint */}
       {isEngineer && (
         <group position={[-0.22, 0.46, 0.14]} rotation={[0.45, 0.2, 0.3]}>
           <mesh castShadow>
@@ -430,18 +635,65 @@ function Person({
           </mesh>
         </group>
       )}
-      {/* Head */}
-      <mesh castShadow position={[0, 0.86, 0]}>
-        <sphereGeometry args={[0.135, 14, 14]} />
-        <meshStandardMaterial color="#f1c29b" roughness={0.55} />
-      </mesh>
+      {/* Head + Facial Details (Eyes, Eyebrows, Nose, Ears, Mouth) */}
+      <group position={[0, 0.87, 0]}>
+        <mesh castShadow>
+          <sphereGeometry args={[0.14, 16, 16]} />
+          <meshStandardMaterial color="#f1c29b" roughness={0.55} />
+        </mesh>
+        {/* Ears */}
+        <mesh castShadow position={[-0.138, 0, 0]}>
+          <sphereGeometry args={[0.028, 8, 8]} />
+          <meshStandardMaterial color="#e8b288" roughness={0.6} />
+        </mesh>
+        <mesh castShadow position={[0.138, 0, 0]}>
+          <sphereGeometry args={[0.028, 8, 8]} />
+          <meshStandardMaterial color="#e8b288" roughness={0.6} />
+        </mesh>
+        {/* Eyes (sclera + dark pupils) */}
+        <mesh position={[-0.048, 0.025, 0.122]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh position={[-0.048, 0.025, 0.139]}>
+          <sphereGeometry args={[0.011, 8, 8]} />
+          <meshBasicMaterial color="#0f172a" />
+        </mesh>
+        <mesh position={[0.048, 0.025, 0.122]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh position={[0.048, 0.025, 0.139]}>
+          <sphereGeometry args={[0.011, 8, 8]} />
+          <meshBasicMaterial color="#0f172a" />
+        </mesh>
+        {/* Eyebrows */}
+        <mesh position={[-0.048, 0.056, 0.128]} rotation={[0, 0, 0.08]}>
+          <boxGeometry args={[0.038, 0.01, 0.01]} />
+          <meshBasicMaterial color="#1e293b" />
+        </mesh>
+        <mesh position={[0.048, 0.056, 0.128]} rotation={[0, 0, -0.08]}>
+          <boxGeometry args={[0.038, 0.01, 0.01]} />
+          <meshBasicMaterial color="#1e293b" />
+        </mesh>
+        {/* Nose */}
+        <mesh position={[0, -0.002, 0.142]}>
+          <coneGeometry args={[0.018, 0.034, 6]} />
+          <meshStandardMaterial color="#e0a97e" roughness={0.55} />
+        </mesh>
+        {/* Smile / Mouth */}
+        <mesh position={[0, -0.048, 0.13]}>
+          <boxGeometry args={[0.052, 0.014, 0.012]} />
+          <meshBasicMaterial color="#9a3412" />
+        </mesh>
+      </group>
       {/* Safety hard-hat dome + brim */}
-      <mesh castShadow position={[0, 0.96, 0]}>
-        <sphereGeometry args={[0.155, 14, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      <mesh castShadow position={[0, 0.97, 0]}>
+        <sphereGeometry args={[0.16, 14, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color={hatColor} roughness={0.25} metalness={0.15} />
       </mesh>
-      <mesh castShadow position={[0, 0.95, 0.06]}>
-        <cylinderGeometry args={[0.17, 0.17, 0.02, 14]} />
+      <mesh castShadow position={[0, 0.96, 0.06]}>
+        <cylinderGeometry args={[0.175, 0.175, 0.02, 14]} />
         <meshStandardMaterial color={hatColor} roughness={0.25} metalness={0.15} />
       </mesh>
     </group>
@@ -468,11 +720,11 @@ function Hammer({ striking }: { striking: boolean }) {
   );
 }
 
-/** 0 = sitting in the room · 1 = standing at the board, next to the cabin */
+/** 0 = sitting in the room · 1 = standing at the NumberBoard switch box */
 function workerPath(t: number): [number, number, number] {
   const roomX = -2.1, roomY = 0.55, roomZ = 0.2;
-  const ladderBaseY = 0.55, ladderTopY = 3.35;
-  const boardX = 0.6, boardY = 3.55, boardZ = 0.9;
+  const ladderBaseY = 0.55, ladderTopY = 3.25;
+  const boardX = -0.68, boardY = 3.22, boardZ = 0.94;
 
   if (t <= 0.18) {
     const p = t / 0.18;
@@ -487,7 +739,7 @@ function workerPath(t: number): [number, number, number] {
   return [
     THREE.MathUtils.lerp(0, boardX, p),
     THREE.MathUtils.lerp(ladderTopY, boardY, p),
-    boardZ,
+    THREE.MathUtils.lerp(0.9, boardZ, p),
   ];
 }
 
@@ -515,9 +767,10 @@ function WorkerRig({
         shirtColor="#1e3a8a"
         vestColor="#f97316"
         standing
+        reachingRight={striking}
         onClick={onClick}
       />
-      <Hammer striking={striking} />
+      {!striking && <Hammer striking={false} />}
       {bubble?.who === "worker" && (
         <Html center position={[0, 1.32, 0]} style={{ pointerEvents: "none" }}>
           <div className="bg-white text-navy-900 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md whitespace-nowrap max-w-[170px] text-center">
@@ -539,7 +792,7 @@ function EngineerRig({
   onClick: (e: any) => void;
 }) {
   return (
-    <group position={[1.72, 1.79, 0.18]}>
+    <group position={[1.72, 1.79, 0.08]}>
       <Person
         hatColor="#ffffff"
         shirtColor="#1d4ed8"
@@ -832,13 +1085,12 @@ export function DownloadLiveScene3D({ initialDownloads }: { initialDownloads: nu
   return (
     <div className="flex items-center gap-3">
       <div
-        className="relative cursor-grab active:cursor-grabbing rounded-2xl overflow-hidden"
-        style={{ width: 320, height: 175 }}
+        className="relative cursor-grab active:cursor-grabbing rounded-2xl overflow-hidden w-[340px] sm:w-[390px] h-[195px] sm:h-[215px]"
         title="Drag to rotate 360°"
       >
         <Canvas
           shadows
-          camera={{ position: [4.8, 1.3, 6.6], fov: 30 }}
+          camera={{ position: [4.6, 1.35, 6.4], fov: 31 }}
           dpr={[1, 1.5]}
           gl={{ alpha: true, antialias: true }}
         >

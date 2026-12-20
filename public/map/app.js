@@ -1399,11 +1399,22 @@ const VisitorTracker = {
       // Offline or network error - safe to ignore
     }
 
-    // 2. Fetch live accurate counter from database
-    try {
+    // 2. Fetch live accurate counter from database (with 1 cold-start retry)
+    const fetchCounts = async () => {
       const res = await fetch('/api/track-visit?path=/map', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || (!data.totalViews && !data.uniqueVisitors)) return null;
+      return data;
+    };
+
+    try {
+      let data = await fetchCounts();
+      if (!data) {
+        await new Promise((r) => setTimeout(r, 1200));
+        data = await fetchCounts();
+      }
+      if (data) {
         // Count from baseline date (11/27/2026). Ensure at least 1 since user is currently on the page.
         const total = Math.max(data.totalViews || 0, data.uniqueVisitors || 0, 1);
         countEl.textContent = formatVisitorCount(total);

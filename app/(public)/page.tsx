@@ -8,6 +8,9 @@ import GaneshPostPreview from "@/components/home/ganesh-post-preview";
 import { Features } from "@/components/home/features";
 import { ContactSection } from "@/components/home/contact-section";
 import { AllDistrictsDirectory } from "@/components/district/all-districts-directory";
+import { LocationMapGenerator } from "@/components/location-map/LocationMapGeneratorLazy";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 
 export const metadata: Metadata = buildMetadata({
@@ -68,6 +71,31 @@ export default async function HomePage() {
       <div className="container-erg my-8">
         <AllDistrictsDirectory />
       </div>
+      <section className="py-12 bg-slate-950/40 border-y border-slate-800/60">
+        <div className="container-erg">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-widest mb-2">
+                <MapPin className="w-3.5 h-3.5" />
+                Free GIS Tool
+              </div>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-white">
+                Nepal Study Area &amp; Location Map Generator
+              </h2>
+              <p className="text-sm text-slate-400 mt-1 max-w-2xl">
+                Generate print-ready 4-panel ward &amp; project coordinate maps for all 77 districts &amp; 753 municipalities (PDF, PNG &amp; SVG).
+              </p>
+            </div>
+            <Link
+              href="/location-map"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 shrink-0"
+            >
+              Open Full Page <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <LocationMapGenerator />
+        </div>
+      </section>
       <GaneshPostPreview />
       <Features />
       <ContactSection />
