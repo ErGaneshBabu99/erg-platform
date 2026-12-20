@@ -10,13 +10,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
 
-  // Client-heavy packages externalized from server functions
-  serverExternalPackages: [
-    "pdfjs-dist",
-    "jspdf",
-  ],
-
-  // Exclude large local Norms PDFs from Vercel serverless traces
+  // Exclude large local Norms PDFs from Vercel/OpenNext serverless traces
   outputFileTracingExcludes: {
     "/*": ["./Norms/**"],
   },

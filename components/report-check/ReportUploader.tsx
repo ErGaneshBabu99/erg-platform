@@ -5,6 +5,8 @@ import { UploadCloud, FileText, X, ArrowRight, Loader2 } from "lucide-react";
 import { cn, formatFileSize } from "@/lib/utils";
 import { MAX_FILE_SIZE_BYTES, COMPRESS_TARGET_BYTES } from "@/lib/report-check/validation";
 import { compressPdf } from "@/lib/report-check/pdfCompress";
+import { extractDocumentClient } from "@/lib/report-check/clientExtractor";
+import type { ExtractedDocument } from "@/lib/report-check/types";
 import { ReviewLoading } from "./ReviewLoading";
 
 const ACCEPTED_EXTENSIONS = [".pdf", ".docx"];
@@ -35,17 +37,16 @@ interface ReportUploaderProps {
 
 type Stage = "idle" | "compressing" | "uploading";
 
-// Uploads via XMLHttpRequest (not fetch) so we get real upload progress
-// events for same-origin multipart requests — plain and reliable.
-function uploadWithProgress(
-  file: File,
+// Sends pre-extracted text JSON to the server so PDF/DOCX parsing stays 100% client-side
+// while AI API keys remain securely on the server.
+function uploadExtractedWithProgress(
+  extracted: ExtractedDocument,
   onProgress: (pct: number) => void,
   onTransferComplete: () => void
 ): Promise<{ status: number; data: UploadResult }> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    const formData = new FormData();
-    formData.append("file", file);
+    const payload = JSON.stringify({ extracted });
 
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) {
@@ -65,7 +66,8 @@ function uploadWithProgress(
     };
     xhr.onerror = () => reject(new Error("network error"));
     xhr.open("POST", "/api/report-check/upload");
-    xhr.send(formData);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.send(payload);
   });
 }
 
@@ -140,15 +142,20 @@ export function ReportUploader({ onDone, onFail, disabled }: ReportUploaderProps
     setStage("uploading");
     setProgress(0);
     try {
-      const { status, data } = await uploadWithProgress(workingFile, setProgress, () =>
+      const extracted = await extractDocumentClient(workingFile);
+      const { status, data } = await uploadExtractedWithProgress(extracted, setProgress, () =>
         setAwaitingResponse(true)
       );
       onDone(status, data);
-    } catch (err) {
+    } catch (err: any) {
       console.error("[report-check] upload failed:", err);
       setStage("idle");
       setAwaitingResponse(false);
-      onFail("Couldn't reach the server. Please check your internet connection and try again.");
+      onFail(
+        err?.message && err?.name === "ExtractionError"
+          ? err.message
+          : "Couldn't process or send your document. Please check your file and try again."
+      );
     }
   }
 

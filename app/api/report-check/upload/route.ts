@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { prisma } from "@/lib/prisma";
-import { extractDocument } from "@/lib/report-check/extractor";
-import { ExtractionError } from "@/lib/report-check/types";
-import { validateFile } from "@/lib/report-check/validation";
+import type { ExtractedDocument } from "@/lib/report-check/types";
 import { sessionStore } from "@/lib/report-check/sessionStore";
 import { getNextIssue } from "@/lib/report-check/reviewer";
 
-export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const reportCheckUploadRateLimit = rateLimit({
@@ -15,28 +12,19 @@ const reportCheckUploadRateLimit = rateLimit({
   maxRequests: 20,
 });
 
-const ERROR_MESSAGES: Record<string, { status: number; message: string }> = {
-  EMPTY_DOCUMENT: { status: 422, message: "This document appears to be empty." },
-  PASSWORD_PROTECTED: {
-    status: 422,
-    message: "This PDF is password-protected. Please remove the password and try again.",
-  },
-  CORRUPTED_FILE: {
-    status: 422,
-    message: "This file could not be read. It may be corrupted or in an unsupported format.",
-  },
-  UNSUPPORTED_FILE: { status: 415, message: "Only PDF and DOCX files are supported." },
-  IMAGE_ONLY_PDF: {
-    status: 422,
-    message:
-      "No selectable text was found in this PDF. Scanned/image-only PDFs aren't supported yet.",
-  },
-  FILE_TOO_LARGE: { status: 413, message: "File is too large. Maximum size is 4MB." },
-  EXTRACTION_FAILED: {
-    status: 500,
-    message: "Something went wrong while reading this document. Please try again.",
-  },
-};
+function isValidExtractedDocument(doc: unknown): doc is ExtractedDocument {
+  if (!doc || typeof doc !== "object") return false;
+  const d = doc as Record<string, unknown>;
+  return (
+    (d.fileType === "pdf" || d.fileType === "docx") &&
+    typeof d.fileName === "string" &&
+    d.fileName.length > 0 &&
+    Array.isArray(d.sections) &&
+    typeof d.promptText === "string" &&
+    d.promptText.trim().length > 0 &&
+    typeof d.charCount === "number"
+  );
+}
 
 export async function POST(req: NextRequest) {
   const limited = reportCheckUploadRateLimit(req);
@@ -44,55 +32,30 @@ export async function POST(req: NextRequest) {
 
   const startedAt = Date.now();
 
-  let formData: FormData;
+  let body: { extracted?: unknown };
   try {
-    formData = await req.formData();
+    body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 
-  const file = formData.get("file");
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "No file was provided." }, { status: 400 });
+  const extracted = body?.extracted;
+  if (!isValidExtractedDocument(extracted)) {
+    return NextResponse.json(
+      { error: "Extracted document content is missing or invalid." },
+      { status: 400 }
+    );
   }
-
-  const fileCheck = validateFile({ type: file.type, size: file.size, name: file.name });
-  if (!fileCheck.ok) {
-    const mapped = ERROR_MESSAGES[fileCheck.code];
-    return NextResponse.json({ error: mapped.message, code: fileCheck.code }, { status: mapped.status });
-  }
-
-  const buffer = Buffer.from(await file.arrayBuffer());
 
   try {
-    let extracted;
-    try {
-      extracted = await extractDocument(buffer, file.type, file.name);
-    } catch (err) {
-      if (err instanceof ExtractionError) {
-        const mapped = ERROR_MESSAGES[err.code] ?? ERROR_MESSAGES.EXTRACTION_FAILED;
-        return NextResponse.json({ error: mapped.message, code: err.code }, { status: mapped.status });
-      }
-      throw err;
-    }
-
-    console.log("[report-check] extracted", {
-      charCount: extracted.charCount,
-      sections: extracted.sections.length,
-      sample: extracted.promptText.slice(0, 200),
-    });
-
     const session = await sessionStore.create({
-      fileName: file.name,
+      fileName: extracted.fileName,
       fileType: extracted.fileType,
-      pageCount: extracted.pageCount,
+      pageCount: extracted.pageCount ?? null,
       extracted,
     });
 
-    // Persistent usage log for the analytics dashboard — separate from the
-    // session above, which expires after 2 hours and can't be used for
-    // historical stats. Best-effort; never blocks the actual review.
-    prisma.reportCheckUsage.create({ data: { fileName: file.name } }).catch((err) => {
+    prisma.reportCheckUsage.create({ data: { fileName: extracted.fileName } }).catch((err) => {
       console.error("[analytics] report check usage log failed", { error: (err as Error)?.message });
     });
 

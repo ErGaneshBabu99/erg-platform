@@ -10,7 +10,7 @@ import {
   type DateRangeKey,
 } from "@/lib/analytics-server";
 import { DateRangeFilter } from "@/components/admin/date-range-filter";
-import { AnalyticsViewsChart } from "@/components/admin/analytics-views-chart";
+import { AnalyticsViewsChart } from "@/components/admin/analytics-views-chart-lazy";
 
 export const metadata: Metadata = { title: "Analytics – Er G Admin" };
 export const dynamic = "force-dynamic";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { ReportCheckClient } from "@/components/report-check/ReportCheckClient";
+import { ReportCheckClient } from "@/components/report-check/ReportCheckClientLazy";
 
 export const metadata: Metadata = buildMetadata({
   title: "AI Report Reviewer Nepal – DPR, Thesis & BOQ Checker | Er G",

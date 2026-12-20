@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata, SITE_URL, SITE_NAME_FULL } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import LocationMapGenerator from "@/components/location-map/LocationMapGenerator";
+import { LocationMapGenerator } from "@/components/location-map/LocationMapGeneratorLazy";
 import { Layers, FileDown, Compass, CheckCircle2, HelpCircle, ArrowRight } from "lucide-react";
 
 const baseMetadata = buildMetadata({

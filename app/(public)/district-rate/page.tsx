@@ -7,7 +7,7 @@ import { DistrictRateGrid } from "@/components/district/district-rate-grid";
 import { SearchFilters } from "@/components/district/search-filters";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Download, Eye } from "lucide-react";
-import { DownloadLiveScene3D } from "@/components/district-rate/download-live-scene-3d";
+import { DownloadLiveScene3D } from "@/components/district-rate/download-live-scene-3d-lazy";
 import { getPlatformStats } from "@/lib/site-visits";
 import { AllDistrictsDirectory } from "@/components/district/all-districts-directory";
 
