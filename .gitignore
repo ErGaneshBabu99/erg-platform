@@ -37,6 +37,9 @@ backups/
 
 # Large official Norms PDFs (hosted via GitHub Releases in production)
 /Norms/
+
+# Avoid cross-platform Windows/Linux npm ci lockfile mismatch on Cloudflare Builds
+package-lock.json
  Updated upstream
 
 
