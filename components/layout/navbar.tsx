@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 const navLinks = [
   { label: "District Rates", href: "/district-rate" },
   { label: "Norms 2083", href: "/norms" },
+  { label: "Location Map", href: "/location-map" },
   { label: "Land Converter", href: "/land-converter" },
   { label: "Material Calc", href: "/material-calculator" },
   { label: "Report Check", href: "/report-check" },
