@@ -255,11 +255,69 @@ function SiteCrane({ active }: { active: boolean }) {
   );
 }
 
+/** Crisp LED scoreboard texture so the download count is always visible in 3D */
+function useScoreboardTexture(value: number) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const texRef = useRef<THREE.CanvasTexture | null>(null);
+
+  const tex = useMemo(() => {
+    if (typeof document === "undefined") return null;
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 160;
+    canvasRef.current = c;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    texRef.current = t;
+    return t;
+  }, []);
+
+  useEffect(() => {
+    const c = canvasRef.current;
+    const t = texRef.current;
+    if (!c || !t) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+
+    // Deep navy LED screen background
+    ctx.fillStyle = "#0b192c";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Subtle amber border
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(6, 6, c.width - 12, c.height - 12);
+
+    // Top label
+    ctx.fillStyle = "#93c5fd";
+    ctx.font = "bold 24px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("LIVE DOWNLOADS", c.width / 2, 46);
+
+    // Green live dot
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath();
+    ctx.arc(82, 108, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Big bright amber number
+    ctx.fillStyle = "#fde047";
+    ctx.font = "800 64px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(value.toLocaleString(), c.width / 2 + 12, 128);
+
+    t.needsUpdate = true;
+  }, [value]);
+
+  return tex;
+}
+
 /** The scoreboard the worker climbs up to and hits — pulses & scales on update */
 function NumberBoard({ value, shake }: { value: number; shake: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const pulseRef = useRef(0);
   const prevValRef = useRef(value);
+  const boardTex = useScoreboardTexture(value);
 
   useEffect(() => {
     if (value !== prevValRef.current) {
@@ -284,19 +342,20 @@ function NumberBoard({ value, shake }: { value: number; shake: boolean }) {
     <group ref={ref} position={[0.95, 3.55, 0.9]}>
       {/* Steel mounting bracket */}
       <mesh castShadow position={[0, 0, -0.05]}>
-        <boxGeometry args={[1.34, 0.46, 0.04]} />
-        <meshStandardMaterial color="#475569" metalness={0.7} roughness={0.3} />
+        <boxGeometry args={[1.48, 0.52, 0.04]} />
+        <meshStandardMaterial color="#64748b" metalness={0.6} roughness={0.3} />
       </mesh>
       <mesh castShadow>
-        <boxGeometry args={[1.26, 0.38, 0.07]} />
-        <meshStandardMaterial color="#0f172a" roughness={0.4} metalness={0.2} />
+        <boxGeometry args={[1.4, 0.44, 0.07]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.35} metalness={0.2} />
       </mesh>
-      <Html center position={[0, 0, 0.045]} style={{ pointerEvents: "none" }}>
-        <div className="flex items-center gap-1.5 text-amber-300 font-bold text-sm tabular-nums drop-shadow">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          {value.toLocaleString()}
-        </div>
-      </Html>
+      {/* Crisp glowing 3D LED display face */}
+      {boardTex && (
+        <mesh position={[0, 0, 0.04]}>
+          <planeGeometry args={[1.34, 0.4]} />
+          <meshBasicMaterial map={boardTex} toneMapped={false} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -308,15 +367,17 @@ function Person({
   shirtColor,
   vestColor,
   standing,
+  isEngineer = false,
   onClick,
 }: {
   hatColor: string;
   shirtColor: string;
   vestColor: string;
   standing: boolean;
+  isEngineer?: boolean;
   onClick?: (e: any) => void;
 }) {
-  const scaleY = standing ? 1 : 0.88;
+  const scaleY = standing ? 1 : 0.9;
   return (
     <group scale={[1, scaleY, 1]} onClick={onClick}>
       {/* Hitbox */}
@@ -336,35 +397,52 @@ function Person({
       {/* Torso shirt */}
       <mesh castShadow position={[0, 0.55, 0]}>
         <cylinderGeometry args={[0.145, 0.155, 0.42, 10]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.75} />
+        <meshStandardMaterial color={shirtColor} roughness={0.7} />
       </mesh>
-      {/* High-visibility safety vest */}
+      {/* High-visibility safety vest + reflective stripe */}
       <mesh castShadow position={[0, 0.55, 0.01]}>
-        <cylinderGeometry args={[0.152, 0.162, 0.32, 10]} />
-        <meshStandardMaterial color={vestColor} roughness={0.55} />
+        <cylinderGeometry args={[0.154, 0.164, 0.32, 10]} />
+        <meshStandardMaterial color={vestColor} roughness={0.45} />
+      </mesh>
+      <mesh position={[0, 0.52, 0.012]}>
+        <cylinderGeometry args={[0.16, 0.165, 0.045, 10]} />
+        <meshStandardMaterial color="#f8fafc" emissive="#e2e8f0" emissiveIntensity={0.25} roughness={0.3} />
       </mesh>
       {/* Arms */}
       <mesh castShadow position={[-0.19, 0.56, 0]} rotation={[0, 0, 0.14]}>
         <cylinderGeometry args={[0.04, 0.04, 0.34, 8]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.75} />
+        <meshStandardMaterial color={shirtColor} roughness={0.7} />
       </mesh>
       <mesh castShadow position={[0.19, 0.56, 0]} rotation={[0, 0, -0.14]}>
         <cylinderGeometry args={[0.04, 0.04, 0.34, 8]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.75} />
+        <meshStandardMaterial color={shirtColor} roughness={0.7} />
       </mesh>
+      {/* Civil Engineer rolled blueprint + clipboard */}
+      {isEngineer && (
+        <group position={[-0.22, 0.46, 0.14]} rotation={[0.45, 0.2, 0.3]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.032, 0.032, 0.36, 10]} />
+            <meshStandardMaterial color="#e0f2fe" roughness={0.5} />
+          </mesh>
+          <mesh position={[0, 0, 0]}>
+            <cylinderGeometry args={[0.034, 0.034, 0.05, 10]} />
+            <meshStandardMaterial color="#0284c7" roughness={0.4} />
+          </mesh>
+        </group>
+      )}
       {/* Head */}
       <mesh castShadow position={[0, 0.86, 0]}>
         <sphereGeometry args={[0.135, 14, 14]} />
-        <meshStandardMaterial color="#e8b88a" roughness={0.65} />
+        <meshStandardMaterial color="#f1c29b" roughness={0.55} />
       </mesh>
       {/* Safety hard-hat dome + brim */}
       <mesh castShadow position={[0, 0.96, 0]}>
         <sphereGeometry args={[0.155, 14, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color={hatColor} roughness={0.3} metalness={0.15} />
+        <meshStandardMaterial color={hatColor} roughness={0.25} metalness={0.15} />
       </mesh>
       <mesh castShadow position={[0, 0.95, 0.06]}>
         <cylinderGeometry args={[0.17, 0.17, 0.02, 14]} />
-        <meshStandardMaterial color={hatColor} roughness={0.3} metalness={0.15} />
+        <meshStandardMaterial color={hatColor} roughness={0.25} metalness={0.15} />
       </mesh>
     </group>
   );
@@ -461,12 +539,13 @@ function EngineerRig({
   onClick: (e: any) => void;
 }) {
   return (
-    <group position={[1.75, 2.05, 0.15]}>
+    <group position={[1.72, 1.79, 0.18]}>
       <Person
-        hatColor="#f8fafc"
-        shirtColor="#2563eb"
-        vestColor="#eab308"
+        hatColor="#ffffff"
+        shirtColor="#1d4ed8"
+        vestColor="#facc15"
         standing={standing}
+        isEngineer
         onClick={onClick}
       />
       {bubble?.who === "engineer" && (
@@ -505,12 +584,12 @@ function SceneContent({
 
   return (
     <group position={[0, -2.15, 0]}>
-      {/* Realistic daylighting with warm sun + cool sky fill + crisp shadows */}
-      <hemisphereLight args={["#dbeafe", "#334155", 0.55]} />
+      {/* Crisp daylighting with warm sun + cool sky fill */}
+      <hemisphereLight args={["#e0f2fe", "#475569", 0.95]} />
       <directionalLight
         castShadow
         position={[6, 9, 6]}
-        intensity={1.45}
+        intensity={1.95}
         color="#fffbeb"
         shadow-mapSize={[1024, 1024]}
         shadow-camera-near={1}
@@ -521,7 +600,7 @@ function SceneContent({
         shadow-camera-bottom={-5}
         shadow-bias={-0.0005}
       />
-      <directionalLight position={[-5, 4, -4]} intensity={0.45} color="#bae6fd" />
+      <directionalLight position={[-5, 4, -4]} intensity={0.75} color="#bae6fd" />
 
       <SiteGround concreteTex={concreteTex} />
       <SiteCrane active={craneActive} />

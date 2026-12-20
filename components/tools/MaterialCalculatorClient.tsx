@@ -396,12 +396,12 @@ export function MaterialCalculatorClient() {
                   <tr key={r.id}>
                     <td className="px-4 py-2.5">
                       <select
-                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium"
+                        className="rounded-lg border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-sm font-medium focus:border-navy-600 focus:outline-none"
                         value={r.dia}
                         onChange={(e) => updateRow(r.id, { dia: Number(e.target.value) })}
                       >
                         {[8, 10, 12, 16, 20, 25, 32].map((d) => (
-                          <option key={d} value={d}>{d} mm</option>
+                          <option key={d} value={d} className="bg-white text-slate-900">{d} mm</option>
                         ))}
                       </select>
                     </td>
@@ -410,19 +410,19 @@ export function MaterialCalculatorClient() {
                         type="number"
                         min="0"
                         step="any"
-                        className="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                        className="w-24 rounded-lg border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-sm focus:border-navy-600 focus:outline-none"
                         value={r.length}
                         onChange={(e) => updateRow(r.id, { length: e.target.value })}
                       />
                     </td>
                     <td className="px-4 py-2.5">
                       <select
-                        className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+                        className="rounded-lg border border-slate-300 bg-white text-slate-900 px-2 py-1.5 text-sm focus:border-navy-600 focus:outline-none"
                         value={r.unit}
                         onChange={(e) => updateRow(r.id, { unit: e.target.value as DimUnit })}
                       >
-                        <option value="m">m</option>
-                        <option value="ft">ft</option>
+                        <option value="m" className="bg-white text-slate-900">m</option>
+                        <option value="ft" className="bg-white text-slate-900">ft</option>
                       </select>
                     </td>
                     <td className="px-4 py-2.5">
@@ -430,7 +430,7 @@ export function MaterialCalculatorClient() {
                         type="number"
                         min="0"
                         step="1"
-                        className="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                        className="w-20 rounded-lg border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-sm focus:border-navy-600 focus:outline-none"
                         value={r.qty}
                         onChange={(e) => updateRow(r.id, { qty: e.target.value })}
                       />

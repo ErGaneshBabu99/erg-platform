@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { Suspense } from "react";
-import { prisma } from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
+import { prisma, withDbTimeout } from "@/lib/prisma";
 import { searchDistrictRateSchema } from "@/lib/validations/district-rate";
 import { DistrictRateGrid } from "@/components/district/district-rate-grid";
 import { SearchFilters } from "@/components/district/search-filters";
@@ -36,11 +37,47 @@ interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
+const getDefaultDistrictRatesCached = unstable_cache(
+  async () => {
+    try {
+      const result = await withDbTimeout(
+        Promise.all([
+          prisma.districtRate.findMany({
+            where: { status: "PUBLISHED" },
+            orderBy: [{ downloadCountAfter: "desc" }, { downloadCount: "desc" }],
+            skip: 0,
+            take: 12,
+            include: {
+              district: { select: { name: true, slug: true, nameNp: true, province: { select: { name: true } } } },
+              fiscalYear: { select: { year: true } },
+            },
+          }),
+          prisma.districtRate.count({ where: { status: "PUBLISHED" } }),
+        ]),
+        null,
+        2500
+      );
+      if (!result) return { rates: [], total: 0, page: 1, limit: 12 };
+      return { rates: result[0], total: result[1], page: 1, limit: 12 };
+    } catch (error) {
+      console.warn("[getDefaultDistrictRatesCached] Database error:", error);
+      return { rates: [], total: 0, page: 1, limit: 12 };
+    }
+  },
+  ["district-rate-default-list"],
+  { revalidate: 300 }
+);
+
 async function getDistrictRates(params: Record<string, string>) {
   const parsed = searchDistrictRateSchema.safeParse(params);
   const { q, province, fiscalYear, page, limit, sort } = parsed.success
     ? parsed.data
     : { q: "", province: "", fiscalYear: "", page: 1, limit: 12, sort: "downloads" as const };
+
+  // Fast cached path for default landing page
+  if (!q && !province && !fiscalYear && page === 1 && limit === 12 && sort === "downloads") {
+    return getDefaultDistrictRatesCached();
+  }
 
   const where: any = { status: "PUBLISHED" };
 
@@ -66,42 +103,56 @@ async function getDistrictRates(params: Record<string, string>) {
   const skip = (page - 1) * limit;
 
   try {
-    const [rates, total] = await Promise.all([
-      prisma.districtRate.findMany({
-        where,
-        orderBy,
-        skip,
-        take: limit,
-        include: {
-          district: { select: { name: true, slug: true, nameNp: true, province: { select: { name: true } } } },
-          fiscalYear: { select: { year: true } },
-        },
-      }),
-      prisma.districtRate.count({ where }),
-    ]);
+    const result = await withDbTimeout(
+      Promise.all([
+        prisma.districtRate.findMany({
+          where,
+          orderBy,
+          skip,
+          take: limit,
+          include: {
+            district: { select: { name: true, slug: true, nameNp: true, province: { select: { name: true } } } },
+            fiscalYear: { select: { year: true } },
+          },
+        }),
+        prisma.districtRate.count({ where }),
+      ]),
+      null,
+      2500
+    );
 
-    return { rates, total, page, limit };
+    if (!result) return { rates: [], total: 0, page, limit };
+    return { rates: result[0], total: result[1], page, limit };
   } catch (error) {
     console.warn("[getDistrictRates] Database error:", error);
     return { rates: [], total: 0, page, limit };
   }
 }
 
-async function getFilterData() {
-  try {
-    const [provinces, fiscalYears] = await Promise.all([
-      prisma.province.findMany({ orderBy: { sortOrder: "asc" }, select: { name: true } }),
-      prisma.fiscalYear.findMany({ orderBy: { sortOrder: "desc" }, select: { year: true } }),
-    ]);
-    return {
-      provinces: provinces.map((p: { name: string }) => p.name),
-      fiscalYears: fiscalYears.map((f: { year: string }) => f.year),
-    };
-  } catch (error) {
-    console.warn("[getFilterData] Database error:", error);
-    return { provinces: [], fiscalYears: [] };
-  }
-}
+const getFilterData = unstable_cache(
+  async () => {
+    try {
+      const result = await withDbTimeout(
+        Promise.all([
+          prisma.province.findMany({ orderBy: { sortOrder: "asc" }, select: { name: true } }),
+          prisma.fiscalYear.findMany({ orderBy: { sortOrder: "desc" }, select: { year: true } }),
+        ]),
+        null,
+        2500
+      );
+      if (!result) return { provinces: [], fiscalYears: [] };
+      return {
+        provinces: result[0].map((p: { name: string }) => p.name),
+        fiscalYears: result[1].map((f: { year: string }) => f.year),
+      };
+    } catch (error) {
+      console.warn("[getFilterData] Database error:", error);
+      return { provinces: [], fiscalYears: [] };
+    }
+  },
+  ["district-rate-filters"],
+  { revalidate: 3600 }
+);
 
 export default async function DistrictRatePage({ searchParams }: PageProps) {
   const params = await searchParams;
