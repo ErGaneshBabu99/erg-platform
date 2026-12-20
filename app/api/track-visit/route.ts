@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { after } from "next/server";
 import { incrementSiteVisitCount } from "@/lib/site-visits";
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbTimeout } from "@/lib/prisma";
 
 const VISITOR_COOKIE = "erg_vid";
 const VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
@@ -37,24 +37,26 @@ export async function POST(req: NextRequest) {
   }
 
   after(async () => {
-    // Two independent try/catches, same as before: a failure in one write
-    // must never suppress the other or throw inside after() unhandled.
-    try {
-      await incrementSiteVisitCount();
-    } catch (err) {
-      console.error("[analytics] site visit increment failed", {
-        error: (err as Error)?.message,
-      });
-    }
-    try {
-      await prisma.pageView.create({
-        data: { path, visitorId, referer },
-      });
-    } catch (err) {
-      console.error("[analytics] page view log failed", {
-        error: (err as Error)?.message,
-      });
-    }
+    await withDbTimeout(
+      Promise.allSettled([
+        incrementSiteVisitCount().catch((err) => {
+          console.error("[analytics] site visit increment failed", {
+            error: (err as Error)?.message,
+          });
+        }),
+        prisma.pageView
+          .create({
+            data: { path, visitorId, referer },
+          })
+          .catch((err) => {
+            console.error("[analytics] page view log failed", {
+              error: (err as Error)?.message,
+            });
+          }),
+      ]),
+      undefined,
+      2500
+    );
   });
 
   return res;
@@ -79,22 +81,26 @@ export async function GET(req: NextRequest) {
   const sinceDate = new Date("2026-11-27T00:00:00.000Z");
 
   try {
-    const [totalViews, uniqueVisitorsList] = await Promise.all([
-      prisma.pageView.count({
-        where: {
-          path: { in: paths },
-          createdAt: { gte: sinceDate },
-        },
-      }),
-      prisma.pageView.findMany({
-        where: {
-          path: { in: paths },
-          createdAt: { gte: sinceDate },
-        },
-        select: { visitorId: true },
-        distinct: ["visitorId"],
-      }),
-    ]);
+    const [totalViews, uniqueVisitorsList] = await withDbTimeout(
+      Promise.all([
+        prisma.pageView.count({
+          where: {
+            path: { in: paths },
+            createdAt: { gte: sinceDate },
+          },
+        }),
+        prisma.pageView.findMany({
+          where: {
+            path: { in: paths },
+            createdAt: { gte: sinceDate },
+          },
+          select: { visitorId: true },
+          distinct: ["visitorId"],
+        }),
+      ]),
+      [0, [] as { visitorId: string }[]],
+      2500
+    );
 
     return NextResponse.json(
       {

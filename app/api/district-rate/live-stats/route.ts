@@ -21,17 +21,25 @@ let cachedStats: CachedStats | null = null;
 let inflightPromise: Promise<{ downloads: number }> | null = null;
 
 async function fetchStatsFromDB(): Promise<{ downloads: number }> {
-  const { prisma } = await import("@/lib/prisma");
+  const { prisma, withDbTimeout } = await import("@/lib/prisma");
 
-  const agg = await prisma.districtRate.aggregate({
-    where: { status: "PUBLISHED" },
-    _sum: {
-      downloadCount: true,
-      viewCount: true,
-      downloadCountAfter: true,
-      viewCountAfter: true,
-    },
-  });
+  const agg = await withDbTimeout(
+    prisma.districtRate.aggregate({
+      where: { status: "PUBLISHED" },
+      _sum: {
+        downloadCount: true,
+        viewCount: true,
+        downloadCountAfter: true,
+        viewCountAfter: true,
+      },
+    }),
+    null,
+    2500
+  );
+
+  if (!agg) {
+    throw new Error("Database query timed out");
+  }
 
   const combined =
     (agg._sum.downloadCount ?? 0) +

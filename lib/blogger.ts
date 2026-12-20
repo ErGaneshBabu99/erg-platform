@@ -280,6 +280,7 @@ export async function fetchBloggerPosts(): Promise<BlogPost[]> {
   try {
     const res = await fetch(FEED_URL, {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
     });
 
     if (!res.ok) {

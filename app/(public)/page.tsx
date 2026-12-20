@@ -8,7 +8,7 @@ import GaneshPostPreview from "@/components/home/ganesh-post-preview";
 import { Features } from "@/components/home/features";
 import { ContactSection } from "@/components/home/contact-section";
 import { AllDistrictsDirectory } from "@/components/district/all-districts-directory";
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbTimeout } from "@/lib/prisma";
 
 export const metadata: Metadata = buildMetadata({
   title: "District Rate Nepal – All 77 Districts | ER G Platform",
@@ -34,19 +34,23 @@ export const revalidate = 3600;
 
 async function getLatestRates() {
   try {
-    return await prisma.districtRate.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: [
-        { downloadCountAfter: "desc" },
-        { downloadCount: "desc" },
-        { publishedAt: "desc" },
-      ],
-      take: 8,
-      include: {
-        district: { include: { province: { select: { name: true } } } },
-        fiscalYear: { select: { year: true } },
-      },
-    });
+    return await withDbTimeout(
+      prisma.districtRate.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: [
+          { downloadCountAfter: "desc" },
+          { downloadCount: "desc" },
+          { publishedAt: "desc" },
+        ],
+        take: 8,
+        include: {
+          district: { include: { province: { select: { name: true } } } },
+          fiscalYear: { select: { year: true } },
+        },
+      }),
+      [],
+      2500
+    );
   } catch {
     return [];
   }

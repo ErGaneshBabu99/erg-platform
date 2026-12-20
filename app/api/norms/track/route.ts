@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse, after } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbTimeout } from "@/lib/prisma";
 
 const VISITOR_COOKIE = "erg_vid";
 const VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -45,21 +45,25 @@ export async function POST(req: NextRequest) {
       : `/norms/event/${event}/${slug}`;
 
   after(async () => {
-    try {
-      await prisma.pageView.create({
-        data: {
-          path: trackedPath,
-          visitorId,
-          referer,
-        },
-      });
-    } catch (err) {
-      console.error("[norms-analytics] failed to record event", {
-        event,
-        slug,
-        error: (err as Error)?.message,
-      });
-    }
+    await withDbTimeout(
+      prisma.pageView
+        .create({
+          data: {
+            path: trackedPath,
+            visitorId,
+            referer,
+          },
+        })
+        .catch((err) => {
+          console.error("[norms-analytics] failed to record event", {
+            event,
+            slug,
+            error: (err as Error)?.message,
+          });
+        }),
+      undefined,
+      2500
+    );
   });
 
   return res;
