@@ -14,13 +14,20 @@ const RATE_LIMITS: Record<string, number> = {
   "/api/chat":           20,  // max 20 chat requests / IP / minute
   "/api/contact":        5,   // max 5 contact submissions / IP / minute
   "/api/download-pdf":   30,  // max 30 downloads / IP / minute
+  "/api/track-visit":    40,  // max 40 visit pings / IP / minute
 };
 
-function checkRateLimit(ip: string, pathname: string): boolean {
-  const prefix = Object.keys(RATE_LIMITS).find((p) => pathname.startsWith(p));
+function checkRateLimit(ip: string, pathname: string, method: string): boolean {
+  let prefix = Object.keys(RATE_LIMITS).find((p) => pathname.startsWith(p));
+  let limit = prefix ? RATE_LIMITS[prefix] : 0;
+
+  if (!prefix && method === "POST" && pathname.startsWith("/api/district-rate/")) {
+    prefix = "/api/district-rate:POST";
+    limit = 30; // prevent DevTools counter-inflation spam
+  }
+
   if (!prefix) return true; // not a rate-limited route
 
-  const limit = RATE_LIMITS[prefix];
   const now = Date.now();
   const key = `${ip}:${prefix}`;
   const entry = rateLimitMap.get(key);
@@ -69,7 +76,7 @@ export async function middleware(req: NextRequest) {
 
     response.headers.set("X-Request-IP", ip);
 
-    if (!checkRateLimit(ip, pathname)) {
+    if (!checkRateLimit(ip, pathname, req.method)) {
       return new NextResponse(
         JSON.stringify({ error: "Too many requests. Please slow down." }),
         {

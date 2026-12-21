@@ -174,12 +174,18 @@ function WorkerRoom({ concreteTex }: { concreteTex: THREE.CanvasTexture | null }
         <boxGeometry args={[1.68, 1.8, 0.14]} />
         <meshStandardMaterial map={concreteTex} color="#cbd5e1" roughness={0.85} metalness={0.05} />
       </mesh>
-      {/* WORKER CABIN wall sign */}
+      {/* WORKER CABIN front fascia sign + back wall sign */}
       {cabinSignTex && (
-        <mesh position={[0, 1.6, -0.68]}>
-          <planeGeometry args={[1.28, 0.32]} />
-          <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
-        </mesh>
+        <>
+          <mesh position={[0, 1.82, -0.68]}>
+            <planeGeometry args={[1.56, 0.38]} />
+            <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+          </mesh>
+          <mesh position={[0, 1.72, 0.78]}>
+            <planeGeometry args={[1.42, 0.34]} />
+            <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+          </mesh>
+        </>
       )}
       {/* Timber & steel workbench */}
       <mesh castShadow receiveShadow position={[0, 0.56, 0.2]}>
@@ -247,22 +253,28 @@ function EngineerCabin({ concreteTex }: { concreteTex: THREE.CanvasTexture | nul
         <boxGeometry args={[1.98, 1.72, 0.1]} />
         <meshStandardMaterial color="#e2e8f0" roughness={0.7} metalness={0.1} />
       </mesh>
-      {/* ENGINEER CABIN plaque */}
+      {/* ENGINEER CABIN front roof fascia plaque + back wall plaque */}
       {cabinSignTex && (
-        <mesh position={[0, 1.66, -0.72]}>
-          <planeGeometry args={[1.38, 0.3]} />
-          <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
-        </mesh>
+        <>
+          <mesh position={[0, 1.94, 0.86]}>
+            <planeGeometry args={[1.65, 0.36]} />
+            <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+          </mesh>
+          <mesh position={[0, 1.68, -0.72]}>
+            <planeGeometry args={[1.46, 0.32]} />
+            <meshBasicMaterial map={cabinSignTex} toneMapped={false} />
+          </mesh>
+        </>
       )}
-      {/* TO-DO LIST whiteboard behind engineer */}
+      {/* TO-DO LIST whiteboard behind engineer (shifted right so engineer doesn't block it) */}
       {todoTex && (
-        <mesh position={[-0.42, 1.1, -0.72]}>
-          <planeGeometry args={[0.88, 0.56]} />
+        <mesh position={[0.42, 1.1, -0.72]}>
+          <planeGeometry args={[0.96, 0.62]} />
           <meshBasicMaterial map={todoTex} toneMapped={false} />
         </mesh>
       )}
       {/* Glass window panel */}
-      <mesh position={[0.48, 1.1, -0.72]}>
+      <mesh position={[-0.48, 1.1, -0.72]}>
         <boxGeometry args={[0.74, 0.56, 0.03]} />
         <meshStandardMaterial color="#38bdf8" transparent opacity={0.45} roughness={0.12} metalness={0.3} />
       </mesh>
