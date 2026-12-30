@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Please Wait 5 Seconds – ER G Platform</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: #060d16;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #0b192c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 168, 75, 0.35);
+      background: rgba(200, 168, 75, 0.1);
+      color: #d4b86a;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 24px; margin: 0 0 10px; line-height: 1.3; }
+    p { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 0 0 8px; }
+    .sub { font-size: 12px; color: #94a3b8; margin-bottom: 20px; }
+    .bar {
+      height: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: #c8a84b;
+      border-radius: 999px;
+      transition: width 1s linear;
+    }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #c8a84b; color: #060d16; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .links {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .links a {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(6, 13, 22, 0.7);
+      color: #e2e8f0;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .links a:hover { border-color: rgba(200, 168, 75, 0.6); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">High Traffic Moment · ER G Platform</div>
+    <h1>अहिले धेरै प्रयोगकर्ता सक्रिय हुनुहुन्छ</h1>
+    <p>
+      एकैचोटि धेरै इन्जिनियर र प्रयोगकर्ताहरू वेबसाइटमा सक्रिय हुनुभएकोले लोड अलिकति बढेको छ।
+      कृपया <strong id="sec">5</strong> सेकेन्ड पर्खनुहोस् — पेज आफैं रिफ्रेस हुनेछ।
+    </p>
+    <p class="sub">Auto-retrying in <span id="sec-en">5</span> seconds...</p>
+    <div class="bar"><div id="fill" class="fill"></div></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="location.reload()">Refresh Now</button>
+      <a class="btn btn-ghost" href="/">Go Home</a>
+    </div>
+    <div class="links">
+      <a href="/district-rate">District Rates</a>
+      <a href="/septic-tank-calculator">Septic Tank Calc</a>
+      <a href="/concrete-calculator">Concrete Calc</a>
+      <a href="/land-converter">Land Converter</a>
+    </div>
+  </div>
+  <script>
+    var left = 5;
+    var sec = document.getElementById("sec");
+    var secEn = document.getElementById("sec-en");
+    var fill = document.getElementById("fill");
+    var timer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(timer);
+        location.reload();
+        return;
+      }
+      sec.textContent = left;
+      secEn.textContent = left;
+      fill.style.width = ((5 - left) / 5 * 100) + "%";
+    }, 1000);
+  </script>
+</body>
+</html>

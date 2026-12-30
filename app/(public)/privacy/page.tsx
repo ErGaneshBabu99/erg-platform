@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
       <h1 className="text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white mb-2">
         Privacy Policy
       </h1>
-      <p className="text-sm text-gray-400 mb-10">Last updated: July 2025</p>
+      <p className="text-sm text-gray-400 mb-10">Last updated: December 2026</p>
 
       <div className="prose-erg space-y-8">
 
@@ -59,11 +59,34 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">4. Cookies</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">4. Cookies &amp; Advertising (Google AdSense)</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
             We use essential cookies to maintain website functionality and analytics cookies to understand
             how visitors use our site. You can disable cookies in your browser settings, though some features
             may not work correctly without them.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            We may display advertisements served by third-party vendors, including <strong>Google AdSense</strong>.
+            Google and its partners use cookies (such as the DoubleClick cookie) to serve ads based on a user&apos;s
+            prior visits to this website or other websites on the internet. Users may opt out of personalized
+            advertising by visiting{" "}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-navy-600 dark:text-blue-400 hover:underline"
+            >
+              Google Ads Settings
+            </a>{" "}
+            or{" "}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-navy-600 dark:text-blue-400 hover:underline"
+            >
+              aboutads.info
+            </a>.
           </p>
         </section>
 
@@ -73,8 +96,9 @@ export default function PrivacyPolicyPage() {
             Er G uses the following third-party services which have their own privacy policies:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-gray-600 dark:text-gray-400">
-            <li><strong>Google Analytics</strong> — website traffic analysis.</li>
-            <li><strong>Vercel</strong> — website hosting and deployment.</li>
+            <li><strong>Google Analytics &amp; Microsoft Clarity</strong> — website traffic and UX analysis.</li>
+            <li><strong>Google AdSense</strong> — third-party display advertising (when enabled).</li>
+            <li><strong>Cloudflare / Vercel</strong> — website hosting, CDN caching, and security.</li>
             <li><strong>Blogger / TheGaneshPost</strong> — engineering blog content.</li>
             <li><strong>Google Gemini API</strong> — AI assistant responses.</li>
           </ul>

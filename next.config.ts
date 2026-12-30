@@ -106,7 +106,7 @@ const nextConfig: NextConfig = {
       },
       {
         // Edge-cache public SSG pages on Cloudflare CDN so heavy crowds use 0ms Worker CPU
-        source: "/:path(norms|norms/.*|location-map|land-converter|material-calculator|report-check|about|contact|privacy|terms)",
+        source: "/:path(norms|norms/.*|location-map|land-converter|material-calculator|concrete-calculator|brickwork-calculator|plaster-calculator|steel-weight-calculator|septic-tank-calculator|report-check|about|contact|privacy|terms)",
         headers: [
           {
             key: "Cache-Control",

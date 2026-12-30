@@ -21,8 +21,12 @@ type MixKey = keyof typeof MIX_GRADES;
 
 type RebarRow = { id: number; dia: number; length: string; unit: DimUnit; qty: string };
 
-export function MaterialCalculatorClient() {
-  const [tab, setTab] = useState<Tab>("concrete");
+export function MaterialCalculatorClient({
+  initialTab = "concrete",
+}: {
+  initialTab?: Tab;
+} = {}) {
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [copied, setCopied] = useState(false);
 
   // Concrete state
@@ -155,8 +159,14 @@ export function MaterialCalculatorClient() {
     } else {
       summary = `Steel / Rebar Total Weight: ${steel.totalKg.toFixed(2)} kg (${steel.totalMt.toFixed(3)} MT)`;
     }
+    const tabUrls: Record<Tab, string> = {
+      concrete: "www.erganesh.com.np/concrete-calculator",
+      brick: "www.erganesh.com.np/brickwork-calculator",
+      plaster: "www.erganesh.com.np/plaster-calculator",
+      steel: "www.erganesh.com.np/steel-weight-calculator",
+    };
     try {
-      await navigator.clipboard.writeText(`${summary}\nCalculated on www.erganesh.com.np/material-calculator`);
+      await navigator.clipboard.writeText(`${summary}\nCalculated on ${tabUrls[tab]}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
