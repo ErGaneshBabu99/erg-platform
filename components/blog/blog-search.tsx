@@ -49,7 +49,7 @@ export function BlogSearch({ value, onChange, resultCount }: BlogSearchProps) {
           onKeyDown={(e) => {
             if (e.key === "Enter") commitSearch(value);
           }}
-          placeholder="Search articles — BOQ, hydropower, AutoCAD..."
+          placeholder="Search articles: BOQ, hydropower, AutoCAD..."
           className="w-full pl-11 pr-10 py-3.5 bg-transparent text-gray-900 dark:text-gray-100 placeholder-gray-400 text-sm focus:outline-none rounded-2xl"
           aria-label="Search blog articles"
         />

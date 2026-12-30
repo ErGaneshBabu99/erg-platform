@@ -10,13 +10,13 @@ const aboutBlocks = [
     icon: Compass,
     title: "Who is Er G?",
     description:
-      "Er G is Er. Ganesh Chapagain — a Registered Civil Engineer in Nepal (Khwopa Engineering College alumnus) and founder of ER G Engineering Hub, bridging official engineering data and practical site tools.",
+      "Er G is Er. Ganesh Chapagain, a Registered Civil Engineer in Nepal (Khwopa Engineering College alumnus) and founder of ER G Engineering Hub, bridging engineering data and practical site tools.",
   },
   {
     icon: Target,
     title: "Mission",
     description:
-      "To make accurate engineering data — starting with district rates — freely accessible to every engineer, contractor, and student in Nepal.",
+      "To make accurate engineering data (starting with district rates) freely accessible to every engineer, contractor, and student in Nepal.",
   },
   {
     icon: Eye,
@@ -34,7 +34,7 @@ const aboutBlocks = [
     icon: Heart,
     title: "Values",
     description:
-      "Accuracy first. Free access for working engineers. No shortcuts, no spam — just dependable, well-built resources.",
+      "Accuracy first. Free access for working engineers. No shortcuts, no spam, just dependable, well-built resources.",
   },
   {
     icon: Route,

@@ -75,7 +75,7 @@ const INTRO_MESSAGE: Message = {
   id: "intro",
   role: "assistant",
   text:
-    "Namaste! Welcome to Er G platform. I am Er. Ganesh Chapagain, Registered Civil Engineer.\n\nAsk me anything about civil engineering in Nepal — BOQ preparation, rate analysis, hydropower, district rates, or career guidance. How can I help you today?",
+    "Namaste! Welcome to Er G platform. I am Er. Ganesh Chapagain, Registered Civil Engineer.\n\nAsk me anything about civil engineering in Nepal: BOQ preparation, rate analysis, hydropower, district rates, or career guidance. How can I help you today?",
   reactions: { like: 4, love: 3 },
   userReaction: null,
 };

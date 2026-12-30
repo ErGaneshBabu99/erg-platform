@@ -62,7 +62,7 @@ export function FloatingAssistant() {
           aria-label={
             open
               ? "Close AI assistant"
-              : "Open AI assistant — Chat with Er. Ganesh Chapagain"
+              : "Open AI assistant: Chat with Er. Ganesh Chapagain"
           }
           aria-expanded={open}
         >

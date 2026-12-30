@@ -77,12 +77,12 @@ export function FounderSection() {
               <p>
                 <span className="font-semibold text-gray-900 dark:text-white">My mission</span> is
                 to remove the friction engineers face when accessing accurate construction
-                data — and to build tools that genuinely save time on real projects.
+                data, and to build tools that genuinely save time on real projects.
               </p>
               <p>
                 <span className="font-semibold text-gray-900 dark:text-white">My vision</span> is
                 a Nepal where every engineer, contractor, and student has free, instant
-                access to the resources they need — from district rates to design tools,
+                access to the resources they need, from district rates to design tools,
                 estimation guides, and a growing professional community.
               </p>
             </div>
@@ -143,7 +143,7 @@ export function FounderSection() {
                         {galleryPhotos[activePhoto].label}
                       </p>
                       <p className="text-white/25 text-[11px] mt-1">
-                        Image not found — check {galleryPhotos[activePhoto].src}
+                        Image not found: check {galleryPhotos[activePhoto].src}
                       </p>
                     </div>
                   </div>

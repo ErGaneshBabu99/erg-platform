@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { X, FileSpreadsheet } from "lucide-react";
 
 const HEADING_TEXT = "Your PDF just landed ✨";
-const MESSAGE_TEXT = "Thank you for visiting. Come back soon—we’ll miss you!";
+const MESSAGE_TEXT = "Thank you for visiting. Come back soon, we'll miss you!";
 const VERIFIED_WHATSAPP_DIGITS = "9779847805353";
 const WHATSAPP_PREFILLED_MESSAGE =
   "Namaste Er G! I downloaded the district rate PDF. Could you please share the editable Excel file?";

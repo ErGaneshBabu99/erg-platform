@@ -74,7 +74,7 @@ export default function GlobalError({
 
           <p style={{ fontSize: 14, color: "#cbd5e1", lineHeight: 1.6, margin: "0 0 8px" }}>
             एकैचोटि धेरै प्रयोगकर्ता वेबसाइटमा आउनुभएकोले लोड अलिकति बढेको छ। कृपया{" "}
-            <strong style={{ color: "#fff" }}>{secondsLeft} सेकेन्ड</strong> पर्खनुहोस् — पेज आफैं रिफ्रेस हुनेछ।
+            <strong style={{ color: "#fff" }}>{secondsLeft} सेकेन्ड</strong> पर्खनुहोस्। पेज आफैं रिफ्रेस हुनेछ।
           </p>
           <p style={{ fontSize: 12, color: "#94a3b8", margin: "0 0 20px" }}>
             Auto-refreshing in {secondsLeft}s...

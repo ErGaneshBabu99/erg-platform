@@ -74,7 +74,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           एकैचोटि धेरै इन्जिनियर र प्रयोगकर्ताहरू वेबसाइटमा सक्रिय हुनुभएकोले यो पेज लोड हुन अलिकति समय लागिरहेको छ।
         </p>
         <p className="text-xs sm:text-sm text-slate-400 mb-6">
-          Please wait <strong className="text-white">{secondsLeft} seconds</strong> — this page will refresh automatically.
+          Please wait <strong className="text-white">{secondsLeft} seconds</strong>. This page will refresh automatically.
         </p>
 
         {/* Auto-retry progress bar */}

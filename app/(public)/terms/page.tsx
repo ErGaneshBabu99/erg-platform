@@ -28,9 +28,15 @@ export default function TermsOfServicePage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">1. Acceptance of Terms</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            By accessing and using Er G – Engineering Hub Nepal (<strong>erganesh.com.np</strong>), you accept
+            By accessing and using Er G | Engineering Hub Nepal (<strong>erganesh.com.np</strong>), you accept
             and agree to be bound by these Terms of Service. If you do not agree to these terms, please
             do not use our website.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
+            <strong>Independent Platform Disclaimer:</strong> ER G Platform is an independent educational and
+            civil engineering resource website created by Er. Ganesh Chapagain. It is{" "}
+            <strong>not an official government site</strong> and is not affiliated with, endorsed by, or
+            representing the Government of Nepal or any government agency.
           </p>
         </section>
 

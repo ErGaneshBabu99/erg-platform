@@ -356,7 +356,7 @@ export default async function DistrictRatePage({ params }: PageProps) {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
               </span>
               <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>High Quality Official PDF — Verified</span>
+              <span>High Quality Official PDF (Verified)</span>
             </span>
 
           </div>

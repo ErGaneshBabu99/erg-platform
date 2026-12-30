@@ -40,10 +40,10 @@ export default function PrivacyPolicyPage() {
             We collect the following types of information:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-gray-600 dark:text-gray-400">
-            <li><strong>Contact form submissions</strong> — name, email address, phone number, and message content when you contact us.</li>
-            <li><strong>Download activity</strong> — we track which district rate documents are downloaded to improve our service.</li>
-            <li><strong>Usage data</strong> — pages visited, search queries on our platform, and general browsing patterns via analytics tools.</li>
-            <li><strong>Device information</strong> — browser type, IP address, and device type for security and performance purposes.</li>
+            <li><strong>Contact form submissions:</strong> name, email address, phone number, and message content when you contact us.</li>
+            <li><strong>Download activity:</strong> we track which district rate documents are downloaded to improve our service.</li>
+            <li><strong>Usage data:</strong> pages visited, search queries on our platform, and general browsing patterns via analytics tools.</li>
+            <li><strong>Device information:</strong> browser type, IP address, and device type for security and performance purposes.</li>
           </ul>
         </section>
 
@@ -96,11 +96,11 @@ export default function PrivacyPolicyPage() {
             Er G uses the following third-party services which have their own privacy policies:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-gray-600 dark:text-gray-400">
-            <li><strong>Google Analytics &amp; Microsoft Clarity</strong> — website traffic and UX analysis.</li>
-            <li><strong>Google AdSense</strong> — third-party display advertising (when enabled).</li>
-            <li><strong>Cloudflare / Vercel</strong> — website hosting, CDN caching, and security.</li>
-            <li><strong>Blogger / TheGaneshPost</strong> — engineering blog content.</li>
-            <li><strong>Google Gemini API</strong> — AI assistant responses.</li>
+            <li><strong>Google Analytics &amp; Microsoft Clarity:</strong> website traffic and UX analysis.</li>
+            <li><strong>Google AdSense:</strong> third-party display advertising (when enabled).</li>
+            <li><strong>Cloudflare / Vercel:</strong> website hosting, CDN caching, and security.</li>
+            <li><strong>Blogger / TheGaneshPost:</strong> engineering blog content.</li>
+            <li><strong>Google Gemini API:</strong> AI assistant responses.</li>
           </ul>
         </section>
 

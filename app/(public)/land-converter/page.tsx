@@ -124,7 +124,7 @@ export default function LandConverterPage() {
             <p className="text-navy-200 text-base md:text-lg leading-relaxed">
               Convert <strong className="text-white">Ropani–Aana–Paisa–Daam</strong>,{" "}
               <strong className="text-white">Bigha–Kattha–Dhur</strong>, Sq.ft, Sq.m, Hectare &amp; Acre
-              instantly — with built-in NPR land valuation.
+              instantly, with built-in NPR land valuation.
             </p>
           </div>
 

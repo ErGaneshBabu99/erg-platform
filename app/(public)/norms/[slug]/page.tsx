@@ -168,7 +168,7 @@ export default async function NormCategoryPage({
             {norm.title}
           </h1>
           <p className="mt-2 text-amber-300 font-medium text-base sm:text-lg">
-            {norm.titleNp} — {norm.departmentNp}
+            {norm.titleNp} | {norm.departmentNp}
           </p>
           <p className="mt-3 text-navy-200 text-sm sm:text-base max-w-3xl leading-relaxed">
             {norm.heroSummary}

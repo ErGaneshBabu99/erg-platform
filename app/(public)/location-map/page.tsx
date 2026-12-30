@@ -171,7 +171,7 @@ export default function LocationMapPage() {
             </h1>
             <p className="text-navy-200 text-base md:text-lg leading-relaxed">
               Skip hunting for Nepal shapefiles or opening QGIS. Pick any province, district,
-              municipality, and ward to generate a report-ready 4-panel Location Map in seconds —
+              municipality, and ward to generate a report-ready 4-panel Location Map in seconds,
               free to download as <strong className="text-white">PDF, PNG, or SVG</strong>.
             </p>
           </div>

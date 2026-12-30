@@ -49,7 +49,7 @@ const referenceTable = [
 const faqs = [
   {
     q: "What is the standard septic tank size for a house in Nepal (5–10 users)?",
-    a: "For a typical Nepali residential house with 5 to 10 users (assuming 100 LPCD water supply, 80% sewage flow, and 2-year desludging), the tank needs roughly 1.0 to 2.2 m³ of liquid capacity — usually around 6 ft × 2.5–3 ft × 5–6 ft (internal depth including 300 mm freeboard).",
+    a: "For a typical Nepali residential house with 5 to 10 users (assuming 100 LPCD water supply, 80% sewage flow, and 2-year desludging), the tank needs roughly 1.0 to 2.2 m³ of liquid capacity (usually around 6 ft × 2.5–3 ft × 5–6 ft internal depth including 300 mm freeboard).",
   },
   {
     q: "How is the septic tank capacity calculated as per IS 2470?",

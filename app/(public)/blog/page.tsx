@@ -96,7 +96,7 @@ export default async function BlogPage() {
               </h1>
               <p className="mt-3 text-white/50 max-w-lg">
                 Engineering insights, infrastructure analysis, and professional knowledge
-                from Nepal&apos;s civil engineering community — auto-synced from Blogger.
+                from Nepal&apos;s civil engineering community, auto-synced from Blogger.
               </p>
             </div>
 

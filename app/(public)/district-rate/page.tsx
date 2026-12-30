@@ -186,7 +186,7 @@ export default async function DistrictRatePage({ searchParams }: PageProps) {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
               </span>
               <span className="text-xs sm:text-[13px] font-extrabold tracking-wide text-amber-300 uppercase drop-shadow-sm">
-                ⚡ High Quality Official PDFs — 100% Government Verified
+                ⚡ High Quality Official PDFs (100% Government Verified)
               </span>
             </div>
             <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">

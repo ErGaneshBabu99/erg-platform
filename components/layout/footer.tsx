@@ -85,7 +85,7 @@ export function Footer() {
             </div>
             {subscribed ? (
               <div className="flex items-center gap-2 text-sm font-medium text-green-400 bg-green-900/20 px-4 py-3 rounded-xl">
-                Thanks — you&apos;re on the list!
+                Thanks, you&apos;re on the list!
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="focus-glow flex w-full max-w-sm gap-2">
@@ -126,7 +126,7 @@ export function Footer() {
             </Link>
             <p className="text-navy-400 text-sm leading-relaxed mb-6 max-w-xs">
               Nepal&apos;s engineering resource platform, built by Ganesh Chapagain.
-              Official district rates, vacancies, and engineering resources — free for all professionals.
+              Official district rates, vacancies, and engineering resources, free for all professionals.
             </p>
             <div className="space-y-2 mb-6">
               <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"
@@ -251,13 +251,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-navy-500 text-xs">
-            © {year} Er G – Engineering Hub Nepal. All rights reserved.
+        <div className="border-t border-white/8 pt-7 flex flex-col gap-3">
+          <p className="text-navy-400 text-xs leading-relaxed">
+            Disclaimer: ER G Platform (erganesh.com.np) is an independent educational and civil engineering resource website created by Er. Ganesh Chapagain. It is not an official website of, nor affiliated with, the Government of Nepal. Official district rate and norms documents remain the property of their respective government authorities.
           </p>
-          <p className="text-navy-600 text-xs">
-            Serving Nepal&apos;s engineers since 2082 B.S.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-white/5">
+            <p className="text-navy-500 text-xs">
+              © {year} Er G | Engineering Hub Nepal. All rights reserved.
+            </p>
+            <p className="text-navy-600 text-xs">
+              Serving Nepal&apos;s engineers since 2082 B.S.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

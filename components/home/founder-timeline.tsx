@@ -29,7 +29,7 @@ const timeline: TimelineItem[] = [
   {
     year: "2080 B.S.",
     title: "Built First District Rate Database",
-    description: "Organized a personal archive of district rates for daily site work — the seed that became Er G.",
+    description: "Organized a personal archive of district rates for daily site work, the seed that became Er G.",
     icon: Building2,
   },
   {

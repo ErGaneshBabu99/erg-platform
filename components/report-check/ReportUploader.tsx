@@ -106,7 +106,7 @@ export function ReportUploader({ onDone, onFail, disabled }: ReportUploaderProps
         setError(
           `This file is ${formatFileSize(workingFile.size)}, over the ${formatFileSize(
             MAX_FILE_SIZE_BYTES
-          )} limit. Word documents can't be auto-compressed — please reduce embedded images and re-save.`
+          )} limit. Word documents can't be auto-compressed. Please reduce embedded images and re-save.`
         );
         return;
       }
@@ -125,7 +125,7 @@ export function ReportUploader({ onDone, onFail, disabled }: ReportUploaderProps
           setError(
             `Couldn't compress below ${formatFileSize(
               MAX_FILE_SIZE_BYTES
-            )} — best we got was ${formatFileSize(
+            )} (best we got was ${formatFileSize(
               workingFile.size
             )}. Try removing some pages and upload again.`
           );
@@ -207,7 +207,7 @@ export function ReportUploader({ onDone, onFail, disabled }: ReportUploaderProps
               Drag & drop your document here
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              or click to browse — PDF or DOCX, up to {formatFileSize(MAX_FILE_SIZE_BYTES)}
+              or click to browse (PDF or DOCX, up to {formatFileSize(MAX_FILE_SIZE_BYTES)})
             </p>
           </>
         ) : (
